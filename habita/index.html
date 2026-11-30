@@ -42,9 +42,10 @@
   function snapshot(){return{records:parse(REC,{}),sleep:parse(SLP,{days:{}})}}
   function hasLocal(){var s=snapshot();return Object.keys(s.records).length>0||Object.keys((s.sleep&&s.sleep.days)||{}).length>0}
 
-  var suppress=false,timer=null;
-  function markLocal(){if(suppress)return;ls(AT,String(Date.now()));schedule()}
-  SP.setItem=function(k,v){rawSet.call(this,k,v);try{if(this===window.localStorage&&(k===REC||k===SLP))markLocal()}catch(e){}};
+  var suppress=false,timer=null,ready=false;
+  // 最初の読み込み（クラウドとの突き合わせ）が終わるまでは、自動の書き込みでクラウドを上書きしない
+  function markLocal(){if(suppress||!ready)return;ls(AT,String(Date.now()));schedule()}
+  SP.setItem=function(k,v){var same=false;try{same=this===window.localStorage&&(k===REC||k===SLP)&&rawGet.call(this,k)===String(v)}catch(e){}rawSet.call(this,k,v);if(same)return;try{if(this===window.localStorage&&(k===REC||k===SLP))markLocal()}catch(e){}};
   SP.removeItem=function(k){rawRm.call(this,k);try{if(this===window.localStorage&&(k===REC||k===SLP))markLocal()}catch(e){}};
 
   var sb=null;
@@ -103,7 +104,8 @@
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')pull();else if(timer)push()});
   window.addEventListener('pagehide',function(){if(timer)push()});
   window.addEventListener('online',function(){if(timer||status==='offline'||status==='error')pull()});
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pull);else pull();
+  function first(){pull().then(function(){ready=true},function(){ready=true})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',first);else first();
 
   window.habitaSync={get key(){return key},get status(){return status},url:shareUrl,sync:function(){return timer?push():pull()},on:function(f){listeners.push(f);return function(){listeners=listeners.filter(function(x){return x!==f})}}};
 
