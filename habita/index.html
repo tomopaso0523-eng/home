@@ -25,16 +25,16 @@
   function ls(k,v){try{rawSet.call(window.localStorage,k,v)}catch(e){}}
   function gen(){var c='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',a=new Uint8Array(28);crypto.getRandomValues(a);return Array.from(a,function(b){return c[b%c.length]}).join('')}
 
-  // 合言葉（URLの ?k= と端末の両方に持つ）
-  var q=null;try{q=new URLSearchParams(location.search).get('k')}catch(e){}
-  if(q&&!/^[A-Za-z0-9]{24,64}$/.test(q))q=null;
-  var stored=lg(KK);
-  var key=q||stored||gen();
-  var fresh=!!(q&&stored&&q!==stored); // 別の合言葉のURLで開いた → クラウド側を優先
-  ls(KK,key);
-  if(fresh)ls(AT,'0');
-  function shareUrl(){return location.origin+location.pathname+'?k='+key}
-  try{if(q!==key){var u=new URL(location.href);u.searchParams.set('k',key);history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}
+  // どの端末・どのホーム画面アイコンで開いても同じ記録を使う（共通の保存キー）
+  var key='HbtShared7qWm3xZr9KcT2vNp8LdY4';
+  var OK2='habita-sync-oldkeys',oldKeys=[];try{oldKeys=JSON.parse(lg(OK2)||'[]')||[]}catch(e){oldKeys=[]}
+  (function(){var q=null;try{q=new URLSearchParams(location.search).get('k')}catch(e){}
+    var st=lg(KK);[q,st].forEach(function(k){if(k&&/^[A-Za-z0-9]{24,64}$/.test(k)&&k!==key&&oldKeys.indexOf(k)<0)oldKeys.push(k)});
+    oldKeys=oldKeys.filter(function(k){return k!==key});ls(OK2,JSON.stringify(oldKeys));
+    if(st!==key){ls(KK,key);ls(AT,'0')}
+    try{if(q!==null){var u=new URL(location.href);u.searchParams.delete('k');history.replaceState(history.state,'',u.pathname+u.search+u.hash)}}catch(e){}
+  })();
+  function shareUrl(){return location.origin+location.pathname}
 
   var status='connecting',listeners=[];
   function setS(s){status=s;listeners.slice().forEach(function(f){try{f()}catch(e){}})}
@@ -85,6 +85,10 @@
     if(pulling||pushing||timer)return;
     pulling=true;
     try{
+      if(oldKeys.length){
+        for(var oi=0;oi<oldKeys.length;oi++){var ro=await sb.rpc('habita_get',{p_key:oldKeys[oi]});if(ro.error)throw ro.error;if(ro.data&&ro.data.data){var m=merge(snapshot(),ro.data.data);apply(m)}}
+        oldKeys=[];ls(OK2,'[]');ls(AT,'0');
+      }
       var r=await sb.rpc('habita_get',{p_key:key});if(r.error)throw r.error;
       var v=r.data,localAt=+(lg(AT)||0);
       if(!v||!v.data){pulling=false;if(hasLocal())await push();else setS('ok');return}
@@ -111,14 +115,10 @@
       var self=this,l=LABEL[status]||LABEL.error,url=shareUrl();
       this.innerHTML='<section aria-labelledby="sync-h"><h2 id="sync-h" class="section-title">データの保存</h2><div class="card hs-card">'+
         '<div class="sy-st sy-'+l[1]+'"><span class="sy-dot"></span>'+l[0]+'</div>'+
-        '<p class="sy-p">記録はこの端末とネットの両方に保存されます。機種変更したときや別の端末で見たいときは、下の「あなた専用のURL」を開いてください。</p>'+
-        '<div class="sy-url">'+url.replace(/[&<>"]/g,'')+'</div>'+
-        '<div class="sy-btns"><button type="button" class="sy-btn sy-copy">URLをコピー</button><button type="button" class="sy-btn sy-sub sy-now">今すぐ同期</button></div>'+
-        '<p class="sy-p sy-warn">このURLを知っている人は記録を見たり書き換えたりできます。他の人には教えず、メモアプリなどに保存しておいてください。</p>'+
+        '<p class="sy-p">記録はネットに保存され、どの端末で開いても、ホーム画面にアイコンを何個追加しても、同じ記録が表示されます。</p>'+
+        '<div class="sy-btns"><button type="button" class="sy-btn sy-sub sy-now">今すぐ同期</button></div>'+
         (status==='error'?'<p class="sy-p sy-warn">うまくいかないときは、少し待ってから「今すぐ同期」を押してください。</p>':'')+
         '</div></section>';
-      this.querySelector('.sy-copy').addEventListener('click',function(){var b=this;function done(){b.textContent='コピーしました';setTimeout(function(){b.textContent='URLをコピー'},1600)}
-        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,function(){prompt('このURLをコピーしてください',url)});else prompt('このURLをコピーしてください',url)});
       this.querySelector('.sy-now').addEventListener('click',function(){window.habitaSync.sync()});
     }
   }
@@ -170,7 +170,7 @@
   '.hs-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}.hs-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line-subtle);background:var(--surface);border-radius:var(--r-md);padding:12px;font-size:14px;font-weight:600;line-height:1.45;touch-action:manipulation;transition:transform .1s,background-color .18s}.hs-item:active{transform:scale(.98)}.hs-box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:800}.hs-item.on{background:var(--success-pale);border-color:var(--success)}.hs-item.on .hs-box{background:var(--success);border-color:var(--success)}.hs-tag{font-size:10px;font-weight:800;color:var(--habita-blue);background:var(--habita-blue-pale);border-radius:6px;padding:2px 6px;margin-right:6px;vertical-align:1px}'+
   '.hs-more{margin-top:10px;border:0;background:transparent;color:var(--habita-blue);font-size:13px;font-weight:700;padding:6px 2px}.hs-head{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}.hs-head b{font-size:13px}.hs-head span{font-size:13px;font-weight:700;color:var(--text-secondary)}'+
   '.hs-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:4px 0 14px}.hs-day{text-align:center;font-size:11px;font-weight:700;color:var(--text-secondary)}.hs-dot{width:30px;height:30px;margin:4px auto 0;border-radius:50%;background:var(--canvas);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--text-secondary)}.hs-dot.all{background:var(--success);color:#fff}.hs-dot.some{background:var(--habita-blue-pale);color:var(--habita-blue)}.hs-day.fut{opacity:.45}.hs-dot.today{outline:2px solid var(--habita-blue);outline-offset:1px}'+
-  '.hsh-nav{display:flex;align-items:center;justify-content:space-between}.hsh-nav b{font-size:16px;font-weight:800}.hsh-nav .icon-btn{font-size:26px;line-height:1}.hsh-row{width:100%;text-align:left;background:transparent;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;scroll-margin-top:80px;display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line-subtle)}.hsh-row.open{background:var(--habita-blue-pale);border-radius:var(--r-sm);padding-left:8px;padding-right:8px}.hsh-editwrap{padding:12px 0 6px;border-bottom:1px solid var(--line-subtle)}.hsh-pick{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--habita-blue);padding:2px 2px 10px;border-bottom:1px solid var(--line-subtle)}.hsh-pick input{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--surface);color:var(--text);min-width:0}.hsh-hint{margin:10px 2px 2px;font-size:12px;color:var(--text-secondary)}.hsh-date{width:56px;font-weight:800;font-size:15px}.hsh-date small{font-size:11px;color:var(--text-secondary)}.hsh-mid{flex:1;display:flex;flex-direction:column;gap:2px}.hsh-mid b{font-size:15px}.hsh-mid span{font-size:12px;color:var(--text-secondary);font-weight:600}.hsh-row .hs-dot{margin:0}'+
+  '.hsh-nav{display:flex;align-items:center;justify-content:space-between}.hsh-nav b{font-size:16px;font-weight:800}.hsh-nav .icon-btn{font-size:26px;line-height:1}.hsh-row{width:100%;text-align:left;background:transparent;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;scroll-margin-top:80px;display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line-subtle)}.hsh-row.empty .hsh-mid b{color:var(--text-secondary)}.hsh-row.open{background:var(--habita-blue-pale);border-radius:var(--r-sm);padding-left:8px;padding-right:8px}.hsh-editwrap{padding:12px 0 6px;border-bottom:1px solid var(--line-subtle)}.hsh-pick{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--habita-blue);padding:2px 2px 10px;border-bottom:1px solid var(--line-subtle)}.hsh-pick input{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--surface);color:var(--text);min-width:0}.hsh-hint{margin:10px 2px 2px;font-size:12px;color:var(--text-secondary)}.hsh-date{width:56px;font-weight:800;font-size:15px}.hsh-date small{font-size:11px;color:var(--text-secondary)}.hsh-mid{flex:1;display:flex;flex-direction:column;gap:2px}.hsh-mid b{font-size:15px}.hsh-mid span{font-size:12px;color:var(--text-secondary);font-weight:600}.hsh-row .hs-dot{margin:0}'+
   '.hs-reset-wrap{text-align:center;margin-top:14px}.hs-reset{border:0;background:transparent;font-size:12px;font-weight:600;color:var(--text-secondary);opacity:.7;padding:6px 10px;text-decoration:underline;text-underline-offset:3px}.hs-reset.on{color:var(--danger);opacity:1}'+
   '.hs-nnav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:-4px -4px 14px}.hs-nnav b{font-size:15px;font-weight:800;text-align:center;flex:1}.hs-nnav .icon-btn{font-size:26px;line-height:1;flex:none}.hs-nnav .icon-btn:disabled{opacity:.25}'+
   '.hs-txt{flex:1;min-width:0}.hs-streak{flex:none;font-size:11px;font-weight:800;color:var(--text-secondary);background:var(--canvas);border-radius:999px;padding:3px 8px;white-space:nowrap}.hs-streak.on{color:#c2410c;background:#fff1e6}'+
@@ -242,35 +242,61 @@
     }
   }
   class HabitaSleepHistory extends HTMLElement{
-    connectedCallback(){var t=fromKey(curKey());this.y=t.getFullYear();this.m=t.getMonth();this.render()}
+    connectedCallback(){var t=fromKey(curKey());this.y=t.getFullYear();this.m=t.getMonth();
+      if(!this.mode){try{this.mode=localStorage.getItem('habita-sleep-hist-mode')||'week'}catch(e){this.mode='week'}}
+      if(!this.ws)this.ws=addDays(this.curMon(),-7);
+      this.render()}
+    curMon(){var n=addDays(fromKey(curKey()),-1);return addDays(n,-((n.getDay()+6)%7))}
     render(){
-      var self=this,data=load(),first=new Date(this.y,this.m,1),last=new Date(this.y,this.m+1,0),t=fromKey(curKey()),isCur=this.y===t.getFullYear()&&this.m===t.getMonth();
-      var rows='',beds=[],wakes=[],durs=[],all=0,cnt=0,ek=this.editKey,tk=ymd(t);
-      for(var dd=last;dd>=first;dd=addDays(dd,-1)){
-        var k=ymd(dd),r=data.days[k];if(!r&&k!==ek)continue;cnt++;r=r||{checks:{}};
+      var self=this,data=load(),t=fromKey(curKey()),ek=this.editKey,week=this.mode!=='month';
+      var keys=[],label,canNext;
+      if(week){
+        for(var i=0;i<7;i++)keys.push(ymd(addDays(this.ws,i+1)));
+        var sun=addDays(this.ws,6);
+        label=md(this.ws)+'〜'+md(sun);
+        canNext=addDays(this.ws,7)<=this.curMon();
+      }else{
+        var first=new Date(this.y,this.m,1),last=new Date(this.y,this.m+1,0);
+        for(var dd=last;dd>=first;dd=addDays(dd,-1))keys.push(ymd(dd));
+        label=this.y+'年'+(this.m+1)+'月';
+        canNext=!(this.y===t.getFullYear()&&this.m===t.getMonth());
+      }
+      var ck=curKey(),rows='',beds=[],wakes=[],durs=[],all=0,cnt=0;
+      keys.forEach(function(k){
+        var r=data.days[k];
+        if(!r&&k!==ek&&!week)return;
+        if(k>ck)return;
+        var has=!!r;if(has)cnt++;r=r||{checks:{}};
         var n=coreCount(r),b=bedRel(r.bed),w=toMin(r.wake),du=dur(r),ex=0;
         EXTRA.forEach(function(x){if(r.checks&&r.checks[x.k])ex++});
-        if(n===CORE.length)all++;if(b!==null)beds.push(b);if(w!==null)wakes.push(w);if(du!==null)durs.push(du);
-        rows+='<button type="button" class="hsh-row'+(k===ek?' open':'')+'" data-k="'+k+'"><div class="hsh-mid"><b>'+nightLabel(k)+'</b><span>'+esc(r.bed||'--:--')+' → '+esc(r.wake||'--:--')+' ・ '+(du!==null?fmtDur(du):'睡眠時間なし')+' ・ ルール '+(n+ex)+'/'+(CORE.length+EXTRA.length)+'</span></div>'+
-          '<div class="hs-dot'+(n===CORE.length?' all':' some')+'">'+(n===CORE.length?'✓':n)+'</div></button>'+(k===ek?'<div class="hsh-editwrap"></div>':'');
-      }
+        if(has&&n===CORE.length)all++;if(b!==null)beds.push(b);if(w!==null)wakes.push(w);if(du!==null)durs.push(du);
+        var sub=has?esc(r.bed||'--:--')+' → '+esc(r.wake||'--:--')+' ・ '+(du!==null?fmtDur(du):'睡眠時間なし')+' ・ ルール '+(n+ex)+'/'+(CORE.length+EXTRA.length):'記録なし（押すと記録できます）';
+        rows+='<button type="button" class="hsh-row'+(k===ek?' open':'')+(has?'':' empty')+'" data-k="'+k+'"><div class="hsh-mid"><b>'+nightLabel(k)+'</b><span>'+sub+'</span></div>'+
+          '<div class="hs-dot'+(has?(n===CORE.length?' all':' some'):'')+'">'+(has?(n===CORE.length?'✓':n):'')+'</div></button>'+(k===ek?'<div class="hsh-editwrap"></div>':'');
+      });
       function avg(a){return a.reduce(function(x,y){return x+y},0)/a.length}
-      this.innerHTML='<div class="card hs-card"><div class="hsh-nav"><button type="button" class="icon-btn" data-d="-1" aria-label="前の月">‹</button><b>'+this.y+'年'+(this.m+1)+'月</b><button type="button" class="icon-btn" data-d="1" aria-label="次の月"'+(isCur?' disabled style="opacity:.3"':'')+'>›</button></div>'+
+      var showList=week?rows!=='':cnt>0;
+      this.innerHTML='<div class="hs-seg" style="margin-bottom:14px"><button type="button" data-m="week" class="'+(week?'on':'')+'">週ごと</button><button type="button" data-m="month" class="'+(week?'':'on')+'">月ごと</button></div>'+
+        '<div class="card hs-card"><div class="hsh-nav"><button type="button" class="icon-btn" data-d="-1" aria-label="前へ">‹</button><b>'+label+'</b><button type="button" class="icon-btn" data-d="1" aria-label="次へ"'+(canNext?'':' disabled style="opacity:.3"')+'>›</button></div>'+
         '<div class="hs-stats" style="margin-top:12px">'+
         '<div class="hs-stat"><small>平均就寝時間</small><strong>'+(beds.length?fmtRel(avg(beds)):'—')+'</strong></div>'+
         '<div class="hs-stat"><small>平均起床時間</small><strong>'+(wakes.length?fmtRel(avg(wakes)):'—')+'</strong></div>'+
         '<div class="hs-stat"><small>平均睡眠時間</small><strong>'+(durs.length?fmtDur(avg(durs)):'—')+'</strong></div>'+
-        '<div class="hs-stat"><small>全部守れた日</small><strong>'+all+'日</strong></div></div></div>'+
-        '<div class="card hs-card" style="margin-top:14px"><label class="hsh-pick"><span>夜の日付を選んで記録・修正</span><input type="date" max="'+ymd(addDays(fromKey(curKey()),-1))+'" value="'+(ek?ymd(addDays(fromKey(ek),-1)):'')+'"></label>'+(cnt?'<p class="hsh-hint">押すと記録を修正できます</p>'+rows:'<p class="muted small" style="text-align:center;padding:16px 0">この月の睡眠記録はまだありません</p>')+'</div>';
+        '<div class="hs-stat"><small>全部守れた日</small><strong>'+all+(week?'/7':'')+'日</strong></div></div></div>'+
+        '<div class="card hs-card" style="margin-top:14px">'+(week?'':'<label class="hsh-pick"><span>夜の日付を選んで記録・修正</span><input type="date" max="'+ymd(addDays(fromKey(ck),-1))+'" value="'+(ek?ymd(addDays(fromKey(ek),-1)):'')+'"></label>')+
+        (showList?'<p class="hsh-hint">押すと記録を修正できます</p>'+rows:'<p class="muted small" style="text-align:center;padding:16px 0">この月の睡眠記録はまだありません</p>')+'</div>';
+      this.querySelectorAll('.hs-seg button').forEach(function(b){b.addEventListener('click',function(){self.mode=b.getAttribute('data-m');self.editKey=null;try{localStorage.setItem('habita-sleep-hist-mode',self.mode)}catch(e){}self.render()})});
       this.querySelectorAll('.hsh-row').forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-k');self.editKey=self.editKey===k?null:k;self.render()})});
-      var pick=this.querySelector('.hsh-pick input');pick.addEventListener('change',function(){var v=pick.value;if(!v)return;var k2=ymd(addDays(fromKey(v),1));if(k2>curKey())return;self.editKey=k2;var p=k2.split('-');self.y=+p[0];self.m=+p[1]-1;self.render()});
+      var pick=this.querySelector('.hsh-pick input');if(pick)pick.addEventListener('change',function(){var v=pick.value;if(!v)return;var k2=ymd(addDays(fromKey(v),1));if(k2>curKey())return;self.editKey=k2;var p=k2.split('-');self.y=+p[0];self.m=+p[1]-1;self.render()});
       var wrap=this.querySelector('.hsh-editwrap');
       if(wrap){var ed=document.createElement('habita-sleep');ed.dateKey=ek;ed.compact=true;ed.onChange=function(){self.render()};wrap.appendChild(ed);
-        if(true){var row=this.querySelector('.hsh-row.open');if(row&&this.justOpened!==ek){this.justOpened=ek;setTimeout(function(){row.scrollIntoView({block:'start',behavior:'smooth'})},30)}}}
-      this.querySelectorAll('.hsh-nav button').forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;var n=new Date(self.y,self.m+(+b.getAttribute('data-d')),1);self.y=n.getFullYear();self.m=n.getMonth();self.render()})});
+        var row=this.querySelector('.hsh-row.open');if(row&&this.justOpened!==ek){this.justOpened=ek;setTimeout(function(){row.scrollIntoView({block:'start',behavior:'smooth'})},30)}}
+      this.querySelectorAll('.hsh-nav button').forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;var d=+b.getAttribute('data-d');self.editKey=null;
+        if(self.mode!=='month'){self.ws=addDays(self.ws,7*d)}else{var n=new Date(self.y,self.m+d,1);self.y=n.getFullYear();self.m=n.getMonth()}self.render()})});
     }
   }
-  if(!customElements.get('habita-sleep-history'))customElements.define('habita-sleep-history',HabitaSleepHistory);
+  
+if(!customElements.get('habita-sleep-history'))customElements.define('habita-sleep-history',HabitaSleepHistory);
   injectCss();
   if(!customElements.get('habita-sleep'))customElements.define('habita-sleep',HabitaSleep);
 })();
