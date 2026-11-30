@@ -164,6 +164,28 @@
   function curKey(){var n=new Date();return ymd(n.getHours()>=14?addDays(n,1):n)}
   function md(d){return (d.getMonth()+1)+'/'+d.getDate()+'('+WD[d.getDay()]+')'}
   function nightLabel(k){var w=fromKey(k),n=addDays(w,-1);return md(n)+'の夜〜'+md(w)+'の朝'}
+  var TOL=60; // 決めた就寝0:00・起床8:00から何分以内なら達成とするか
+  function curMonNight(){var n=addDays(fromKey(curKey()),-1);return addDays(n,-((n.getDay()+6)%7))}
+  function weekBlock(data,mon){
+    var ck=curKey(),rows='',bedOk=0,wakeOk=0,ruleSum=0,ruleDays=0,all=0,durs=[];
+    for(var i=0;i<7;i++){
+      var night=addDays(mon,i),k=ymd(addDays(night,1)),fut=k>ck,r=data.days[k],has=!!r;
+      var b=has?bedRel(r.bed):null,w=has?toMin(r.wake):null,n=has?coreCount(r):0,du=has?dur(r):null;
+      var bo=b!==null&&Math.abs(b)<=TOL,wo=w!==null&&Math.abs(w-480)<=TOL;
+      if(bo)bedOk++;if(wo)wakeOk++;if(has){ruleSum+=n;ruleDays++;if(n===CORE.length)all++}if(du!==null)durs.push(du);
+      function chip(lbl,val,ok,known){return '<span class="hw-c'+(known?(ok?' ok':' ng'):'')+'"><small>'+lbl+'</small><b>'+(known?(ok?'✓ ':'')+val:'—')+'</b></span>'}
+      rows+='<button type="button" class="hw-row'+(fut?' fut':'')+'" data-k="'+k+'"'+(fut?' disabled':'')+'><span class="hw-d">'+md(night)+'<small>の夜</small></span>'+
+        chip('就寝',has?esc(r.bed||''):'',bo,b!==null)+chip('起床',has?esc(r.wake||''):'',wo,w!==null)+
+        '<span class="hw-c'+(has?(n===CORE.length?' ok':' mid'):'')+'"><small>ルール</small><b>'+(has?n+'/'+CORE.length:'—')+'</b></span></button>';
+    }
+    function avg(a){return a.reduce(function(x,y){return x+y},0)/a.length}
+    var stats='<div class="hs-stat"><small>就寝 0:00±1時間</small><strong>'+bedOk+'/7日</strong></div>'+
+      '<div class="hs-stat"><small>起床 8:00±1時間</small><strong>'+wakeOk+'/7日</strong></div>'+
+      '<div class="hs-stat"><small>ルール達成（1日平均）</small><strong>'+(ruleDays?(Math.round(ruleSum/ruleDays*10)/10)+'/'+CORE.length:'—')+'</strong></div>'+
+      '<div class="hs-stat"><small>平均睡眠時間</small><strong>'+(durs.length?fmtDur(avg(durs)):'—')+'</strong></div>';
+    return '<div class="hs-stats">'+stats+'</div><div class="hs-head" style="margin-top:12px"><b>ルールを全部守れた日</b><span>'+all+'/7日</span></div>'+
+      '<div class="hw-list">'+rows+'</div><p class="hw-legend"><span class="hw-sw ok"></span>決めた時間から1時間以内・ルール全部　<span class="hw-sw ng"></span>1時間以上ずれた</p>';
+  }
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
   var css='.hs-card{padding:16px}.hs-seg{display:flex;background:var(--canvas);border-radius:999px;padding:3px;margin-bottom:14px}.hs-seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:8px 0;font-size:13px;font-weight:700;color:var(--text-secondary)}.hs-seg button.on{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}'+
@@ -176,6 +198,7 @@
   '.hs-reset-wrap{text-align:center;margin-top:14px}.hs-reset{border:0;background:transparent;font-size:12px;font-weight:600;color:var(--text-secondary);opacity:.7;padding:6px 10px;text-decoration:underline;text-underline-offset:3px}.hs-reset.on{color:var(--danger);opacity:1}'+
   '.hs-nnav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:-4px -4px 14px}.hs-nnav b{font-size:15px;font-weight:800;text-align:center;flex:1}.hs-nnav .icon-btn{font-size:26px;line-height:1;flex:none}.hs-nnav .icon-btn:disabled{opacity:.25}'+
   '.hs-txt{flex:1;min-width:0}.hs-streak{flex:none;font-size:11px;font-weight:800;color:var(--text-secondary);background:var(--canvas);border-radius:999px;padding:3px 8px;white-space:nowrap}.hs-streak.on{color:#c2410c;background:#fff1e6}'+
+  '.hw-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}.hw-row{display:grid;grid-template-columns:74px 1fr 1fr 0.85fr;gap:6px;align-items:stretch;width:100%;border:0;background:transparent;padding:0;font:inherit;color:inherit;text-align:left}.hw-row.fut{opacity:.35}.hw-d{display:flex;flex-direction:column;justify-content:center;font-size:13px;font-weight:800}.hw-d small{font-size:11px;color:var(--text-secondary);font-weight:700}.hw-c{display:flex;flex-direction:column;justify-content:center;background:var(--canvas);border-radius:10px;padding:6px 8px;min-width:0}.hw-c small{font-size:10px;font-weight:700;color:var(--text-secondary)}.hw-c b{font-size:14px;font-weight:800;white-space:nowrap}.hw-c.ok{background:var(--success-pale)}.hw-c.ok b{color:var(--success)}.hw-c.ng{background:var(--danger-pale)}.hw-c.ng b{color:var(--danger)}.hw-c.mid{background:var(--habita-blue-pale)}.hw-c.mid b{color:var(--habita-blue)}.hw-legend{margin:10px 2px 0;font-size:11px;color:var(--text-secondary);font-weight:600;display:flex;align-items:center;flex-wrap:wrap;gap:4px}.hw-sw{display:inline-block;width:10px;height:10px;border-radius:3px}.hw-sw.ok{background:var(--success)}.hw-sw.ng{background:var(--danger)}.hw-tag{font-size:11px;font-weight:800;color:var(--habita-blue);background:var(--habita-blue-pale);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px}'+
   '.hs-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hs-stat{background:var(--canvas);border-radius:var(--r-sm);padding:10px 12px}.hs-stat small{display:block;font-size:11px;font-weight:700;color:var(--text-secondary)}.hs-stat strong{font-size:18px;font-weight:800}.hs-note{margin:12px 2px 0;font-size:12px;color:var(--text-secondary);line-height:1.6}';
 
   function injectCss(){if(document.getElementById('hs-css'))return;var s=document.createElement('style');s.id='hs-css';s.textContent=css;document.head.appendChild(s)}
@@ -189,8 +212,8 @@
       var dm=dur(day),br=bedRel(day.bed),wm=toMin(day.wake);
       var pills='';
       if(dm!==null)pills+='<span class="hs-pill '+(dm>=450?'ok':'ng')+'">睡眠 '+fmtDur(dm)+'</span>';
-      if(br!==null){var diff=br;pills+='<span class="hs-pill '+(Math.abs(diff)<=30?'ok':'ng')+'">就寝 '+(diff===0?'0時ぴったり':(diff>0?'0時の'+diff+'分後':'0時の'+(-diff)+'分前'))+'</span>'}
-      if(wm!==null){var wd=wm-480;pills+='<span class="hs-pill '+(Math.abs(wd)<=30?'ok':'ng')+'">起床 '+(wd===0?'8時ぴったり':(wd>0?'8時の'+wd+'分後':'8時の'+(-wd)+'分前'))+'</span>'}
+      if(br!==null){var diff=br;pills+='<span class="hs-pill '+(Math.abs(diff)<=TOL?'ok':'ng')+'">就寝 '+(diff===0?'0時ぴったり':(diff>0?'0時の'+diff+'分後':'0時の'+(-diff)+'分前'))+'</span>'}
+      if(wm!==null){var wd=wm-480;pills+='<span class="hs-pill '+(Math.abs(wd)<=TOL?'ok':'ng')+'">起床 '+(wd===0?'8時ぴったり':(wd>0?'8時の'+wd+'分後':'8時の'+(-wd)+'分前'))+'</span>'}
       if(!pills)pills='<span>寝た時刻と起きた時刻を入れてください</span>';
       function prevRun(k){var n=0,d=addDays(fromKey(key),-1);for(var g=0;g<3660;g++){var rr=data.days[ymd(d)];if(rr&&rr.checks&&rr.checks[k]){n++;d=addDays(d,-1)}else break}return n}
       function item(r,core){var on=!!day.checks[r.k],pv=prevRun(r.k),st=on?pv+1:pv,badge=st>0?'<span class="hs-streak'+(on?' on':'')+'">'+(on?'🔥':'')+st+'日連続'+(on?'':'中')+'</span>':'';return '<button type="button" class="hs-item'+(on?' on':'')+'" data-k="'+r.k+'" aria-pressed="'+on+'"><span class="hs-box">'+(on?'✓':'')+'</span><span class="hs-txt">'+esc(r.t)+'</span>'+badge+'</button>'}
@@ -202,38 +225,24 @@
           '<div class="hs-list">'+list+'</div>'+'<div class="hs-reset-wrap"><button type="button" class="hs-reset">この日の記録をリセット</button></div>';
       if(this.compact){this.innerHTML='<div class="hs-edit">'+editorHtml+'</div>';this.bind(key);return}
 
-      // この7日間（今日を含む）
-      var week='',allDays=0,beds=[],wakes=[],durs=[],mon=addDays(today,-((today.getDay()+6)%7)),tk=ymd(today);
-      for(var j=0;j<7;j++){
-        var dd=addDays(mon,j),k=ymd(dd),rec=data.days[k],n=rec?coreCount(rec):0,has=!!rec&&(n>0||rec.bed||rec.wake),i=(k===tk?0:1),fut=k>tk;
-        if(n===CORE.length)allDays++;
-        if(rec){var b=bedRel(rec.bed);if(b!==null)beds.push(b);var w=toMin(rec.wake);if(w!==null)wakes.push(w);var du=dur(rec);if(du!==null)durs.push(du)}
-        week+='<div class="hs-day'+(fut?' fut':'')+'">'+WD[dd.getDay()]+'<div class="hs-dot'+(n===CORE.length?' all':(has?' some':''))+(i===0?' today':'')+'">'+(n===CORE.length?'✓':(has?n:''))+'</div></div>';
-      }
-      function avg(a){return a.reduce(function(x,y){return x+y},0)/a.length}
-      function sd(a){if(a.length<2)return null;var m=avg(a);return Math.sqrt(avg(a.map(function(x){return (x-m)*(x-m)})))}
-      var spread=sd(beds);
-      var stats='<div class="hs-stat"><small>平均就寝時間</small><strong>'+(beds.length?fmtRel(avg(beds)):'—')+'</strong></div>'+
-        '<div class="hs-stat"><small>平均起床時間</small><strong>'+(wakes.length?fmtRel(avg(wakes)):'—')+'</strong></div>'+
-        '<div class="hs-stat"><small>平均睡眠時間</small><strong>'+(durs.length?fmtDur(avg(durs)):'—')+'</strong></div>'+
-        '<div class="hs-stat"><small>就寝時間のばらつき</small><strong>'+(spread===null?'—':'±'+Math.round(spread)+'分')+'</strong></div>';
-
+      if(!this.wsS)this.wsS=addDays(curMonNight(),-7);
+      var wsS=this.wsS,canNextW=addDays(wsS,7)<=curMonNight(),isLast=ymd(wsS)===ymd(addDays(curMonNight(),-7)),isThis=ymd(wsS)===ymd(curMonNight());
       this.innerHTML='<div class="stack"><header class="page-header"><h1 class="page-title">睡眠</h1></header><section aria-label="睡眠の記録">'+
         '<div class="card hs-card">'+
           '<div class="hs-nnav"><button type="button" class="icon-btn" data-d="1" aria-label="前の夜">‹</button><b>'+nightLabel(key)+'</b><button type="button" class="icon-btn" data-d="-1" aria-label="次の夜"'+((this.offset||0)<=0?' disabled':'')+'>›</button></div>'+
           editorHtml+
           
         '</div>'+
-        '</section><section aria-labelledby="hs-week"><h2 id="hs-week" class="section-title">今週（月〜日）</h2>'+
+        '</section><section aria-labelledby="hs-week"><h2 id="hs-week" class="section-title">週の記録（月〜日の夜）</h2>'+
         '<div class="card hs-card">'+
-          '<div class="hs-head" style="margin-top:0"><b>全部守れた日</b><span>'+allDays+'/7日（目標5日）</span></div>'+
-          '<div class="hs-week">'+week+'</div>'+
-          '<div class="hs-stats">'+stats+'</div>'+
-          
-        '</div></section></div>';
+          '<div class="hs-nnav"><button type="button" class="icon-btn" data-w="-1" aria-label="前の週">‹</button><b>'+md(wsS)+'〜'+md(addDays(wsS,6))+(isLast?'<small class="hw-tag">先週</small>':isThis?'<small class="hw-tag">今週</small>':'')+'</b><button type="button" class="icon-btn" data-w="1" aria-label="次の週"'+(canNextW?'':' disabled')+'>›</button></div>'+
+          weekBlock(data,wsS)+
+'</div></section></div>';
 
       this.bind(key);
-      this.querySelectorAll('.hs-nnav button').forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;self.offset=Math.max(0,(self.offset||0)+(+b.getAttribute('data-d')));self.render()})});
+      this.querySelectorAll('.hs-nnav button[data-w]').forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;self.wsS=addDays(self.wsS,7*(+b.getAttribute('data-w')));self.render()})});
+      this.querySelectorAll('.hw-row').forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;var k=b.getAttribute('data-k');self.offset=Math.round((fromKey(curKey())-fromKey(k))/864e5);self.render();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}})});
+      this.querySelectorAll('.hs-nnav button[data-d]').forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;self.offset=Math.max(0,(self.offset||0)+(+b.getAttribute('data-d')));self.render()})});
     }
     bind(key){
       var self=this;
