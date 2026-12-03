@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>soon soon</title>
+<meta name="description" content="ふたりの次の楽しみを、静かに眺める小さなカウントダウン">
+<meta name="theme-color" content="#FFF9F1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="soon soon">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+  :root {
+    --ink: #5f4938;
+    --ink-soft: #8a7360;
+    --ink-faint: #b29c88;
+    --accent: #d77961;
+    --accent-soft: #f3c9b9;
+    --cream: #fff9f1;
+    --cream-2: #fffaf4;
+    --paper: #fbf3e8;
+    --line: #eddbc8;
+    --green: #e8f1e4;
+    --green-ink: #6f8a66;
+    --radius: 22px;
+    --shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 10px 30px -18px rgba(120, 80, 50, .35);
+    --serif: "Fraunces", "Hiragino Mincho ProN", serif;
+    --round: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--round);
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(1200px 600px at 110% -10%, rgba(247, 214, 196, .55), transparent 60%),
+      radial-gradient(900px 500px at -20% 30%, rgba(232, 241, 228, .7), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .22 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .wrap {
+    max-width: 1040px; margin: 0 auto;
+    padding: calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 40px);
+  }
+
+  /* ヘッダー */
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+  .mark { width: 44px; height: 44px; flex: none; }
+  .brand { flex: 1; min-width: 0; }
+  .eyebrow { font-family: var(--serif); font-size: 10px; letter-spacing: .16em; white-space: nowrap; overflow: hidden; text-overflow: clip; color: var(--ink-faint); text-transform: uppercase; line-height: 1.2; }
+  h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 26px; letter-spacing: -.01em; line-height: 1.1; }
+  .sync {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+    background: var(--green); color: var(--green-ink); font-size: 11.5px; white-space: nowrap; border: 1px solid #d9e6d3;
+  }
+  .sync::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
+  .sync[data-s="loading"] { background: #fbefe2; color: var(--ink-soft); border-color: var(--line); }
+  .sync[data-s="loading"]::before { animation: breathe 1.6s ease-in-out infinite; }
+  .sync[data-s="error"] { background: #fbeee6; color: #b0705c; border-color: #f0d6c8; }
+  .sync[data-s="local"] { background: #f6efe6; color: var(--ink-soft); border-color: var(--line); }
+  .icon-btn {
+    width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,250,244,.8);
+    display: grid; place-items: center; flex: none; transition: transform .2s ease, background .2s;
+  }
+  .icon-btn:active { transform: scale(.94); }
+  .icon-btn svg { width: 19px; height: 19px; stroke: var(--ink-soft); }
+
+  /* カード共通 */
+  .card {
+    background: rgba(255, 250, 244, .82); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 22px;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .fade { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .fade.d2 { animation-delay: .08s; } .fade.d3 { animation-delay: .16s; } .fade.d4 { animation-delay: .24s; }
+
+  /* 初回案内 */
+  .welcome { margin-bottom: 18px; background: linear-gradient(135deg, rgba(232,241,228,.85), rgba(255,250,244,.9)); }
+  .welcome h2 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
+  .welcome p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-soft); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--cream-2); font-size: 14px; font-weight: 500; transition: transform .15s ease, background .2s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.ghost { background: transparent; }
+  .btn[disabled] { opacity: .5; pointer-events: none; }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* メイン */
+  .main { display: grid; gap: 18px; }
+  @media (min-width: 860px) {
+    .main { grid-template-columns: 1.05fr .95fr; align-items: stretch; gap: 26px; }
+    .wrap { padding-top: 34px; }
+  }
+  .count { display: flex; flex-direction: column; justify-content: center; padding: 28px 24px 30px; min-height: 300px; }
+  .count .label { font-size: 13px; color: var(--ink-soft); letter-spacing: .04em; display: flex; align-items: center; gap: 8px; }
+  .count .label::before { content: ""; width: 18px; height: 1px; background: var(--accent); opacity: .7; }
+  .event { margin: 14px 0 0; font-size: 22px; font-weight: 700; line-height: 1.45; word-break: break-word; }
+  .event small { font-size: 15px; font-weight: 500; color: var(--ink-soft); margin-left: 4px; }
+  .days { margin: 18px 0 6px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .days .pre, .days .post { font-size: 18px; color: var(--ink-soft); }
+  .days .num {
+    font-family: var(--serif); font-weight: 300; font-size: clamp(96px, 30vw, 150px); line-height: .9;
+    color: var(--accent); letter-spacing: -.04em; font-variant-numeric: lining-nums;
+    font-variation-settings: "opsz" 144;
+  }
+  .days .today { font-family: var(--round); font-weight: 700; font-size: clamp(54px, 17vw, 84px); color: var(--accent); line-height: 1.1; letter-spacing: .02em; }
+  .date { font-size: 13.5px; color: var(--ink-faint); font-family: var(--round); }
+
+  /* NEXT LITTLE JOY */
+  .joy {
+    position: relative; border-radius: 26px; overflow: hidden; aspect-ratio: 4 / 5; width: 100%;
+    border: 1px solid var(--line); box-shadow: 0 22px 50px -30px rgba(120, 70, 40, .55); background: #fbe3d4;
+  }
+  @media (min-width: 860px) { .joy { max-height: 600px; justify-self: end; max-width: 480px; } }
+  .joy img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .5s ease; }
+  .joy .over {
+    position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 16px 18px 17px; border-radius: 18px;
+    background: rgba(255, 250, 244, .84); border: 1px solid rgba(255,255,255,.7);
+    -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1);
+    box-shadow: 0 10px 26px -18px rgba(95, 73, 56, .55);
+  }
+  .joy .over .k { font-family: var(--serif); font-size: 10.5px; letter-spacing: .26em; color: var(--accent); }
+  .joy .over .t { margin-top: 3px; font-size: 17px; font-weight: 700; line-height: 1.45; word-break: break-word; }
+  .joy .over .s { margin-top: 2px; font-size: 12.5px; color: var(--ink-soft); }
+
+  /* お知らせ */
+  .notice { margin-top: 18px; }
+  .notice .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .notice h3 { margin: 0; font-size: 15px; font-weight: 700; }
+  .notice .sub { font-size: 12.5px; color: var(--ink-soft); margin: 6px 0 0; }
+  .notice .body { margin-top: 14px; display: grid; gap: 12px; }
+  .notice .time { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--cream-2); border: 1px solid var(--line); }
+  .notice .time label { font-size: 13.5px; }
+  input[type="time"] {
+    border: 0; background: transparent; font-family: var(--serif); font-size: 20px; color: var(--ink); min-width: 96px; text-align: right;
+    -webkit-appearance: none; appearance: none;
+  }
+  .hint { font-size: 12px; color: var(--ink-faint); line-height: 1.6; margin: 0; }
+  .switch {
+    width: 52px; height: 30px; border-radius: 999px; border: 1px solid var(--line); background: #efe3d6; position: relative; flex: none;
+    transition: background .25s ease; padding: 0;
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff;
+    box-shadow: 0 2px 6px rgba(95,73,56,.22); transition: transform .25s cubic-bezier(.2,.7,.2,1);
+  }
+  .switch[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+  .switch[aria-checked="true"]::after { transform: translateX(22px); }
+
+  footer { margin-top: 30px; text-align: center; font-size: 12px; color: var(--ink-faint); }
+  footer button { background: none; border: 0; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; font-size: 12.5px; padding: 8px; }
+
+  /* モーダル */
+  .modal { position: fixed; inset: 0; z-index: 40; display: none; }
+  .modal.open { display: block; }
+  .modal .bg { position: absolute; inset: 0; background: rgba(95, 73, 56, .28); animation: fadein .25s ease both; }
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--cream); border-radius: 26px 26px 0 0; border: 1px solid var(--line); border-bottom: 0;
+    padding: 10px 20px calc(env(safe-area-inset-bottom) + 22px); animation: up .35s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @media (min-width: 640px) {
+    .sheet { left: 50%; right: auto; bottom: auto; top: 50%; width: 480px; transform: translate(-50%, -50%); border-radius: 26px; border-bottom: 1px solid var(--line); animation: pop .3s cubic-bezier(.2,.8,.2,1) both; padding-bottom: 22px; }
+  }
+  .grab { width: 40px; height: 4px; border-radius: 4px; background: var(--line); margin: 0 auto 14px; }
+  @media (min-width: 640px) { .grab { display: none; } }
+  .sheet h2 { margin: 0; font-size: 18px; font-weight: 700; }
+  .sheet .lead { margin: 4px 0 18px; font-size: 13px; color: var(--ink-soft); }
+  .field { margin-bottom: 18px; }
+  .field > label, .field > .lab { display: block; font-size: 13px; font-weight: 500; margin-bottom: 7px; }
+  .input {
+    width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line);
+    background: #fffdf9; font-size: 16px; outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .input:focus { border-color: var(--accent-soft); box-shadow: 0 0 0 4px rgba(215, 121, 97, .12); }
+  .counter { text-align: right; font-size: 11px; color: var(--ink-faint); margin-top: 4px; }
+  .pass {
+    text-align: center; font-family: var(--serif); font-size: 30px; letter-spacing: .6em; padding-left: .6em; min-height: 62px;
+  }
+  .preview { position: relative; width: 62%; max-width: 230px; margin: 0 auto 12px; }
+  .preview .joy { border-radius: 18px; }
+  .preview .joy .over { left: 9px; right: 9px; bottom: 9px; padding: 9px 11px; border-radius: 12px; }
+  .preview .joy .over .k { font-size: 8px; } .preview .joy .over .t { font-size: 12px; } .preview .joy .over .s { display: none; }
+  .slider { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-soft); margin-top: 6px; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; }
+  .divider { height: 1px; background: var(--line); margin: 6px 0 18px; }
+  .actions { display: flex; gap: 10px; margin-top: 8px; }
+  .actions .btn { flex: 1; }
+  .err { color: #b0705c; font-size: 12.5px; min-height: 18px; margin-top: 6px; text-align: center; }
+
+  /* トースト */
+  .toasts { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 20px); display: grid; justify-items: center; gap: 8px; z-index: 60; pointer-events: none; padding: 0 16px; }
+  .toast { background: rgba(95, 73, 56, .92); color: #fff9f1; padding: 10px 16px; border-radius: 999px; font-size: 13px; animation: up .3s ease both; max-width: 100%; text-align: center; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes pop { from { opacity: 0; transform: translate(-50%, -46%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+  @keyframes fadein { from { opacity: 0; } }
+  @keyframes breathe { 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="fade">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="25" r="20" fill="#fbe2d2"/>
+      <circle cx="15" cy="9.5" r="3.6" fill="#d77961"/><circle cx="33" cy="9.5" r="3.6" fill="#d77961"/>
+      <circle cx="24" cy="25" r="15" fill="#fffaf4" stroke="#d77961" stroke-width="2.6"/>
+      <path d="M24 25 L17.5 21.3" stroke="#5f4938" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M24 25 L32 20.4" stroke="#5f4938" stroke-width="1.9" stroke-linecap="round"/>
+      <circle cx="24" cy="25" r="2" fill="#d77961"/>
+    </svg>
+    <div class="brand">
+      <div class="eyebrow">A little place to wait</div>
+      <h1>soon soon</h1>
+    </div>
+    <span class="sync" id="sync" data-s="loading">同期中</span>
+    <button class="icon-btn" id="openAdmin" aria-label="設定">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </header>
+
+  <section class="card welcome fade d2" id="welcome" hidden>
+    <h2>ふたりの予定をはじめよう</h2>
+    <p id="welcomeText">このページのURLを相手に送って開いてもらうと、ふたりで同じ画面を見られます。右上の設定から、次の予定を入れてみてください。</p>
+    <div class="row">
+      <button class="btn primary" id="welcomeOpen">設定をひらく</button>
+      <button class="btn" id="welcomeCopy" hidden>URLをコピー</button>
+    </div>
+  </section>
+
+  <main class="main">
+    <section class="card count fade d2" aria-live="polite">
+      <div class="label">つぎの、2人の予定</div>
+      <p class="event"><span id="evName">ふたりのカフェ時間</span><small>まで</small></p>
+      <div class="days" id="days"></div>
+      <div class="date" id="evDate"></div>
+    </section>
+
+    <section class="joy fade d3" id="joy">
+      <img id="joyImg" alt="">
+      <div class="over">
+        <div class="k">NEXT LITTLE JOY</div>
+        <div class="t" id="joyName">ふたりのカフェ時間</div>
+        <div class="s" id="joyDate"></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="card notice fade d4">
+    <div class="head">
+      <div>
+        <h3>毎日のお知らせ</h3>
+      </div>
+      <button class="switch" id="notifySwitch" role="switch" aria-checked="false" aria-label="毎日のお知らせ"></button>
+    </div>
+    <p class="sub" id="notifySub">決めた時刻に、次の予定までの日数をそっとお知らせします。</p>
+    <div class="body" id="notifyBody" hidden>
+      <div class="time">
+        <label for="notifyTime">お知らせの時刻</label>
+        <input type="time" id="notifyTime" value="08:00">
+      </div>
+      <button class="btn" id="permBtn" hidden>通知を許可する</button>
+      <p class="hint" id="notifyHint"></p>
+    </div>
+  </section>
+
+  <footer>
+    <button id="footCopy" hidden>このページのURLをコピー</button>
+  </footer>
+</div>
+
+<!-- パスコード -->
+<div class="modal" id="passModal" aria-hidden="true">
+  <div class="bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="passTitle">
+    <div class="grab"></div>
+    <h2 id="passTitle">設定をひらく</h2>
+    <p class="lead">4桁のパスコードを入れてください。</p>
+    <form id="passForm" autocomplete="off">
+      <input class="input pass" id="passInput" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" aria-label="パスコード">
+      <div class="err" id="passErr"></div>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-close>とじる</button>
+        <button type="submit" class="btn primary" id="passOk">ひらく</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 管理画面 -->
+<div class="modal" id="adminModal" aria-hidden="true">
+  <div class="bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="grab"></div>
+    <h2 id="adminTitle">ふたりの予定</h2>
+    <p class="lead" id="adminLead">保存すると、ふたりの画面にすぐ反映されます。</p>
+
+    <div class="field">
+      <label for="fName">予定の名前</label>
+      <input class="input" id="fName" maxlength="160" placeholder="例：ふたりのカフェ時間">
+      <div class="counter"><span id="fNameCount">0</span> / 160</div>
+    </div>
+    <div class="field">
+      <label for="fDate">日付</label>
+      <input class="input" id="fDate" type="date">
+    </div>
+
+    <div class="divider"></div>
+    <div class="field">
+      <div class="lab">NEXT LITTLE JOY の写真</div>
+      <div class="preview">
+        <div class="joy" id="pvJoy">
+          <img id="pvImg" alt="">
+          <div class="over"><div class="k">NEXT LITTLE JOY</div><div class="t" id="pvName"></div><div class="s"></div></div>
+        </div>
+      </div>
+      <div class="row" style="justify-content:center">
+        <label class="btn" for="fFile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg>
+          写真をえらぶ
+        </label>
+        <button class="btn ghost" id="resetImg" hidden>最初の画像に戻す</button>
+      </div>
+      <input type="file" id="fFile" accept="image/jpeg,image/png,image/webp" hidden>
+      <div id="posBox" hidden>
+        <div class="slider"><span>よこ位置</span><input type="range" id="fPosX" min="0" max="100" step="1"></div>
+        <div class="slider"><span>たて位置</span><input type="range" id="fPosY" min="0" max="100" step="1"></div>
+      </div>
+      <p class="hint" style="text-align:center;margin-top:8px">JPG・PNG・WebP（12MBまで）。白いカードと文字はそのまま残ります。</p>
+    </div>
+
+    <div class="divider"></div>
+    <div class="field">
+      <label for="fPass">パスコードを変える（4桁・変えないときは空のまま）</label>
+      <input class="input" id="fPass" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••">
+    </div>
+
+    <div class="err" id="adminErr"></div>
+    <div class="actions">
+      <button class="btn ghost" data-close>とじる</button>
+      <button class="btn primary" id="saveBtn">保存する</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ===== 共有データベース（Supabase） =====
+     URL と Publishable key は公開しても安全なキー。
+     読み書きは「合言葉＋パスコード」付きの関数経由のみ（テーブルへの直接アクセスは不可）。 */
+  const SUPABASE_URL = "https://rbmeapmglmjnypfgrrij.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_7mCo7VvdkvGYO62n2jLykw_O9qpiuPy";
+
+  const LS = {
+    key: "soonsoon.key",
+    cache: "soonsoon.cache",
+    image: "soonsoon.image",
+    local: "soonsoon.local",
+    settings: "gentle-countdown-settings",
+    lastNotify: "gentle-countdown-last-notification",
+  };
+  const ls = {
+    get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); return true; } catch (_) { return false; } },
+    getJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (_) { return d; } },
+    setJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (_) { return false; } },
+  };
+  const $ = (id) => document.getElementById(id);
+
+  /* ===== 日付 ===== */
+  const pad = (n) => String(n).padStart(2, "0");
+  const ymd = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const parseYmd = (s) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  };
+  const addDays = (n) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return ymd(d); };
+  const dayDiff = (s) => {
+    const t = parseYmd(s); if (!t) return null;
+    const n = new Date(); const today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    return Math.round((t - today) / 86400000);
+  };
+  const WD = ["日", "月", "火", "水", "木", "金", "土"];
+  const jpDate = (s) => { const d = parseYmd(s); return d ? `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日（${WD[d.getDay()]}）` : ""; };
+
+  /* ===== 最初の画像（やわらかいイラスト） ===== */
+  const DEFAULT_IMG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde6d6"/><stop offset=".55" stop-color="#f9d6c4"/><stop offset="1" stop-color="#f6e7d6"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fbbf9f"/><stop offset="1" stop-color="#f6b293" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#sky)"/>
+  <circle cx="292" cy="128" r="120" fill="url(#sun)" opacity=".7"/>
+  <circle cx="292" cy="128" r="48" fill="#f7b796"/>
+  <g fill="#fff6ee" opacity=".85">
+    <ellipse cx="96" cy="96" rx="46" ry="14"/><ellipse cx="126" cy="86" rx="30" ry="14"/>
+    <ellipse cx="330" cy="226" rx="38" ry="11"/><ellipse cx="352" cy="218" rx="22" ry="10"/>
+  </g>
+  <path d="M0 300 C 80 262, 150 282, 220 270 S 340 250, 400 268 L400 500 L0 500 Z" fill="#e3edd9"/>
+  <path d="M0 330 C 90 300, 170 322, 250 308 S 360 296, 400 306 L400 500 L0 500 Z" fill="#d4e3cb"/>
+  <rect x="40" y="322" width="320" height="10" rx="5" fill="#c99c7d"/>
+  <g>
+    <path d="M112 262 h54 v34 a22 22 0 0 1 -22 22 h-10 a22 22 0 0 1 -22 -22 z" fill="#fffaf4" stroke="#d77961" stroke-width="3"/>
+    <path d="M166 272 a12 12 0 0 1 0 22" fill="none" stroke="#d77961" stroke-width="3"/>
+    <path d="M128 250 c-6 -10 6 -14 0 -26 M146 250 c-6 -10 6 -14 0 -26" fill="none" stroke="#e6a58e" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+    <ellipse cx="139" cy="320" rx="40" ry="5" fill="#fff6ee"/>
+  </g>
+  <g>
+    <path d="M226 270 h46 v28 a19 19 0 0 1 -19 19 h-8 a19 19 0 0 1 -19 -19 z" fill="#fffaf4" stroke="#8fac84" stroke-width="3"/>
+    <path d="M272 279 a10 10 0 0 1 0 19" fill="none" stroke="#8fac84" stroke-width="3"/>
+    <path d="M249 258 c-5 -9 5 -12 0 -22" fill="none" stroke="#b9cdb0" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
+    <ellipse cx="249" cy="320" rx="34" ry="4.5" fill="#fff6ee"/>
+  </g>
+  <path d="M196 228 c-6 -8 -18 -2 -12 8 l12 12 l12 -12 c6 -10 -6 -16 -12 -8z" fill="#e88f78" opacity=".85"/>
+  <g fill="#fffaf4"><circle cx="60" cy="180" r="2.2"/><circle cx="356" cy="60" r="1.8"/><circle cx="210" cy="60" r="1.6"/><circle cx="34" cy="250" r="1.6"/></g>
+</svg>`);
+
+  /* ===== 状態 ===== */
+  const DEFAULT_SHARED = () => ({ event_name: "ふたりのカフェ時間", event_date: addDays(9), image_version: 0, has_image: false, pos_x: 50, pos_y: 50, is_initial: true });
+  let shared = Object.assign(DEFAULT_SHARED(), ls.getJSON(LS.cache, {}));
+  let imageCache = ls.getJSON(LS.image, null); // { version, data }
+  let currentPass = null;
+  let backend = null;
+  let mode = "loading"; // loading | live | error | local
+
+  /* ===== 合言葉（URLの #以降） ===== */
+  function readKey() {
+    const h = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
+    if (/^[A-Za-z0-9_-]{8,64}$/.test(h)) { ls.set(LS.key, h); return h; }
+    const saved = ls.get(LS.key);
+    if (saved && /^[A-Za-z0-9_-]{8,64}$/.test(saved)) { try { history.replaceState(null, "", "#" + saved); } catch (_) {} return saved; }
+    return null;
+  }
+
+  /* ===== 保存先：共有（Supabase） ===== */
+  function remoteBackend(key) {
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+    const call = async (fn, args) => {
+      const { data, error } = await sb.rpc(fn, Object.assign({ p_key: key }, args || {}));
+      if (error) {
+        const e = new Error(error.message || "error");
+        e.code = (error.code === "42501" || /forbidden/i.test(error.message || "")) ? "forbidden"
+          : (error.code === "PGRST202" || /could not find the function/i.test(error.message || "")) ? "setup" : "network";
+        throw e;
+      }
+      return data;
+    };
+    return {
+      kind: "remote",
+      get: () => call("soon_get"),
+      image: () => call("soon_image"),
+      verify: (pass) => call("soon_verify", { p_pass: pass }),
+      update: (p) => call("soon_update", {
+        p_pass: p.pass, p_name: p.name, p_date: p.date, p_image_mode: p.imageMode, p_image: p.imageMode === "set" ? p.image : null,
+        p_pos_x: p.posX, p_pos_y: p.posY, p_new_pass: p.newPass || null,
+      }),
+    };
+  }
+
+  /* ===== 保存先：この端末だけ（合言葉なしで開いたとき） ===== */
+  function localBackend() {
+    const read = () => Object.assign({ passcode: "1234", image_data: null }, DEFAULT_SHARED(), ls.getJSON(LS.local, {}));
+    return {
+      kind: "local",
+      async get() { const r = read(); const { passcode, image_data, ...pub } = r; return Object.assign(pub, { has_image: !!image_data }); },
+      async image() { const r = read(); return { version: r.image_version, data: r.image_data }; },
+      async verify(pass) { return { ok: read().passcode === pass, locked: false }; },
+      async update(p) {
+        const r = read();
+        if (r.passcode !== p.pass) return { ok: false, locked: false };
+        r.event_name = p.name; r.event_date = p.date; r.pos_x = p.posX; r.pos_y = p.posY; r.is_initial = false;
+        if (p.imageMode === "set") { r.image_data = p.image; r.image_version++; }
+        if (p.imageMode === "clear") { r.image_data = null; r.image_version++; }
+        if (p.newPass) r.passcode = p.newPass;
+        if (!ls.setJSON(LS.local, r)) throw Object.assign(new Error("quota"), { code: "quota" });
+        return { ok: true, locked: false };
+      },
+    };
+  }
+
+  /* ===== 表示 ===== */
+  const SYNC_TEXT = { loading: "同期中", live: "ふたりで共有中", error: "同期を確認", local: "この端末だけ" };
+  function setMode(m) { mode = m; const el = $("sync"); el.dataset.s = m; el.textContent = SYNC_TEXT[m]; }
+
+  function currentImage() {
+    if (shared.has_image && imageCache && imageCache.data && imageCache.version === shared.image_version) return imageCache.data;
+    if (shared.has_image && imageCache && imageCache.data) return imageCache.data; // 新しい写真を取得するまでのあいだ
+    return null;
+  }
+
+  function render() {
+    const name = shared.event_name || "ふたりの予定";
+    $("evName").textContent = name;
+    $("joyName").textContent = name;
+    const dd = jpDate(shared.event_date);
+    $("evDate").textContent = dd;
+    $("joyDate").textContent = dd;
+
+    const diff = dayDiff(shared.event_date);
+    const days = $("days");
+    if (diff === null) days.innerHTML = "";
+    else if (diff > 0) days.innerHTML = `<span class="pre">あと</span><span class="num">${diff}</span><span class="post">日</span>`;
+    else if (diff === 0) days.innerHTML = `<span class="pre">いよいよ</span><span class="today">今日</span>`;
+    else days.innerHTML = `<span class="pre">思い出を</span><span class="num">${-diff}</span><span class="post">日</span>`;
+
+    const img = currentImage();
+    const el = $("joyImg");
+    const src = img || DEFAULT_IMG;
+    if (el.getAttribute("src") !== src) el.setAttribute("src", src);
+    el.style.objectPosition = img ? `${clampPos(shared.pos_x)}% ${clampPos(shared.pos_y)}%` : "50% 50%";
+
+    $("welcome").hidden = !shared.is_initial;
+    const canShare = backend && backend.kind === "remote";
+    $("welcomeCopy").hidden = !canShare;
+    $("footCopy").hidden = !canShare;
+    $("welcomeText").textContent = canShare
+      ? "このページのURLを相手に送って開いてもらうと、ふたりで同じ画面を見られます。右上の設定から、次の予定を入れてみてください。"
+      : "いまはこの端末だけに保存されています。ふたりで共有するときは、共有用のURL（#から始まる合言葉付き）から開いてください。";
+    renderNotify();
+  }
+  const clampPos = (v) => { v = Number(v); return Number.isFinite(v) ? Math.min(100, Math.max(0, Math.round(v))) : 50; };
+
+  /* ===== トースト ===== */
+  function toast(msg, ms = 2600) {
+    const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+    $("toasts").appendChild(t); setTimeout(() => t.remove(), ms);
+  }
+
+  /* ===== 同期 ===== */
+  let pollTimer = null, seq = 0, failShown = false, imgLoading = false;
+  async function refresh() {
+    if (!backend) return;
+    const my = ++seq;
+    try {
+      const d = await backend.get();
+      if (my !== seq) return;
+      shared = {
+        event_name: String(d.event_name || ""), event_date: String(d.event_date || ""),
+        image_version: Number(d.image_version) || 0, has_image: !!d.has_image,
+        pos_x: clampPos(d.pos_x), pos_y: clampPos(d.pos_y), is_initial: !!d.is_initial,
+      };
+      ls.setJSON(LS.cache, shared);
+      setMode(backend.kind === "local" ? "local" : "live");
+      failShown = false;
+      render();
+      if (shared.has_image && (!imageCache || imageCache.version !== shared.image_version)) loadImage();
+    } catch (e) {
+      if (my !== seq) return;
+      setMode("error");
+      if (!failShown) {
+        failShown = true;
+        if (e.code === "forbidden") toast("合言葉が見つかりません。共有用のURLから開き直してください", 6000);
+        else if (e.code === "setup") toast("共有の準備がまだ終わっていません", 6000);
+        else toast("いまは同期できません。表示は前回の内容です", 4000);
+      }
+    }
+  }
+  async function loadImage() {
+    if (imgLoading) return; imgLoading = true;
+    try {
+      const r = await backend.image();
+      if (r && r.data) {
+        imageCache = { version: Number(r.version) || 0, data: r.data };
+        if (!ls.setJSON(LS.image, imageCache)) { try { localStorage.removeItem(LS.image); } catch (_) {} }
+      } else imageCache = null;
+      render();
+    } catch (_) {} finally { imgLoading = false; }
+  }
+  function schedule() {
+    clearTimeout(pollTimer);
+    const visible = document.visibilityState === "visible";
+    pollTimer = setTimeout(async () => { await refresh(); schedule(); }, visible ? 2500 : 20000);
+  }
+
+  /* ===== モーダル ===== */
+  function openModal(id) {
+    const m = $(id); m.classList.add("open"); m.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+  function closeModal(id) {
+    const m = $(id); m.classList.remove("open"); m.setAttribute("aria-hidden", "true");
+    if (!document.querySelector(".modal.open")) document.body.style.overflow = "";
+  }
+  document.querySelectorAll(".modal").forEach((m) => m.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]")) { e.preventDefault(); closeModal(m.id); }
+  }));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach((m) => closeModal(m.id)); });
+
+  function openPass() {
+    if (!backend) { toast("読み込み中です。少し待ってからもう一度どうぞ"); return; }
+    $("passInput").value = ""; $("passErr").textContent = "";
+    openModal("passModal");
+    setTimeout(() => $("passInput").focus(), 60);
+  }
+  $("openAdmin").addEventListener("click", openPass);
+  $("welcomeOpen").addEventListener("click", openPass);
+  $("passInput").addEventListener("input", (e) => {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+    $("passErr").textContent = "";
+    if (e.target.value.length === 4) $("passForm").requestSubmit ? $("passForm").requestSubmit() : $("passOk").click();
+  });
+  let verifying = false;
+  $("passForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const v = $("passInput").value;
+    if (!/^\d{4}$/.test(v)) { $("passErr").textContent = "4桁の数字を入れてください"; return; }
+    if (verifying) return; verifying = true; $("passOk").disabled = true;
+    try {
+      const r = await backend.verify(v);
+      if (r && r.locked) { $("passErr").textContent = "少し時間をおいてから、もう一度どうぞ"; return; }
+      if (!r || !r.ok) { $("passErr").textContent = "パスコードが違うみたいです"; $("passInput").value = ""; return; }
+      currentPass = v;
+      closeModal("passModal");
+      openAdmin();
+    } catch (err) {
+      $("passErr").textContent = err.code === "setup" ? "共有の準備がまだ終わっていません" : "つながりませんでした。もう一度どうぞ";
+    } finally { verifying = false; $("passOk").disabled = false; }
+  });
+
+  /* ===== 管理画面 ===== */
+  let draft = null;
+  function openAdmin() {
+    draft = { name: shared.event_name, date: shared.event_date, imageMode: "keep", image: null, posX: shared.pos_x, posY: shared.pos_y };
+    $("fName").value = draft.name; $("fNameCount").textContent = draft.name.length;
+    $("fDate").value = draft.date;
+    $("fPass").value = ""; $("adminErr").textContent = "";
+    $("adminLead").textContent = backend.kind === "remote" ? "保存すると、ふたりの画面にすぐ反映されます。" : "この端末だけに保存されます。";
+    renderPreview();
+    openModal("adminModal");
+  }
+  function draftImage() {
+    if (draft.imageMode === "set") return draft.image;
+    if (draft.imageMode === "clear") return null;
+    return currentImage();
+  }
+  function renderPreview() {
+    const img = draftImage();
+    $("pvImg").setAttribute("src", img || DEFAULT_IMG);
+    $("pvImg").style.objectPosition = img ? `${draft.posX}% ${draft.posY}%` : "50% 50%";
+    $("pvName").textContent = draft.name || "ふたりの予定";
+    $("resetImg").hidden = !img;
+    $("posBox").hidden = !img;
+    $("fPosX").value = draft.posX; $("fPosY").value = draft.posY;
+  }
+  $("fName").addEventListener("input", (e) => { draft.name = e.target.value; $("fNameCount").textContent = e.target.value.length; $("pvName").textContent = draft.name || "ふたりの予定"; });
+  $("fDate").addEventListener("input", (e) => { draft.date = e.target.value; });
+  $("fPosX").addEventListener("input", (e) => { draft.posX = clampPos(e.target.value); $("pvImg").style.objectPosition = `${draft.posX}% ${draft.posY}%`; });
+  $("fPosY").addEventListener("input", (e) => { draft.posY = clampPos(e.target.value); $("pvImg").style.objectPosition = `${draft.posX}% ${draft.posY}%`; });
+  $("fPass").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); });
+  $("resetImg").addEventListener("click", () => { draft.imageMode = "clear"; draft.image = null; draft.posX = 50; draft.posY = 50; renderPreview(); });
+
+  $("fFile").addEventListener("change", async (e) => {
+    const file = e.target.files && e.target.files[0]; e.target.value = "";
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { toast("JPG・PNG・WebPの写真を選んでください"); return; }
+    if (file.size > 12 * 1024 * 1024) { toast("12MBまでの写真を選んでください"); return; }
+    try {
+      $("adminErr").textContent = "写真を整えています…";
+      const data = await shrinkImage(file);
+      draft.imageMode = "set"; draft.image = data; draft.posX = 50; draft.posY = 50;
+      $("adminErr").textContent = "";
+      renderPreview();
+    } catch (_) { $("adminErr").textContent = "この写真は読み込めませんでした"; }
+  });
+
+  // 写真を長い辺1600pxまでのJPEGに整える（きれいさを保ちつつ、軽くする）
+  function loadImg(file) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file); const im = new Image();
+      im.onload = () => { URL.revokeObjectURL(url); res(im); };
+      im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("load")); };
+      im.src = url;
+    });
+  }
+  async function shrinkImage(file) {
+    const im = await loadImg(file);
+    let max = 1600, q = 0.86, out = "";
+    for (let i = 0; i < 5; i++) {
+      const s = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+      const w = Math.max(1, Math.round(im.naturalWidth * s)), h = Math.max(1, Math.round(im.naturalHeight * s));
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const ctx = c.getContext("2d"); ctx.fillStyle = "#fff9f1"; ctx.fillRect(0, 0, w, h); ctx.drawImage(im, 0, 0, w, h);
+      out = c.toDataURL("image/jpeg", q);
+      if (out.length <= 1800000) return out;
+      max = Math.round(max * 0.82); q = Math.max(0.7, q - 0.05);
+    }
+    return out;
+  }
+
+  let saving = false;
+  $("saveBtn").addEventListener("click", async () => {
+    const name = (draft.name || "").trim();
+    if (!name) { $("adminErr").textContent = "予定の名前を入れてください"; return; }
+    if (name.length > 160) { $("adminErr").textContent = "名前は160文字までです"; return; }
+    if (!parseYmd(draft.date)) { $("adminErr").textContent = "日付を選んでください"; return; }
+    const newPass = $("fPass").value;
+    if (newPass && !/^\d{4}$/.test(newPass)) { $("adminErr").textContent = "新しいパスコードは4桁の数字です"; return; }
+    if (saving) return; saving = true; $("saveBtn").disabled = true; $("adminErr").textContent = "保存しています…";
+    try {
+      const r = await backend.update({ pass: currentPass, name, date: draft.date, imageMode: draft.imageMode, image: draft.image, posX: draft.posX, posY: draft.posY, newPass });
+      if (r && r.locked) { $("adminErr").textContent = "少し時間をおいてから、もう一度どうぞ"; return; }
+      if (!r || !r.ok) { $("adminErr").textContent = "パスコードが変わったようです。開き直してください"; return; }
+      if (newPass) currentPass = newPass;
+      // すぐ画面に反映
+      const nextVersion = draft.imageMode === "keep" ? shared.image_version : shared.image_version + 1;
+      if (draft.imageMode === "set") { imageCache = { version: nextVersion, data: draft.image }; if (!ls.setJSON(LS.image, imageCache)) { try { localStorage.removeItem(LS.image); } catch (_) {} } }
+      if (draft.imageMode === "clear") { imageCache = null; try { localStorage.removeItem(LS.image); } catch (_) {} }
+      shared = Object.assign({}, shared, {
+        event_name: name, event_date: draft.date, pos_x: draft.posX, pos_y: draft.posY, is_initial: false,
+        image_version: nextVersion, has_image: draft.imageMode === "set" ? true : draft.imageMode === "clear" ? false : shared.has_image,
+      });
+      ls.setJSON(LS.cache, shared);
+      render();
+      closeModal("adminModal");
+      toast(newPass ? "保存しました（パスコードも変えました）" : "保存しました");
+      refresh();
+    } catch (err) {
+      $("adminErr").textContent = err.code === "quota" ? "写真が大きすぎて保存できませんでした" : "保存できませんでした。電波の良い場所でもう一度どうぞ";
+    } finally { saving = false; $("saveBtn").disabled = false; }
+  });
+
+  /* ===== URLコピー ===== */
+  async function copyUrl() {
+    const url = location.href;
+    try { await navigator.clipboard.writeText(url); toast("URLをコピーしました"); }
+    catch (_) {
+      const t = document.createElement("textarea"); t.value = url; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
+      t.remove(); toast(ok ? "URLをコピーしました" : "コピーできませんでした。アドレスバーのURLを送ってください", 3500);
+    }
+  }
+  $("welcomeCopy").addEventListener("click", copyUrl);
+  $("footCopy").addEventListener("click", copyUrl);
+
+  /* ===== 毎日のお知らせ（端末ごと） ===== */
+  let notifySettings = Object.assign({ enabled: false, time: "08:00" }, ls.getJSON(LS.settings, {}));
+  const hasNotification = "Notification" in window;
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const nowHM = () => { const d = new Date(); return pad(d.getHours()) + ":" + pad(d.getMinutes()); };
+
+  function notifyText() {
+    const diff = dayDiff(shared.event_date);
+    const name = shared.event_name || "ふたりの予定";
+    if (diff === null || diff < 0) return null;
+    if (diff === 0) return `今日は${name}の日だよ！`;
+    return `${name}まで あと${diff}日だよ！`;
+  }
+  function renderNotify() {
+    const on = !!notifySettings.enabled;
+    $("notifySwitch").setAttribute("aria-checked", String(on));
+    $("notifyBody").hidden = !on;
+    $("notifyTime").value = notifySettings.time;
+    if (!on) return;
+    const perm = hasNotification ? Notification.permission : "unsupported";
+    $("permBtn").hidden = perm !== "default";
+    let hint = "";
+    if (perm === "unsupported") {
+      hint = isIOS && !isStandalone
+        ? "iPhoneでは、Safariの共有ボタンから「ホーム画面に追加」して開くと通知を使えます。"
+        : "このブラウザでは通知を使えません。アプリを開けば、いつでも次の予定を確認できます。";
+    } else if (perm === "denied") {
+      hint = "通知がオフになっています。使うときは、端末の設定からこのサイトの通知を許可してください。";
+    } else if (perm === "default") {
+      hint = "「通知を許可する」を押すと、お知らせが届くようになります。";
+    } else {
+      const t = notifyText();
+      hint = `毎日 ${notifySettings.time} ごろに${t ? `「${t}」と` : ""}お知らせします。この端末だけの設定です。アプリを閉じているときは届かないこともあります。`;
+    }
+    $("notifyHint").textContent = hint;
+  }
+  function saveNotify() { ls.setJSON(LS.settings, notifySettings); renderNotify(); }
+  async function askPermission() {
+    if (!hasNotification) return;
+    try { await Notification.requestPermission(); } catch (_) {}
+    renderNotify();
+  }
+  $("notifySwitch").addEventListener("click", async () => {
+    notifySettings.enabled = !notifySettings.enabled;
+    if (notifySettings.enabled && nowHM() >= notifySettings.time) ls.set(LS.lastNotify, ymd(new Date())); // 今日の分はもう過ぎたので明日から
+    saveNotify();
+    if (notifySettings.enabled && hasNotification && Notification.permission === "default") askPermission();
+  });
+  $("permBtn").addEventListener("click", askPermission);
+  $("notifyTime").addEventListener("change", (e) => {
+    if (!/^\d{2}:\d{2}$/.test(e.target.value)) return;
+    notifySettings.time = e.target.value;
+    const today = ymd(new Date());
+    if (e.target.value > nowHM() && ls.get(LS.lastNotify) === today) ls.set(LS.lastNotify, "");
+    else if (e.target.value <= nowHM() && ls.get(LS.lastNotify) !== today) ls.set(LS.lastNotify, today);
+    saveNotify();
+  });
+  async function showNotification(body) {
+    const opts = { body, icon: "icon-192.png", badge: "icon-192.png", tag: "soonsoon-daily" };
+    try {
+      if ("serviceWorker" in navigator) {
+        const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(() => r(null), 1500))]);
+        if (reg && reg.showNotification) { await reg.showNotification("soon soon", opts); return; }
+      }
+    } catch (_) {}
+    try { new Notification("soon soon", opts); } catch (_) {}
+  }
+  function tickNotify() {
+    if (!notifySettings.enabled || !hasNotification || Notification.permission !== "granted") return;
+    if (mode === "loading") return;
+    const today = ymd(new Date());
+    if (ls.get(LS.lastNotify) === today) return;
+    if (nowHM() < notifySettings.time) return;
+    ls.set(LS.lastNotify, today);
+    const t = notifyText();
+    if (t) showNotification(t);
+  }
+  setInterval(tickNotify, 20000);
+
+  /* ===== 日付が変わったら表示を更新 ===== */
+  let lastDay = ymd(new Date());
+  setInterval(() => { const d = ymd(new Date()); if (d !== lastDay) { lastDay = d; render(); } }, 30000);
+
+  /* ===== PWA（最新版を優先） ===== */
+  if ("serviceWorker" in navigator) {
+    let reloaded = false;
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || reloaded) return; reloaded = true; location.reload();
+    });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => { try { reg.update(); } catch (_) {} }).catch(() => {});
+  }
+
+  /* ===== はじめる ===== */
+  render();
+  (async () => {
+    const key = readKey();
+    if (!key) {
+      backend = localBackend();
+      setMode("local");
+    } else if (!window.supabase || !window.supabase.createClient) {
+      setMode("error");
+      toast("共有データを読み込めません。電波の良い場所で開き直してください", 6000);
+      return;
+    } else {
+      backend = remoteBackend(key);
+    }
+    await refresh();
+    tickNotify();
+    schedule();
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { refresh(); tickNotify(); schedule(); } });
+    window.addEventListener("online", () => refresh());
+  })();
+})();
+</script>
+</body>
+</html>

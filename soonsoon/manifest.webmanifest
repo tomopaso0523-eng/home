@@ -1,0 +1,16 @@
+{
+  "name": "soon soon",
+  "short_name": "soon soon",
+  "description": "ふたりの次の楽しみを、静かに眺める小さなカウントダウン",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF9F1",
+  "theme_color": "#D77961",
+  "lang": "ja",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
