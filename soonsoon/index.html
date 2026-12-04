@@ -59,7 +59,7 @@
   header { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
   .mark { width: 44px; height: 44px; flex: none; }
   .brand { flex: 1; min-width: 0; }
-  .eyebrow { font-family: var(--serif); font-size: 10px; letter-spacing: .16em; white-space: nowrap; overflow: hidden; text-overflow: clip; color: var(--ink-faint); text-transform: uppercase; line-height: 1.2; }
+  .eyebrow { font-family: var(--serif); font-size: 10px; letter-spacing: .16em; line-height: 1.35; color: var(--ink-faint); text-transform: uppercase; line-height: 1.2; }
   h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 26px; letter-spacing: -.01em; line-height: 1.1; }
   .sync {
     display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
@@ -143,10 +143,14 @@
 
   /* お知らせ */
   .notice { margin-top: 18px; }
-  .notice .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .notice h3 { margin: 0; font-size: 15px; font-weight: 700; }
-  .notice .sub { font-size: 12.5px; color: var(--ink-soft); margin: 6px 0 0; }
-  .notice .body { margin-top: 14px; display: grid; gap: 12px; }
+  .notice .sub { font-size: 12px; color: var(--ink-faint); margin: 2px 0 4px; }
+  .notice .opt { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .notice .sub + .opt { border-top: 0; }
+  .notice .opt-title { font-size: 14px; font-weight: 500; }
+  .notice .opt-sub { font-size: 12px; color: var(--ink-soft); line-height: 1.55; margin-top: 1px; }
+  .notice .time { margin: -4px 0 14px; }
+  .notice .body { margin-top: 4px; display: grid; gap: 12px; }
   .notice .time { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--cream-2); border: 1px solid var(--line); }
   .notice .time label { font-size: 13.5px; }
   input[type="time"] {
@@ -268,18 +272,27 @@
   </main>
 
   <section class="card notice fade d4">
-    <div class="head">
-      <div>
-        <h3>毎日のお知らせ</h3>
+    <h3>お知らせ</h3>
+    <p class="sub">この端末だけの設定です。</p>
+    <div class="opt">
+      <div class="opt-text">
+        <div class="opt-title">毎日のお知らせ</div>
+        <div class="opt-sub">決めた時刻に、次の予定までの日数をそっと届けます</div>
       </div>
       <button class="switch" id="notifySwitch" role="switch" aria-checked="false" aria-label="毎日のお知らせ"></button>
     </div>
-    <p class="sub" id="notifySub">決めた時刻に、次の予定までの日数をそっとお知らせします。</p>
-    <div class="body" id="notifyBody" hidden>
-      <div class="time">
-        <label for="notifyTime">お知らせの時刻</label>
-        <input type="time" id="notifyTime" value="08:00">
+    <div class="time" id="timeRow" hidden>
+      <label for="notifyTime">お知らせの時刻</label>
+      <input type="time" id="notifyTime" value="08:00">
+    </div>
+    <div class="opt">
+      <div class="opt-text">
+        <div class="opt-title">予定が更新されたとき</div>
+        <div class="opt-sub">相手が予定や写真を変えたら届きます</div>
       </div>
+      <button class="switch" id="updateSwitch" role="switch" aria-checked="false" aria-label="予定が更新されたときのお知らせ"></button>
+    </div>
+    <div class="body" id="notifyBody" hidden>
       <button class="btn" id="permBtn" hidden>通知を許可する</button>
       <p class="hint" id="notifyHint"></p>
     </div>
@@ -381,6 +394,7 @@
     cache: "soonsoon.cache",
     image: "soonsoon.image",
     local: "soonsoon.local",
+    device: "soonsoon.device",
     settings: "gentle-countdown-settings",
     lastNotify: "gentle-countdown-last-notification",
   };
@@ -391,6 +405,14 @@
     setJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (_) { return false; } },
   };
   const $ = (id) => document.getElementById(id);
+
+  // 通知用の公開鍵（公開しても安全）と、この端末の名札
+  const VAPID_PUBLIC = "BFSMIMrY7FA1nJEAop1QajkxCsmXB7IoMZMPNODx34AQpH57PmhhE7h1-Pm6ij-zeb3EhH1_xeQOnZ9w1YHJUqM";
+  const DEVICE_ID = ls.get(LS.device) || (() => {
+    let v = "dev_";
+    try { v += crypto.randomUUID(); } catch (_) { v += Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+    ls.set(LS.device, v); return v;
+  })();
 
   /* ===== 日付 ===== */
   const pad = (n) => String(n).padStart(2, "0");
@@ -478,10 +500,19 @@
       get: () => call("soon_get"),
       image: () => call("soon_image"),
       verify: (pass) => call("soon_verify", { p_pass: pass }),
-      update: (p) => call("soon_update", {
-        p_pass: p.pass, p_name: p.name, p_date: p.date, p_image_mode: p.imageMode, p_image: p.imageMode === "set" ? p.image : null,
-        p_pos_x: p.posX, p_pos_y: p.posY, p_new_pass: p.newPass || null,
+      async update(p) {
+        const args = {
+          p_pass: p.pass, p_name: p.name, p_date: p.date, p_image_mode: p.imageMode, p_image: p.imageMode === "set" ? p.image : null,
+          p_pos_x: p.posX, p_pos_y: p.posY, p_new_pass: p.newPass || null,
+        };
+        try { return await call("soon_update", Object.assign({ p_device: DEVICE_ID }, args)); }
+        catch (e) { if (e.code === "setup") return call("soon_update", args); throw e; } // 通知の準備前のデータベースでも保存できるように
+      },
+      pushSave: (s) => call("soon_push_save", {
+        p_endpoint: s.endpoint, p_p256dh: s.p256dh, p_auth: s.auth, p_device: DEVICE_ID,
+        p_daily: s.daily, p_on_update: s.onUpdate, p_time: s.time, p_tz: s.tz,
       }),
+      pushDelete: (endpoint) => call("soon_push_delete", { p_endpoint: endpoint }),
     };
   }
 
@@ -760,12 +791,17 @@
   $("welcomeCopy").addEventListener("click", copyUrl);
   $("footCopy").addEventListener("click", copyUrl);
 
-  /* ===== 毎日のお知らせ（端末ごと） ===== */
-  let notifySettings = Object.assign({ enabled: false, time: "08:00" }, ls.getJSON(LS.settings, {}));
+  /* ===== お知らせ（端末ごと）=====
+     共有モード：サーバーから届く通知（Web Push）。アプリを閉じていても届く
+     この端末だけモード／未対応ブラウザ：アプリを開いている間だけ、毎日のお知らせを出す */
+  let notifySettings = Object.assign({ enabled: false, time: "08:00", onUpdate: false }, ls.getJSON(LS.settings, {}));
   const hasNotification = "Notification" in window;
+  const pushSupported = hasNotification && "serviceWorker" in navigator && "PushManager" in window;
   const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
   const nowHM = () => { const d = new Date(); return pad(d.getHours()) + ":" + pad(d.getMinutes()); };
+  const wantAny = () => !!(notifySettings.enabled || notifySettings.onUpdate);
+  let pushState = "idle"; // idle | working | ready | off | error | setup
 
   function notifyText() {
     const diff = dayDiff(shared.event_date);
@@ -774,42 +810,106 @@
     if (diff === 0) return `今日は${name}の日だよ！`;
     return `${name}まで あと${diff}日だよ！`;
   }
+  const usePush = () => pushSupported && backend && backend.kind === "remote";
+
   function renderNotify() {
-    const on = !!notifySettings.enabled;
-    $("notifySwitch").setAttribute("aria-checked", String(on));
-    $("notifyBody").hidden = !on;
+    $("notifySwitch").setAttribute("aria-checked", String(!!notifySettings.enabled));
+    $("updateSwitch").setAttribute("aria-checked", String(!!notifySettings.onUpdate));
+    $("timeRow").hidden = !notifySettings.enabled;
     $("notifyTime").value = notifySettings.time;
+    const on = wantAny();
+    $("notifyBody").hidden = !on;
     if (!on) return;
     const perm = hasNotification ? Notification.permission : "unsupported";
-    $("permBtn").hidden = perm !== "default";
+    $("permBtn").hidden = !(perm === "default" || (perm === "granted" && pushState === "error"));
+    $("permBtn").textContent = perm === "default" ? "通知を許可する" : "もう一度ためす";
     let hint = "";
-    if (perm === "unsupported") {
-      hint = isIOS && !isStandalone
-        ? "iPhoneでは、Safariの共有ボタンから「ホーム画面に追加」して開くと通知を使えます。"
-        : "このブラウザでは通知を使えません。アプリを開けば、いつでも次の予定を確認できます。";
+    if (!pushSupported && isIOS && !isStandalone) {
+      hint = "iPhoneでは、Safariの共有ボタンから「ホーム画面に追加」して、ホーム画面のアイコンから開くとお知らせを使えます。";
+    } else if (perm === "unsupported") {
+      hint = "このブラウザではお知らせを使えません。アプリを開けば、いつでも次の予定を確認できます。";
     } else if (perm === "denied") {
-      hint = "通知がオフになっています。使うときは、端末の設定からこのサイトの通知を許可してください。";
+      hint = "通知がオフになっています。使うときは、端末の設定からこのアプリ（サイト）の通知を許可してください。";
     } else if (perm === "default") {
       hint = "「通知を許可する」を押すと、お知らせが届くようになります。";
+    } else if (backend && backend.kind === "local") {
+      hint = notifySettings.enabled ? `毎日 ${notifySettings.time} ごろにお知らせします（アプリを開いているときだけ）。共有用のURLから開くと、閉じていても届きます。` : "「予定が更新されたとき」は、共有用のURLから開くと使えます。";
+    } else if (!pushSupported) {
+      hint = notifySettings.enabled ? `毎日 ${notifySettings.time} ごろにお知らせします（このブラウザでは、アプリを開いているときだけ）。` : "このブラウザでは、閉じているときのお知らせを使えません。";
+    } else if (pushState === "working" || pushState === "idle") {
+      hint = "お知らせの準備をしています…";
+    } else if (pushState === "setup") {
+      hint = "お知らせのサーバー準備がまだ終わっていません。";
+    } else if (pushState === "error") {
+      hint = "お知らせの準備ができませんでした。電波の良い場所で「もう一度ためす」を押してください。";
     } else {
-      const t = notifyText();
-      hint = `毎日 ${notifySettings.time} ごろに${t ? `「${t}」と` : ""}お知らせします。この端末だけの設定です。アプリを閉じているときは届かないこともあります。`;
+      const parts = [];
+      if (notifySettings.enabled) parts.push(`毎日 ${notifySettings.time} ごろ`);
+      if (notifySettings.onUpdate) parts.push("予定や写真が更新されたとき");
+      hint = `${parts.join("と、")}にお知らせが届きます。アプリを閉じていても大丈夫です。`;
     }
     $("notifyHint").textContent = hint;
   }
   function saveNotify() { ls.setJSON(LS.settings, notifySettings); renderNotify(); }
-  async function askPermission() {
-    if (!hasNotification) return;
-    try { await Notification.requestPermission(); } catch (_) {}
-    renderNotify();
+
+  const b64ToBytes = (s) => {
+    const pad4 = "=".repeat((4 - (s.length % 4)) % 4);
+    const raw = atob((s + pad4).replace(/-/g, "+").replace(/_/g, "/"));
+    return Uint8Array.from(raw, (c) => c.charCodeAt(0));
+  };
+  const swReady = () => Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(() => r(null), 6000))]);
+
+  // サーバーに「この端末にお知らせを送ってね」と登録・更新・解除する
+  let pushBusy = null, pushAgain = false;
+  async function syncPush() {
+    if (!usePush()) { renderNotify(); return; }
+    if (pushBusy) { pushAgain = true; return pushBusy; }
+    pushBusy = (async () => {
+      try {
+        const reg = await swReady();
+        if (!reg) throw new Error("no sw");
+        let sub = await reg.pushManager.getSubscription();
+        if (!wantAny()) {
+          if (sub) { try { await backend.pushDelete(sub.endpoint); } catch (_) {} try { await sub.unsubscribe(); } catch (_) {} }
+          pushState = "off"; return;
+        }
+        if (Notification.permission !== "granted") { pushState = "idle"; return; }
+        pushState = "working"; renderNotify();
+        if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID_PUBLIC) });
+        const j = sub.toJSON();
+        let tz = "Asia/Tokyo"; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (_) {}
+        await backend.pushSave({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, daily: !!notifySettings.enabled, onUpdate: !!notifySettings.onUpdate, time: notifySettings.time, tz });
+        pushState = "ready";
+      } catch (e) {
+        pushState = e && e.code === "setup" ? "setup" : "error";
+      } finally {
+        pushBusy = null; renderNotify();
+        if (pushAgain) { pushAgain = false; syncPush(); }
+      }
+    })();
+    return pushBusy;
   }
-  $("notifySwitch").addEventListener("click", async () => {
+
+  // 許可のダイアログは「押した瞬間」に出す必要がある（iPhone）
+  async function askPermissionThenSync() {
+    if (hasNotification && Notification.permission === "default") {
+      try { await Notification.requestPermission(); } catch (_) {}
+    }
+    renderNotify();
+    syncPush();
+  }
+  $("notifySwitch").addEventListener("click", () => {
     notifySettings.enabled = !notifySettings.enabled;
     if (notifySettings.enabled && nowHM() >= notifySettings.time) ls.set(LS.lastNotify, ymd(new Date())); // 今日の分はもう過ぎたので明日から
     saveNotify();
-    if (notifySettings.enabled && hasNotification && Notification.permission === "default") askPermission();
+    askPermissionThenSync();
   });
-  $("permBtn").addEventListener("click", askPermission);
+  $("updateSwitch").addEventListener("click", () => {
+    notifySettings.onUpdate = !notifySettings.onUpdate;
+    saveNotify();
+    askPermissionThenSync();
+  });
+  $("permBtn").addEventListener("click", askPermissionThenSync);
   $("notifyTime").addEventListener("change", (e) => {
     if (!/^\d{2}:\d{2}$/.test(e.target.value)) return;
     notifySettings.time = e.target.value;
@@ -817,7 +917,10 @@
     if (e.target.value > nowHM() && ls.get(LS.lastNotify) === today) ls.set(LS.lastNotify, "");
     else if (e.target.value <= nowHM() && ls.get(LS.lastNotify) !== today) ls.set(LS.lastNotify, today);
     saveNotify();
+    syncPush();
   });
+
+  // サーバー通知を使えないときだけ：アプリを開いている間の毎日のお知らせ
   async function showNotification(body) {
     const opts = { body, icon: "icon-192.png", badge: "icon-192.png", tag: "soonsoon-daily" };
     try {
@@ -829,6 +932,7 @@
     try { new Notification("soon soon", opts); } catch (_) {}
   }
   function tickNotify() {
+    if (usePush()) return; // サーバーから届くので、ここでは出さない（二重にならないように）
     if (!notifySettings.enabled || !hasNotification || Notification.permission !== "granted") return;
     if (mode === "loading") return;
     const today = ymd(new Date());
@@ -869,8 +973,11 @@
       backend = remoteBackend(key);
     }
     await refresh();
+    renderNotify();
     tickNotify();
     schedule();
+    // 開くたびに、お知らせの登録を確認（時刻やタイムゾーンの更新・登録が消えていたら付け直す）
+    if (wantAny() && hasNotification && Notification.permission === "granted") syncPush();
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { refresh(); tickNotify(); schedule(); } });
     window.addEventListener("online", () => refresh());
   })();
