@@ -94,7 +94,7 @@ main.in-l{animation:inL .2s ease-out} main.in-r{animation:inR .2s ease-out}
 .ut .t{flex:1;min-width:0;font-weight:500;overflow-wrap:anywhere}
 
 /* timeline */
-.tl{position:relative;margin:0 16px 24px 0;height:calc(var(--hour) * 17 + 18px);cursor:copy;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tl{position:relative;margin:0 16px 24px 0;height:calc(var(--hour) * 18 + 18px);cursor:copy;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .draft{position:absolute;left:58px;right:4px;border-radius:12px;background:var(--accent-soft);border:2px dashed var(--accent);z-index:6;padding:4px 10px;font-size:12px;font-weight:800;color:var(--accent);pointer-events:none;font-variant-numeric:tabular-nums;box-shadow:var(--shadow);animation:pop .16s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
 .draft b{display:inline-block;font-size:13px;transform-origin:left center}
@@ -430,8 +430,8 @@ function parseQuick(raw){
 window.__parseQuick = parseQuick;
 
 /* ---------- rendering ---------- */
-/* the timeline shows 06:00–23:00 only; items outside that window are listed above it */
-const DS = 6*60, DE = 23*60;
+/* the timeline shows 06:00–24:00 only; items outside that window are listed above it */
+const DS = 6*60, DE = 24*60;
 const yOf = m => (m-DS)/60*hourPx()+6;
 const main = $("main");
 const hourPx = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hour"))||64;
@@ -466,7 +466,7 @@ function renderTimeline(){
   const row = it => '<div class="ut'+(it.done?" done":"")+'" data-id="'+it.id+'" role="button" tabindex="0">'+(it.start?'<span class="tm">'+it.start+'</span>':'')+'<span class="t">'+esc(it.title)+'</span>'+chk(it)+'</div>';
   let h = "";
   if(untimed.length) h += '<div class="untimed"><h3>時間を決めていない予定</h3>'+untimed.map(row).join("")+'</div>';
-  if(outside.length) h += '<div class="untimed"><h3>6時より前・23時以降</h3>'+outside.map(row).join("")+'</div>';
+  if(outside.length) h += '<div class="untimed"><h3>6時より前</h3>'+outside.map(row).join("")+'</div>';
   const H = hourPx();
   h += '<div class="tl" id="tl" aria-label="タイムライン。空いている時間をタップすると追加">';
   for(let i=DS/60;i<=DE/60;i++) h += '<div class="hr" data-h="'+i+'" style="top:'+yOf(i*60)+'px"><span>'+pad(i)+':00</span></div>';
