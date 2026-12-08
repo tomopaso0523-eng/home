@@ -111,7 +111,8 @@
          animation:pop .6s cubic-bezier(.2,.8,.3,1.2) both}
   .venue-label{font-family:var(--serif-en); font-size:14px; letter-spacing:.3em; color:var(--rose-deep)}
   .venue-title{margin-top:6px; font-family:var(--serif-ja); font-weight:600; font-size:20px; line-height:1.5}
-  .venue .btn{margin-top:14px}
+  .pass{margin-top:14px; padding:14px 12px; border:1.5px dashed var(--rose); border-radius:14px; background:var(--cream);
+        font-family:var(--serif-ja); font-weight:600; font-size:clamp(17px, 5.2vw, 24px); line-height:1.5; letter-spacing:.02em; white-space:nowrap; color:var(--rose-deep)}
   .hint{margin-top:14px; font-size:14px; line-height:1.7; color:var(--sub)}
   @keyframes pop{0%{opacity:0; transform:translateY(12px) scale(.96)}100%{opacity:1; transform:none}}
   footer{padding:24px 24px 48px; text-align:center; font-family:var(--serif-en); font-size:14px; letter-spacing:.2em; color:var(--rose-deep)}
@@ -212,17 +213,14 @@
     <h2 class="sec-title" id="quizTitle">しまかみさんクイズ</h2>
     <div class="card" id="quizCard">
       <p class="q"><b>Q.</b>島上さんがいつも選ぶドリンクといえば？</p>
-      <p class="hint" style="text-align:left; margin-top:8px">正解すると、パーティー会場の場所がわかるよ</p>
+      <p class="hint" style="text-align:left; margin-top:8px">正解すると、会場の合言葉がもらえるよ</p>
       <div class="choices" id="choices"></div>
       <p class="result" id="result" aria-live="polite"></p>
       <div class="venue" id="venue" hidden>
-        <p class="venue-label">VENUE</p>
-        <p class="venue-title">パーティー会場はこちら</p>
-        <a class="btn" id="venueBtn" href="#" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          会場の場所を開く
-        </a>
-        <p class="form-note" id="venueNote" aria-live="polite"></p>
+        <p class="venue-label">PASSWORD</p>
+        <p class="venue-title">会場の合言葉</p>
+        <p class="pass" id="passText"></p>
+        <p class="hint">当日、会場のインターホンを押したら<br>この合言葉を言ってね</p>
       </div>
       <button class="retry" id="retry" type="button" hidden>もう一度チャレンジ</button>
     </div>
@@ -235,8 +233,8 @@
 (function () {
   // ▼ Googleフォームができたら、ここに URL を入れる（例: 'https://forms.gle/xxxx'）
   var FORM_URL = '';
-  // ▼ パーティー会場の URL（Googleマップのリンクなど）。クイズに正解すると表示される
-  var VENUE_URL = '';
+  // ▼ クイズに正解すると出てくる合言葉
+  var PASSWORD = '黒烏龍茶ください';
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -310,24 +308,14 @@
   var marks = ['A', 'B', 'C', 'D'];
   var box = document.getElementById('choices'), result = document.getElementById('result'),
       retry = document.getElementById('retry'), card = document.getElementById('quizCard'),
-      venue = document.getElementById('venue'), venueBtn = document.getElementById('venueBtn'),
-      venueNote = document.getElementById('venueNote');
-  if (VENUE_URL) {
-    venueBtn.href = VENUE_URL;
-  } else {
-    venueBtn.addEventListener('click', function (e) {
-      e.preventDefault();
-      venueNote.textContent = '会場のURLは準備中です。';
-      venueBtn.classList.remove('shake'); void venueBtn.offsetWidth; venueBtn.classList.add('shake');
-    });
-  }
+      venue = document.getElementById('venue');
+  document.getElementById('passText').textContent = '「' + PASSWORD + '」';
 
   function render() {
     box.innerHTML = '';
     result.textContent = '';
     retry.hidden = true;
     venue.hidden = true;
-    venueNote.textContent = '';
     options.forEach(function (label, i) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -358,7 +346,7 @@
       celebrate(btnEl);
       retry.hidden = true;
     } else {
-      result.textContent = 'ざんねん！もう一度チャレンジして、会場の場所をゲットしよう。';
+      result.textContent = 'ざんねん！もう一度チャレンジして、合言葉をゲットしよう。';
       retry.hidden = false;
     }
   }
