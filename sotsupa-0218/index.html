@@ -107,6 +107,13 @@
   .burst{position:absolute; width:14px; height:18px; pointer-events:none; animation:burst 1.1s cubic-bezier(.2,.7,.3,1) forwards}
   @keyframes burst{0%{opacity:1; transform:translate(0,0) rotate(0)}100%{opacity:0; transform:translate(var(--dx),var(--dy)) rotate(var(--dr))}}
 
+  .venue{margin-top:20px; padding:22px 20px; border-radius:16px; background:var(--bg); text-align:center;
+         animation:pop .6s cubic-bezier(.2,.8,.3,1.2) both}
+  .venue-label{font-family:var(--serif-en); font-size:14px; letter-spacing:.3em; color:var(--rose-deep)}
+  .venue-title{margin-top:6px; font-family:var(--serif-ja); font-weight:600; font-size:20px; line-height:1.5}
+  .venue .btn{margin-top:14px}
+  .hint{margin-top:14px; font-size:14px; line-height:1.7; color:var(--sub)}
+  @keyframes pop{0%{opacity:0; transform:translateY(12px) scale(.96)}100%{opacity:1; transform:none}}
   footer{padding:24px 24px 48px; text-align:center; font-family:var(--serif-en); font-size:14px; letter-spacing:.2em; color:var(--rose-deep)}
 
   .reveal{opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.3,1)}
@@ -205,8 +212,18 @@
     <h2 class="sec-title" id="quizTitle">しまかみさんクイズ</h2>
     <div class="card" id="quizCard">
       <p class="q"><b>Q.</b>島上さんがいつもランチで頼む時に飲むドリンクといえば？</p>
+      <p class="hint" style="text-align:left; margin-top:8px">正解すると、パーティー会場の場所がわかるよ</p>
       <div class="choices" id="choices"></div>
       <p class="result" id="result" aria-live="polite"></p>
+      <div class="venue" id="venue" hidden>
+        <p class="venue-label">VENUE</p>
+        <p class="venue-title">パーティー会場はこちら</p>
+        <a class="btn" id="venueBtn" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          会場の場所を開く
+        </a>
+        <p class="form-note" id="venueNote" aria-live="polite"></p>
+      </div>
       <button class="retry" id="retry" type="button" hidden>もう一度チャレンジ</button>
     </div>
   </section>
@@ -218,6 +235,8 @@
 (function () {
   // ▼ Googleフォームができたら、ここに URL を入れる（例: 'https://forms.gle/xxxx'）
   var FORM_URL = '';
+  // ▼ パーティー会場の URL（Googleマップのリンクなど）。クイズに正解すると表示される
+  var VENUE_URL = '';
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -290,12 +309,25 @@
   var answer = '黒烏龍茶';
   var marks = ['A', 'B', 'C', 'D'];
   var box = document.getElementById('choices'), result = document.getElementById('result'),
-      retry = document.getElementById('retry'), card = document.getElementById('quizCard');
+      retry = document.getElementById('retry'), card = document.getElementById('quizCard'),
+      venue = document.getElementById('venue'), venueBtn = document.getElementById('venueBtn'),
+      venueNote = document.getElementById('venueNote');
+  if (VENUE_URL) {
+    venueBtn.href = VENUE_URL;
+  } else {
+    venueBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      venueNote.textContent = '会場のURLは準備中です。';
+      venueBtn.classList.remove('shake'); void venueBtn.offsetWidth; venueBtn.classList.add('shake');
+    });
+  }
 
   function render() {
     box.innerHTML = '';
     result.textContent = '';
     retry.hidden = true;
+    venue.hidden = true;
+    venueNote.textContent = '';
     options.forEach(function (label, i) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -311,7 +343,7 @@
     all.forEach(function (c) {
       c.disabled = true;
       var text = c.lastChild.textContent;
-      if (text === answer) {
+      if (text === answer && label === answer) {
         c.classList.add('correct');
         c.firstChild.textContent = '✓';
       } else if (c === btnEl) {
@@ -322,11 +354,13 @@
     });
     if (label === answer) {
       result.textContent = '正解！さすが、よく見てるね。島上さんといえば黒烏龍茶！';
+      venue.hidden = false;
       celebrate(btnEl);
+      retry.hidden = true;
     } else {
-      result.textContent = 'ざんねん！正解は「黒烏龍茶」でした。';
+      result.textContent = 'ざんねん！もう一度チャレンジして、会場の場所をゲットしよう。';
+      retry.hidden = false;
     }
-    retry.hidden = false;
   }
   function celebrate(from) {
     if (reduce) return;
