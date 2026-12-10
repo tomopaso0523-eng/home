@@ -74,6 +74,7 @@
   .sec-kicker{font-family:var(--serif-en); font-weight:500; font-size:15px; letter-spacing:.3em; color:var(--rose-deep)}
   .sec-title{max-width:100%; margin-top:10px; font-family:var(--serif-ja); font-weight:600; font-size:24px; line-height:1.5; letter-spacing:.04em}
   .card{position:relative; width:100%; margin-top:24px; padding:28px 24px; background:var(--cream); border-radius:20px}
+  .sec-title.mission{margin-top:0; font-family:var(--serif-en); font-weight:600; font-size:34px; letter-spacing:.24em; color:var(--rose-deep)}
   .lead{font-size:15px; line-height:1.8; color:var(--sub)}
 
   .btn{display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:60px; margin-top:20px;
@@ -115,7 +116,7 @@
   .venue-label{font-family:var(--serif-en); font-size:14px; letter-spacing:.3em; color:var(--rose-deep)}
   .venue-title{margin-top:6px; font-family:var(--serif-ja); font-weight:600; font-size:20px; line-height:1.5}
   .pass{margin-top:14px; padding:14px 12px; border:1.5px dashed var(--rose); border-radius:14px; background:var(--cream);
-        font-family:var(--serif-ja); font-weight:600; font-size:clamp(17px, 5.2vw, 24px); line-height:1.5; letter-spacing:.02em; white-space:nowrap; color:var(--rose-deep)}
+        font-family:var(--serif-ja); font-weight:600; font-size:clamp(16px, 4.8vw, 21px); line-height:1.7; letter-spacing:.02em; white-space:pre-line; color:var(--rose-deep)}
   .hint{margin-top:14px; font-size:14px; line-height:1.7; color:var(--sub)}
   @keyframes pop{0%{opacity:0; transform:translateY(12px) scale(.96)}100%{opacity:1; transform:none}}
   footer{padding:24px 24px 48px; text-align:center; font-family:var(--serif-en); font-size:14px; letter-spacing:.2em; color:var(--rose-deep)}
@@ -153,7 +154,7 @@
       <p class="script">Happy Graduation</p>
       <h1 class="title">卒業お祝い</h1>
       <p class="place"><em>in </em>しまかみさん家</p>
-      <p class="tagline">みんなでお祝いしませんか？</p>
+      <p class="tagline">卒業するみんなを<br>一緒にお祝いしませんか🥂</p>
     </div>
 
     <div class="info">
@@ -209,8 +210,7 @@
     </div>
     <div class="petals" data-area="quiz"></div>
 
-    <p class="sec-kicker">QUIZ</p>
-    <h2 class="sec-title" id="quizTitle">しまかみさんクイズ</h2>
+    <h2 class="sec-title mission" id="quizTitle">MISSION</h2>
     <div class="card" id="quizCard">
       <p class="q"><b>Q.</b>島上さんがいつも選ぶドリンクといえば？</p>
       <p class="hint" style="text-align:left; margin-top:8px">正解すると、会場の合言葉がもらえるよ</p>
@@ -234,7 +234,7 @@
   // ▼ Googleフォームができたら、ここに URL を入れる（例: 'https://forms.gle/xxxx'）
   var FORM_URL = '';
   // ▼ クイズに正解すると出てくる合言葉
-  var PASSWORD = '黒烏龍茶ください';
+  var PASSWORD = 'あれ？クルールーム、\nまた番号かわりました？';
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
