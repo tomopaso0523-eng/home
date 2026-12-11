@@ -74,7 +74,8 @@
   .sec-kicker{font-family:var(--serif-en); font-weight:500; font-size:15px; letter-spacing:.3em; color:var(--rose-deep)}
   .sec-title{max-width:100%; margin-top:10px; font-family:var(--serif-ja); font-weight:600; font-size:24px; line-height:1.5; letter-spacing:.04em}
   .card{position:relative; width:100%; margin-top:24px; padding:28px 24px; background:var(--cream); border-radius:20px}
-  .sec-title.mission{margin-top:0; font-family:var(--serif-en); font-weight:600; font-size:34px; letter-spacing:.24em; color:var(--rose-deep)}
+  .sec-title.mission{margin-top:0; font-family:var(--serif-en); font-weight:600; font-size:30px; letter-spacing:.16em; color:var(--rose-deep)}
+  .mission-ja{font-family:var(--serif-ja); font-size:28px; letter-spacing:.08em; margin-right:.3em}
   .lead{font-size:15px; line-height:1.8; color:var(--sub)}
 
   .btn{display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:60px; margin-top:20px;
@@ -182,7 +183,7 @@
   </section>
 
   <!-- 中段：Googleフォーム -->
-  <section class="sec reveal" aria-labelledby="joinTitle">
+  <section class="sec reveal" aria-label="参加の連絡">
     <div class="lag" data-lag="0.06" style="top:6px; left:-18px; width:70px" aria-hidden="true">
       <svg class="bob" viewBox="0 0 120 230" width="100%"><path d="M60 118C66 160 50 190 58 228" stroke="#B9A39A" stroke-width="2" fill="none"/><ellipse cx="60" cy="60" rx="48" ry="56" fill="#C99A9E"/><path d="M54 115L66 115L60 124Z" fill="#C99A9E"/><path d="M34 40C38 30 46 22 56 20" stroke="#fff" stroke-opacity=".6" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
     </div>
@@ -191,10 +192,8 @@
     </div>
     <div class="petals" data-area="join"></div>
 
-    <p class="sec-kicker">17:00 〜 AFTER PARTY</p>
-    <h2 class="sec-title" id="joinTitle">アフターパーティー</h2>
-    <div class="card">
-      <p class="lead">人数を知りたいので、<br>来られる人はGoogleフォームで教えてね</p>
+    <div class="card" style="margin-top:0">
+      <p class="lead">ざっくりの人数を知りたいので、<br>来られる人はGoogleフォームで教えてね</p>
       <a class="btn" id="formBtn" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
         Googleフォームを開く
@@ -205,12 +204,12 @@
 
   <!-- 下段：クイズ -->
   <section class="sec reveal" aria-labelledby="quizTitle">
-    <div class="lag" data-lag="0.05" style="top:40px; right:-4px; width:90px" aria-hidden="true">
+    <div class="lag" data-lag="0.05" style="top:-6px; right:-26px; width:72px" aria-hidden="true">
       <svg class="bob" viewBox="0 0 120 230" width="100%"><path d="M60 118C54 160 70 190 62 228" stroke="#B9A39A" stroke-width="2" fill="none"/><ellipse cx="60" cy="60" rx="48" ry="56" fill="#E2B6B0"/><path d="M54 115L66 115L60 124Z" fill="#E2B6B0"/><path d="M34 40C38 30 46 22 56 20" stroke="#fff" stroke-opacity=".6" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
     </div>
     <div class="petals" data-area="quiz"></div>
 
-    <h2 class="sec-title mission" id="quizTitle">MISSION</h2>
+    <h2 class="sec-title mission" id="quizTitle"><span class="mission-ja">参加</span>MISSION</h2>
     <div class="card" id="quizCard">
       <p class="q"><b>Q.</b>島上さんがいつも選ぶドリンクといえば？</p>
       <p class="hint" style="text-align:left; margin-top:8px">正解すると、会場の合言葉がもらえるよ</p>
