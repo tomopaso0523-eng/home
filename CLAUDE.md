@@ -1,0 +1,37 @@
+# minervalab.jp（home リポジトリ）— Claude Code 向け引き継ぎメモ
+
+このリポジトリは https://minervalab.jp のソース。GitHub Pages（ブランチ `main`）でそのまま公開される。
+持ち主は初心者。専門用語には短い例えを添え、途中経過より「何が変わったか」を1〜3行で伝える。
+修正して push したら、最後に必ず公開先のURL（https://minervalab.jp/<フォルダ名>/）を伝える。
+
+## 基本ルール
+- アプリは1フォルダ＝1アプリ。`<slug>/index.html` → `https://minervalab.jp/<slug>/`
+- ルートの `index.html`（トップページ）と `CNAME`（`minervalab.jp`）は頼まれない限り触らない。`.nojekyll` は消さない
+- 他のアプリのフォルダを消す・上書きしない。ファイル削除は持ち主に確認してから
+- データの保存先（localStorage のキー名・形式）を変えるときは、前のデータを読み込めるようにする（持ち主のデータを消さない）
+- パスワード・秘密のAPIキー・個人情報をコードに書かない（公開ページは誰でも中身を見られる）。Supabase の publishable キーは公開前提なのでOK
+- `window.claude` は claude.ai の中でしか動かない。使うなら存在チェックをして、なくても動くようにする
+- 新しいアプリを足したら `README.md` の「## 公開中のアプリ」に1行追加する
+- push 後、反映まで1〜2分。こちらから公開サイトは開けないので、表示確認は持ち主にお願いする
+- コミットメッセージは日本語で短く（例: `予定帳：〇〇を修正`）
+
+## アプリ一覧と注意点
+
+| フォルダ | アプリ | 中身の形 | データ | 注意 |
+|---|---|---|---|---|
+| `taxi/` | 送迎お小遣いメモ | 1ファイル・読めるコード | Supabase（2人共有、合言葉付きURL `#...`）＋ localStorage `taxi.key` | 父親と2人で毎日使う。共有URLを伝えるときは合言葉付きの押せるリンクで |
+| `schedule/` | きょうあした予定帳 | 1ファイル・読めるコード | localStorage `kyouashita.v1` | 今日・明日だけ。タイムラインは6〜24時。長押しで時間を決める操作＋振動 |
+| `english/` | DailyEnglish | **ビルド済み（圧縮済み）**1ファイル。元は React 18 + TypeScript + Vite | localStorage（端末内） | 元のソースはこのリポジトリにない。小さな修正は圧縮済みファイルを直接直す。大きく直すなら作り直しを持ち主に相談 |
+| `meishiki/` | 命式計算（四柱推命） | **ビルド済み（圧縮済み）**1ファイル | 端末内 | 同上。計算ロジックを変えるときは既存の結果と見比べて確認 |
+| `tabinoashi/` | 旅の足跡 | **Viteのビルド結果**（`assets/` の圧縮JS）＋ PWA（`sw.js`, `manifest.webmanifest`） | localStorage（端末内） | 元のソースはこのリポジトリにない。直したら `sw.js` のキャッシュ名を更新しないと古い版が表示され続ける |
+| `tabiji/` | Tabiji（旅路アニメマップ） | **`src/` からビルド**して `index.html` を生成 | localStorage `tabiji.trips` など | 直すのは `src/template.html`・`src/cities.js`。`cd tabiji/src && npm i d3@7 topojson-client@3 world-atlas@2 && node build.js` で `../index.html` を作り直す。`index.html` を直接編集しない |
+| `habita/` | Habita Daily | 1ファイル（一部圧縮） | 端末内 | 英単語10語・ランニング3km・睡眠ルールの記録 |
+| `soonsoon/` | soon soon | 1ファイル＋PWA | Supabase（合言葉付きURLで2人共有） | `sw.js` のキャッシュ名に注意 |
+| `news/` | AIニュース | `index.html` ＋ `data/`（日ごとのJSON） | — | 毎朝のスケジュール済みタスクが `tools/add_day.py` で `data/` に追加する。形式を変えない |
+| `sotsupa-0218/` | 卒業お祝い 告知サイト | 1ファイル | — | 2027年2月18日のイベント告知 |
+
+持ち物リストは別リポジトリ `tomopaso0523-eng/list`（https://list.minervalab.jp/）。
+
+## 引き継ぎ時点（2026-12-11）
+- 上のアプリは claude.ai のアーティファクトでも作っていたが、**このリポジトリの方が新しい**。今後はここを正とする
+- claude.ai 版は「window.claude」やアーティファクトのデータ保存を使っていた部分があり、minervalab版は端末内保存に置き換え済み
