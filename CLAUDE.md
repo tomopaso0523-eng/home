@@ -28,7 +28,7 @@
 | `habita/` | Habita Daily | 1ファイル（一部圧縮） | 端末内 | 英単語10語・ランニング3km・睡眠ルールの記録 |
 | `soonsoon/` | soon soon | 1ファイル＋PWA | Supabase（合言葉付きURLで2人共有） | `sw.js` のキャッシュ名に注意。通知（Web Push）の「送る側」は Supabase にある：Edge Function `soonsoon-push`（コードの控えは `soonsoon/supabase/functions/soonsoon-push/index.ts`。これを変えても Supabase には反映されないので、反映は持ち主が Supabase で行う）。データベース（テーブル `soon_rooms`、関数 `soon_get` / `soon_image` / `soon_push_gone` など）の SQL 全文はまだ控えがない。VAPID 秘密鍵などの秘密の値はリポジトリに入れない |
 | `news/` | AIニュース | `index.html` ＋ `data/`（日ごとのJSON） | — | 毎朝のスケジュール済みタスクが `tools/add_day.py` で `data/` に追加する。形式を変えない |
-| `sotsupa-0218/` | 卒業お祝い 告知サイト | 1ファイル | — | 2027年2月18日のイベント告知 |
+| `sotsupa-0218/` | 卒業お祝い 告知サイト（転送のみ） | 転送用の1ファイル | — | 本体は別リポジトリ `tomopaso0523-eng/notmcpam`（https://notmcpam.minervalab.jp/）に移した。ここは新URLへ飛ばすだけなので触らない |
 
 持ち物リストは別リポジトリ `tomopaso0523-eng/list`（https://list.minervalab.jp/）。
 
