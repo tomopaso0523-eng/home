@@ -87,9 +87,6 @@
   .fade.d2 { animation-delay: .08s; } .fade.d3 { animation-delay: .16s; } .fade.d4 { animation-delay: .24s; }
 
   /* 初回案内 */
-  .welcome { margin-bottom: 18px; background: linear-gradient(135deg, rgba(232,241,228,.85), rgba(255,250,244,.9)); }
-  .welcome h2 { margin: 0 0 6px; font-size: 17px; font-weight: 700; }
-  .welcome p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-soft); }
   .row { display: flex; gap: 8px; flex-wrap: wrap; }
 
   .btn {
@@ -244,14 +241,6 @@
     </button>
   </header>
 
-  <section class="card welcome fade d2" id="welcome" hidden>
-    <h2>ふたりの予定をはじめよう</h2>
-    <p id="welcomeText">このページのURLを相手に送って開いてもらうと、ふたりで同じ画面を見られます。右上の設定から、次の予定を入れてみてください。</p>
-    <div class="row">
-      <button class="btn primary" id="welcomeOpen">設定をひらく</button>
-      <button class="btn" id="welcomeCopy" hidden>URLをコピー</button>
-    </div>
-  </section>
 
   <main class="main">
     <section class="card count fade d2" aria-live="polite">
@@ -588,13 +577,7 @@
     if (el.getAttribute("src") !== src) el.setAttribute("src", src);
     el.style.objectPosition = img ? `${clampPos(shared.pos_x)}% ${clampPos(shared.pos_y)}%` : "50% 50%";
 
-    $("welcome").hidden = !shared.is_initial;
-    const canShare = backend && backend.kind === "remote";
-    $("welcomeCopy").hidden = !canShare;
-    $("footCopy").hidden = !canShare;
-    $("welcomeText").textContent = canShare
-      ? "このページのURLを相手に送って開いてもらうと、ふたりで同じ画面を見られます。右上の設定から、次の予定を入れてみてください。"
-      : "いまはこの端末だけに保存されています。ふたりで共有するときは、共有用のURL（#から始まる合言葉付き）から開いてください。";
+    $("footCopy").hidden = !(backend && backend.kind === "remote");
     renderNotify();
   }
   const clampPos = (v) => { v = Number(v); return Number.isFinite(v) ? Math.min(100, Math.max(0, Math.round(v))) : 50; };
@@ -672,7 +655,6 @@
     setTimeout(() => $("passInput").focus(), 60);
   }
   $("openAdmin").addEventListener("click", openPass);
-  $("welcomeOpen").addEventListener("click", openPass);
   $("passInput").addEventListener("input", (e) => {
     e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
     $("passErr").textContent = "";
@@ -809,7 +791,6 @@
       t.remove(); toast(ok ? "URLをコピーしました" : "コピーできませんでした。アドレスバーのURLを送ってください", 3500);
     }
   }
-  $("welcomeCopy").addEventListener("click", copyUrl);
   $("footCopy").addEventListener("click", copyUrl);
 
   /* ===== お知らせ（端末ごと）=====
