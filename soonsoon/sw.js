@@ -1,6 +1,6 @@
 /* soon soon — 最新版優先のサービスワーカー
    画面を直したら CACHE の番号を1つ上げる */
-const CACHE = "soonsoon-v4";
+const CACHE = "soonsoon-v5";
 
 // サーバーから届いた通知を表示する（アプリを閉じていても届く）
 self.addEventListener("push", (event) => {

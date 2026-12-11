@@ -172,9 +172,11 @@
   /* モーダル */
   .modal { position: fixed; inset: 0; z-index: 40; display: none; }
   .modal.open { display: block; }
+  .modal { overscroll-behavior: none; }
+  .modal .bg { touch-action: none; }
   .modal .bg { position: absolute; inset: 0; background: rgba(95, 73, 56, .28); animation: fadein .25s ease both; }
   .sheet {
-    position: absolute; left: 0; right: 0; bottom: 0; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain;
+    position: absolute; left: 0; right: 0; bottom: 0; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch;
     background: var(--cream); border-radius: 26px 26px 0 0; border: 1px solid var(--line); border-bottom: 0;
     padding: 10px 20px calc(env(safe-area-inset-bottom) + 22px); animation: up .35s cubic-bezier(.2,.8,.2,1) both;
   }
@@ -191,6 +193,10 @@
     width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line);
     background: #fffdf9; font-size: 16px; outline: none; transition: border-color .2s, box-shadow .2s;
   }
+  /* iPhoneの日付欄がはみ出して横に動かないように */
+  input[type="date"].input { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; text-align: left; line-height: 26px; }
+  input[type="date"].input::-webkit-date-and-time-value { text-align: left; margin: 0; }
+  .sheet * { max-width: 100%; }
   .input:focus { border-color: var(--accent-soft); box-shadow: 0 0 0 4px rgba(215, 121, 97, .12); }
   .counter { text-align: right; font-size: 11px; color: var(--ink-faint); margin-top: 4px; }
   .pass {
@@ -635,13 +641,27 @@
   }
 
   /* ===== モーダル ===== */
+  // 編集画面を開いている間は、うしろのページを固定して動かないようにする（iPhone対策）
+  let lockY = 0, locked = false;
+  function lockPage() {
+    if (locked) return; locked = true; lockY = window.scrollY;
+    const b = document.body.style;
+    b.position = "fixed"; b.top = -lockY + "px"; b.left = "0"; b.right = "0"; b.width = "100%"; b.overflow = "hidden";
+  }
+  function unlockPage() {
+    if (!locked) return; locked = false;
+    const b = document.body.style;
+    b.position = ""; b.top = ""; b.left = ""; b.right = ""; b.width = ""; b.overflow = "";
+    window.scrollTo(0, lockY);
+  }
   function openModal(id) {
     const m = $(id); m.classList.add("open"); m.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    lockPage();
+    const sh = m.querySelector(".sheet"); if (sh) sh.scrollTop = 0;
   }
   function closeModal(id) {
     const m = $(id); m.classList.remove("open"); m.setAttribute("aria-hidden", "true");
-    if (!document.querySelector(".modal.open")) document.body.style.overflow = "";
+    if (!document.querySelector(".modal.open")) unlockPage();
   }
   document.querySelectorAll(".modal").forEach((m) => m.addEventListener("click", (e) => {
     if (e.target.closest("[data-close]")) { e.preventDefault(); closeModal(m.id); }
