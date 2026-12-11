@@ -1,19 +1,24 @@
 /* soon soon — 最新版優先のサービスワーカー
    画面を直したら CACHE の番号を1つ上げる */
-const CACHE = "soonsoon-v2";
+const CACHE = "soonsoon-v3";
 
 // サーバーから届いた通知を表示する（アプリを閉じていても届く）
 self.addEventListener("push", (event) => {
   let d = {};
   try { d = event.data ? event.data.json() : {}; } catch (_) { d = { body: event.data ? event.data.text() : "" }; }
-  event.waitUntil(self.registration.showNotification(d.title || "soon soon", {
+  event.waitUntil(Promise.all([
+    // 開いている画面があれば、すぐ新しい内容を読み直してもらう
+    self.clients.matchAll({ type: "window", includeUncontrolled: true })
+      .then((list) => list.forEach((c) => c.postMessage({ type: "soonsoon-refresh" }))).catch(() => {}),
+    self.registration.showNotification(d.title || "soon soon", {
     body: d.body || "次の楽しみを見てみてね",
     icon: "icon-192.png",
     badge: "icon-192.png",
     tag: d.tag || "soonsoon",
     renotify: true,
     data: { url: "./" },
-  }));
+    }),
+  ]));
 });
 
 self.addEventListener("install", () => self.skipWaiting());
