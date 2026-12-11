@@ -169,6 +169,57 @@
   footer { margin-top: 30px; text-align: center; font-size: 12px; color: var(--ink-faint); }
   footer button { background: none; border: 0; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; font-size: 12.5px; padding: 8px; }
 
+  /* 下のタブ */
+  .wrap { padding-bottom: calc(env(safe-area-inset-bottom) + 110px); }
+  .tabs {
+    position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 14px); transform: translateX(-50%); z-index: 30;
+    display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(255, 250, 244, .9); border: 1px solid var(--line);
+    box-shadow: 0 14px 34px -18px rgba(95, 73, 56, .5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .tabs button {
+    border: 0; background: transparent; min-height: 42px; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 500;
+    color: var(--ink-soft); display: inline-flex; align-items: center; gap: 6px; transition: background .2s, color .2s; white-space: nowrap; flex: none;
+  }
+  .tabs button svg { width: 17px; height: 17px; }
+  .tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
+
+  /* 思い出カレンダー */
+  .memo-wrap { display: grid; gap: 18px; max-width: 560px; margin: 0 auto; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .cal-head h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 22px; }
+  .cal-head h2 small { font-family: var(--round); font-size: 12px; color: var(--ink-faint); margin-left: 8px; }
+  .cal-nav { display: flex; gap: 6px; }
+  .cal-nav .icon-btn { width: 38px; height: 38px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .cal-grid .wd { font-size: 11px; color: var(--ink-faint); padding-bottom: 4px; }
+  .cal-grid .wd:first-child { color: #c98a78; } .cal-grid .wd:last-child { color: #8aa0b8; }
+  .cal-day {
+    position: relative; aspect-ratio: 1 / 1; border: 0; border-radius: 12px; background: transparent; padding: 0;
+    font-size: 14px; color: var(--ink); display: grid; place-items: center; overflow: hidden;
+  }
+  .cal-day.out { visibility: hidden; }
+  .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--accent-soft); }
+  .cal-day.has { background: #fbe6db; color: #b45f49; font-weight: 700; }
+  .cal-day.has::after { content: "♥"; position: absolute; bottom: 2px; font-size: 9px; line-height: 1; color: var(--accent); }
+  .cal-day.has.pic { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.45); background-size: cover; background-position: center; }
+  .cal-day.has.pic::after { color: #fff; }
+  .cal-day.sel { outline: 2.5px solid var(--accent); outline-offset: -2.5px; }
+  .memo-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+  .memo-bar h3 { margin: 0; font-size: 15px; font-weight: 700; }
+  .memo-list { display: grid; gap: 14px; }
+  .memo-item { padding: 0; overflow: hidden; }
+  .memo-item img { display: block; width: 100%; max-height: 360px; object-fit: cover; background: #fbe3d4; }
+  .memo-item .in { padding: 14px 18px 16px; }
+  .memo-item .d { font-size: 12px; color: var(--ink-faint); }
+  .memo-item .t { margin-top: 2px; font-size: 16px; font-weight: 700; line-height: 1.5; word-break: break-word; }
+  .memo-item .m { margin-top: 6px; font-size: 13.5px; color: var(--ink-soft); white-space: pre-wrap; word-break: break-word; }
+  .memo-item .ed { margin-top: 10px; display: flex; justify-content: flex-end; }
+  .memo-item .ed button { min-height: 34px; padding: 0 14px; font-size: 12.5px; }
+  .memo-empty { text-align: center; color: var(--ink-faint); font-size: 13px; padding: 18px 8px; }
+  textarea.input { min-height: 110px; resize: vertical; line-height: 1.6; }
+  .pv-photo { width: 100%; max-height: 240px; object-fit: cover; border-radius: 16px; display: block; margin-bottom: 10px; border: 1px solid var(--line); }
+  .btn.danger { color: #b0705c; }
+
   /* モーダル */
   .modal { position: fixed; inset: 0; z-index: 40; display: none; }
   .modal.open { display: block; }
@@ -214,7 +265,7 @@
   .err { color: #b0705c; font-size: 12.5px; min-height: 18px; margin-top: 6px; text-align: center; }
 
   /* トースト */
-  .toasts { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 20px); display: grid; justify-items: center; gap: 8px; z-index: 60; pointer-events: none; padding: 0 16px; }
+  .toasts { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 80px); display: grid; justify-items: center; gap: 8px; z-index: 60; pointer-events: none; padding: 0 16px; }
   .toast { background: rgba(95, 73, 56, .92); color: #fff9f1; padding: 10px 16px; border-radius: 999px; font-size: 13px; animation: up .3s ease both; max-width: 100%; text-align: center; }
 
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -248,6 +299,7 @@
   </header>
 
 
+  <div id="viewCount">
   <main class="main">
     <section class="card count fade d2" aria-live="polite">
       <div class="label">つぎの、2人の予定</div>
@@ -293,9 +345,77 @@
     </div>
   </section>
 
+  </div>
+
+  <div id="viewMemo" class="memo-wrap" hidden>
+    <section class="card">
+      <div class="cal-head">
+        <h2 id="calTitle"></h2>
+        <div class="cal-nav">
+          <button class="icon-btn" id="calPrev" aria-label="前の月"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="icon-btn" id="calNext" aria-label="次の月"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </section>
+    <div class="memo-bar">
+      <h3 id="memoHead">この月の思い出</h3>
+      <button class="btn primary" id="memoAdd">＋ 記録する</button>
+    </div>
+    <div class="memo-list" id="memoList"></div>
+  </div>
+
   <footer>
     <button id="footCopy" hidden>このページのURLをコピー</button>
   </footer>
+</div>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" id="tabCount" aria-selected="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/></svg>カウントダウン
+  </button>
+  <button role="tab" id="tabMemo" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>思い出
+  </button>
+</nav>
+
+<!-- 思い出の記録 -->
+<div class="modal" id="histModal" aria-hidden="true">
+  <div class="bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="histTitle">
+    <div class="grab"></div>
+    <h2 id="histTitle">思い出を記録</h2>
+    <p class="lead">保存すると、ふたりのカレンダーに出ます。</p>
+    <div class="field">
+      <label for="hDate">日付</label>
+      <input class="input" id="hDate" type="date">
+    </div>
+    <div class="field">
+      <label for="hTitle">タイトル</label>
+      <input class="input" id="hTitle" maxlength="80" placeholder="例：水族館デート">
+    </div>
+    <div class="field">
+      <label for="hMemo">ひとこと</label>
+      <textarea class="input" id="hMemo" maxlength="1000" placeholder="楽しかったこと、食べたもの など"></textarea>
+    </div>
+    <div class="field">
+      <div class="lab">写真</div>
+      <img class="pv-photo" id="hPv" alt="" hidden>
+      <div class="row">
+        <label class="btn" for="hFile">写真をえらぶ</label>
+        <button class="btn ghost" id="hClear" hidden>写真をはずす</button>
+      </div>
+      <input type="file" id="hFile" accept="image/jpeg,image/png,image/webp" hidden>
+    </div>
+    <div class="err" id="histErr"></div>
+    <div class="actions">
+      <button class="btn ghost" data-close>とじる</button>
+      <button class="btn primary" id="hSave">保存する</button>
+    </div>
+    <div class="row" style="justify-content:center;margin-top:12px">
+      <button class="btn ghost danger" id="hDelete" hidden>この記録を消す</button>
+    </div>
+  </div>
 </div>
 
 <!-- パスコード -->
@@ -392,6 +512,9 @@
     device: "soonsoon.device",
     settings: "gentle-countdown-settings",
     lastNotify: "gentle-countdown-last-notification",
+    histCache: "soonsoon.history",
+    histLocal: "soonsoon.history.local",
+    tab: "soonsoon.tab",
   };
   const ls = {
     get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
@@ -528,6 +651,13 @@
         p_daily: s.daily, p_on_update: s.onUpdate, p_time: s.time, p_tz: s.tz,
       }),
       pushDelete: (endpoint) => call("soon_push_delete", { p_endpoint: endpoint }),
+      histList: () => call("soon_history_list"),
+      histPhoto: (id) => call("soon_history_photo", { p_id: id }),
+      histSave: (p) => call("soon_history_save", {
+        p_pass: p.pass, p_id: p.id || null, p_date: p.date, p_title: p.title, p_memo: p.memo,
+        p_photo_mode: p.photoMode, p_photo: p.photoMode === "set" ? p.photo : null,
+      }),
+      histDelete: (pass, id) => call("soon_history_delete", { p_pass: pass, p_id: id }),
     };
   }
 
@@ -548,6 +678,28 @@
         if (p.newPass) r.passcode = p.newPass;
         if (!ls.setJSON(LS.local, r)) throw Object.assign(new Error("quota"), { code: "quota" });
         return { ok: true, locked: false };
+      },
+      // 思い出（この端末だけ）
+      async histList() {
+        return ls.getJSON(LS.histLocal, []).map((h) => ({ id: h.id, date: h.date, title: h.title, memo: h.memo, has_photo: !!h.photo, v: h.v }))
+          .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id));
+      },
+      async histPhoto(id) { const h = ls.getJSON(LS.histLocal, []).find((x) => x.id === id); return h ? h.photo : null; },
+      async histSave(p) {
+        if (read().passcode !== p.pass) return { ok: false, locked: false };
+        const list = ls.getJSON(LS.histLocal, []);
+        let h = p.id ? list.find((x) => x.id === p.id) : null;
+        if (!h) { h = { id: Date.now(), photo: null }; list.push(h); }
+        h.date = p.date; h.title = p.title; h.memo = p.memo; h.v = Date.now();
+        if (p.photoMode === "set") h.photo = p.photo;
+        if (p.photoMode === "clear") h.photo = null;
+        if (!ls.setJSON(LS.histLocal, list)) throw Object.assign(new Error("quota"), { code: "quota" });
+        return { ok: true, id: h.id };
+      },
+      async histDelete(pass, id) {
+        if (read().passcode !== pass) return { ok: false, locked: false };
+        ls.setJSON(LS.histLocal, ls.getJSON(LS.histLocal, []).filter((x) => x.id !== id));
+        return { ok: true };
       },
     };
   }
@@ -668,13 +820,15 @@
   }));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach((m) => closeModal(m.id)); });
 
-  function openPass() {
+  let passNext = null; // パスコードが合ったあとに開く画面
+  function openPass(next) {
+    passNext = typeof next === "function" ? next : openAdmin;
     if (!backend) { toast("読み込み中です。少し待ってからもう一度どうぞ"); return; }
     $("passInput").value = ""; $("passErr").textContent = "";
     openModal("passModal");
     setTimeout(() => $("passInput").focus(), 60);
   }
-  $("openAdmin").addEventListener("click", openPass);
+  $("openAdmin").addEventListener("click", () => openPass(openAdmin));
   $("passInput").addEventListener("input", (e) => {
     e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
     $("passErr").textContent = "";
@@ -692,7 +846,7 @@
       if (!r || !r.ok) { $("passErr").textContent = "パスコードが違うみたいです"; $("passInput").value = ""; return; }
       currentPass = v;
       closeModal("passModal");
-      openAdmin();
+      (passNext || openAdmin)();
     } catch (err) {
       $("passErr").textContent = err.code === "setup" ? "共有の準備がまだ終わっていません" : "つながりませんでした。もう一度どうぞ";
     } finally { verifying = false; $("passOk").disabled = false; }
@@ -966,6 +1120,175 @@
   }
   setInterval(tickNotify, 20000);
 
+  /* ===== 思い出カレンダー ===== */
+  let hist = ls.getJSON(LS.histCache, []);
+  let histReady = false, histErrShown = false;
+  const photoCache = new Map(); // id → { v, data }
+  const photoLoading = new Set();
+  let calMonth = (() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+  let selDay = null;
+  const ym = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1);
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  async function refreshHist() {
+    if (!backend || !backend.histList) return;
+    try {
+      const d = await backend.histList();
+      hist = (Array.isArray(d) ? d : []).map((h) => ({
+        id: Number(h.id), date: String(h.date || "").slice(0, 10), title: String(h.title || ""), memo: String(h.memo || ""),
+        has_photo: !!h.has_photo, v: Number(h.v) || 0,
+      }));
+      ls.setJSON(LS.histCache, hist);
+      histReady = true;
+      if (curTab === "memo") renderMemo();
+    } catch (e) {
+      if (e.code === "setup" && !histErrShown && curTab === "memo") { histErrShown = true; toast("思い出の保存場所の準備がまだです（Supabaseへの貼り付けが必要）", 6000); }
+    }
+  }
+  function photoOf(h) {
+    const c = photoCache.get(h.id);
+    if (c && c.v === h.v) return c.data;
+    if (!photoLoading.has(h.id)) {
+      photoLoading.add(h.id);
+      backend.histPhoto(h.id).then((data) => { photoCache.set(h.id, { v: h.v, data }); renderMemo(); })
+        .catch(() => {}).finally(() => photoLoading.delete(h.id));
+    }
+    return c ? c.data : null;
+  }
+
+  function renderMemo() {
+    if (curTab !== "memo") return;
+    const y = calMonth.getFullYear(), m = calMonth.getMonth();
+    const inMonth = hist.filter((h) => h.date.startsWith(ym(calMonth)));
+    $("calTitle").innerHTML = `${y}年${m + 1}月<small>${hist.length ? "思い出 " + hist.length + "件" : ""}</small>`;
+    const byDay = new Map();
+    inMonth.forEach((h) => { if (!byDay.has(h.date)) byDay.set(h.date, []); byDay.get(h.date).push(h); });
+    const grid = $("calGrid");
+    let html = WD.map((w) => `<div class="wd">${w}</div>`).join("");
+    const first = new Date(y, m, 1).getDay(), last = new Date(y, m + 1, 0).getDate();
+    for (let i = 0; i < first; i++) html += `<button class="cal-day out" tabindex="-1" aria-hidden="true"></button>`;
+    const today = ymd(new Date());
+    for (let d = 1; d <= last; d++) {
+      const key = `${ym(calMonth)}-${pad(d)}`;
+      const list = byDay.get(key) || [];
+      const withPic = list.find((h) => h.has_photo);
+      const pic = withPic ? photoOf(withPic) : null;
+      const cls = ["cal-day", list.length ? "has" : "", pic ? "pic" : "", key === today ? "today" : "", key === selDay ? "sel" : ""].filter(Boolean).join(" ");
+      const style = pic ? ` style="background-image:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18)),url('${pic}')"` : "";
+      html += `<button class="${cls}" data-day="${key}"${style} aria-label="${m + 1}月${d}日${list.length ? "（思い出あり）" : ""}">${d}</button>`;
+    }
+    grid.innerHTML = html;
+
+    const shown = selDay ? hist.filter((h) => h.date === selDay) : inMonth;
+    $("memoHead").textContent = selDay ? jpDate(selDay) : "この月の思い出";
+    const listEl = $("memoList");
+    if (!shown.length) {
+      listEl.innerHTML = `<div class="card memo-empty">${selDay ? "この日の記録はまだありません" : (histReady || hist.length ? "この月の記録はまだありません" : "読み込み中…")}</div>`;
+      return;
+    }
+    listEl.innerHTML = shown.map((h) => {
+      const img = h.has_photo ? photoOf(h) : null;
+      return `<article class="card memo-item">
+        ${h.has_photo ? `<img src="${img ? img : DEFAULT_IMG}" alt="">` : ""}
+        <div class="in">
+          <div class="d">${esc(jpDate(h.date))}</div>
+          <div class="t">${esc(h.title || "ふたりの思い出")}</div>
+          ${h.memo ? `<div class="m">${esc(h.memo)}</div>` : ""}
+          <div class="ed"><button class="btn ghost" data-edit="${h.id}">編集</button></div>
+        </div>
+      </article>`;
+    }).join("");
+  }
+  $("calGrid").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-day]"); if (!b) return;
+    selDay = selDay === b.dataset.day ? null : b.dataset.day;
+    renderMemo();
+  });
+  $("calPrev").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); selDay = null; renderMemo(); });
+  $("calNext").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); selDay = null; renderMemo(); });
+
+  // 記録の追加・編集（パスコードを知っている人だけ）
+  let hDraft = null;
+  function withPass(fn) { if (currentPass) fn(); else openPass(fn); }
+  $("memoAdd").addEventListener("click", () => withPass(() => openHist(null)));
+  $("memoList").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-edit]"); if (!b) return;
+    const h = hist.find((x) => x.id === Number(b.dataset.edit)); if (!h) return;
+    withPass(() => openHist(h));
+  });
+  function openHist(h) {
+    hDraft = h
+      ? { id: h.id, date: h.date, title: h.title, memo: h.memo, photoMode: "keep", photo: null, hadPhoto: h.has_photo, cur: h.has_photo ? photoOf(h) : null }
+      : { id: null, date: selDay || ymd(new Date()), title: "", memo: "", photoMode: "keep", photo: null, hadPhoto: false, cur: null };
+    $("histTitle").textContent = h ? "思い出を編集" : "思い出を記録";
+    $("hDate").value = hDraft.date; $("hTitle").value = hDraft.title; $("hMemo").value = hDraft.memo;
+    $("histErr").textContent = ""; $("hDelete").hidden = !h;
+    renderHistPv();
+    openModal("histModal");
+  }
+  function renderHistPv() {
+    const img = hDraft.photoMode === "set" ? hDraft.photo : hDraft.photoMode === "clear" ? null : hDraft.cur;
+    $("hPv").hidden = !img; if (img) $("hPv").src = img;
+    $("hClear").hidden = !img;
+  }
+  $("hClear").addEventListener("click", () => { hDraft.photoMode = hDraft.hadPhoto ? "clear" : "keep"; hDraft.photo = null; hDraft.cur = null; renderHistPv(); });
+  $("hFile").addEventListener("change", async (e) => {
+    const file = e.target.files && e.target.files[0]; e.target.value = "";
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { toast("JPG・PNG・WebPの写真を選んでください"); return; }
+    if (file.size > 12 * 1024 * 1024) { toast("12MBまでの写真を選んでください"); return; }
+    try {
+      $("histErr").textContent = "写真を整えています…";
+      hDraft.photo = await shrinkImage(file); hDraft.photoMode = "set";
+      $("histErr").textContent = ""; renderHistPv();
+    } catch (_) { $("histErr").textContent = "この写真は読み込めませんでした"; }
+  });
+  let hSaving = false;
+  $("hSave").addEventListener("click", async () => {
+    const date = $("hDate").value, title = $("hTitle").value.trim(), memo = $("hMemo").value.trim();
+    if (!parseYmd(date)) { $("histErr").textContent = "日付を選んでください"; return; }
+    if (!title && !memo && hDraft.photoMode !== "set" && !hDraft.cur) { $("histErr").textContent = "タイトルか写真を入れてください"; return; }
+    if (hSaving) return; hSaving = true; $("hSave").disabled = true; $("histErr").textContent = "保存しています…";
+    try {
+      const r = await backend.histSave({ pass: currentPass, id: hDraft.id, date, title, memo, photoMode: hDraft.photoMode, photo: hDraft.photo });
+      if (r && r.locked) { $("histErr").textContent = "少し時間をおいてから、もう一度どうぞ"; return; }
+      if (!r || !r.ok) { $("histErr").textContent = r && r.missing ? "この記録は消されたようです" : "パスコードが変わったようです。開き直してください"; if (!(r && r.missing)) currentPass = null; return; }
+      if (hDraft.photoMode === "set") photoCache.delete(Number(r.id));
+      closeModal("histModal");
+      toast("保存しました");
+      const d = parseYmd(date); calMonth = new Date(d.getFullYear(), d.getMonth(), 1); selDay = date;
+      if (backend.ping) backend.ping();
+      await refreshHist();
+    } catch (err) {
+      $("histErr").textContent = err.code === "setup" ? "思い出の保存場所の準備がまだです（Supabaseへの貼り付けが必要）"
+        : err.code === "quota" ? "写真が大きすぎて保存できませんでした" : "保存できませんでした。電波の良い場所でもう一度どうぞ";
+    } finally { hSaving = false; $("hSave").disabled = false; }
+  });
+  $("hDelete").addEventListener("click", async () => {
+    if (!hDraft || !hDraft.id) return;
+    if (!confirm("この記録を消しますか？（元に戻せません）")) return;
+    try {
+      const r = await backend.histDelete(currentPass, hDraft.id);
+      if (!r || !r.ok) { $("histErr").textContent = "消せませんでした。パスコードを確かめてください"; return; }
+      closeModal("histModal"); toast("消しました");
+      if (backend.ping) backend.ping();
+      await refreshHist();
+    } catch (_) { $("histErr").textContent = "消せませんでした。電波の良い場所でもう一度どうぞ"; }
+  });
+
+  /* ===== タブ ===== */
+  let curTab = ls.get(LS.tab) === "memo" ? "memo" : "count";
+  function setTab(t) {
+    curTab = t; ls.set(LS.tab, t);
+    $("viewCount").hidden = t !== "count"; $("viewMemo").hidden = t !== "memo";
+    $("tabCount").setAttribute("aria-selected", String(t === "count"));
+    $("tabMemo").setAttribute("aria-selected", String(t === "memo"));
+    window.scrollTo(0, 0);
+    if (t === "memo") { renderMemo(); refreshHist(); }
+  }
+  $("tabCount").addEventListener("click", () => setTab("count"));
+  $("tabMemo").addEventListener("click", () => setTab("memo"));
+
   /* ===== 日付が変わったら表示を更新 ===== */
   let lastDay = ymd(new Date());
   setInterval(() => { const d = ymd(new Date()); if (d !== lastDay) { lastDay = d; render(); } }, 30000);
@@ -982,6 +1305,8 @@
 
   /* ===== はじめる ===== */
   render();
+  setTab(curTab);
+  setInterval(() => { if (curTab === "memo" && document.visibilityState === "visible") refreshHist(); }, 30000);
   (async () => {
     const key = readKey();
     if (!key) {
@@ -995,13 +1320,14 @@
       backend = remoteBackend(key);
     }
     await refresh();
+    refreshHist();
     renderNotify();
     tickNotify();
     schedule();
     // 開くたびに、お知らせの登録を確認（時刻やタイムゾーンの更新・登録が消えていたら付け直す）
     if (wantAny() && hasNotification && Notification.permission === "granted") syncPush();
-    if (backend.listen) backend.listen(() => refresh());
-    const wake = () => { if (document.visibilityState === "visible") { refresh(); tickNotify(); schedule(); } };
+    if (backend.listen) backend.listen(() => { refresh(); refreshHist(); });
+    const wake = () => { if (document.visibilityState === "visible") { refresh(); refreshHist(); tickNotify(); schedule(); } };
     document.addEventListener("visibilitychange", wake);
     window.addEventListener("pageshow", wake);
     window.addEventListener("focus", wake);
