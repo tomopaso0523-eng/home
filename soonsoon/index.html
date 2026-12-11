@@ -495,8 +495,28 @@
       }
       return data;
     };
+    // すぐ共有：保存した側が「更新したよ」の合図を送り、相手の画面はそれを受けてすぐ読み直す（Supabase Realtime）
+    // 合図の部屋の名前は合言葉そのものではなく、合言葉から作った別の文字列にする
+    let channel = null, onPing = null;
+    async function listen(cb) {
+      onPing = cb;
+      try {
+        let topic = "soonsoon-" + key;
+        try {
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("soonsoon:" + key));
+          topic = "soonsoon-" + Array.from(new Uint8Array(buf).slice(0, 16), (b) => b.toString(16).padStart(2, "0")).join("");
+        } catch (_) {}
+        channel = sb.channel(topic, { config: { broadcast: { self: false } } });
+        channel.on("broadcast", { event: "updated" }, () => { if (onPing) onPing(); });
+        channel.subscribe((status) => { if (status === "SUBSCRIBED" && onPing) onPing(); });
+      } catch (_) { channel = null; }
+    }
+    function ping() {
+      try { if (channel) channel.send({ type: "broadcast", event: "updated", payload: { at: Date.now() } }); } catch (_) {}
+    }
     return {
       kind: "remote",
+      listen, ping,
       get: () => call("soon_get"),
       image: () => call("soon_image"),
       verify: (pass) => call("soon_verify", { p_pass: pass }),
@@ -772,6 +792,7 @@
       render();
       closeModal("adminModal");
       toast(newPass ? "保存しました（パスコードも変えました）" : "保存しました");
+      if (backend.ping) backend.ping(); // 相手の画面にすぐ知らせる
       refresh();
     } catch (err) {
       $("adminErr").textContent = err.code === "quota" ? "写真が大きすぎて保存できませんでした" : "保存できませんでした。電波の良い場所でもう一度どうぞ";
@@ -978,8 +999,14 @@
     schedule();
     // 開くたびに、お知らせの登録を確認（時刻やタイムゾーンの更新・登録が消えていたら付け直す）
     if (wantAny() && hasNotification && Notification.permission === "granted") syncPush();
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { refresh(); tickNotify(); schedule(); } });
+    if (backend.listen) backend.listen(() => refresh());
+    const wake = () => { if (document.visibilityState === "visible") { refresh(); tickNotify(); schedule(); } };
+    document.addEventListener("visibilitychange", wake);
+    window.addEventListener("pageshow", wake);
+    window.addEventListener("focus", wake);
     window.addEventListener("online", () => refresh());
+    // 通知が届いたら（アプリを開いていれば）すぐ読み直す
+    if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.type === "soonsoon-refresh") refresh(); });
   })();
 })();
 </script>
