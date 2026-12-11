@@ -26,7 +26,7 @@
 | `tabinoashi/` | 旅の足跡 | **Viteのビルド結果**（`assets/` の圧縮JS）＋ PWA（`sw.js`, `manifest.webmanifest`） | localStorage（端末内） | 元のソースはこのリポジトリにない。直したら `sw.js` のキャッシュ名を更新しないと古い版が表示され続ける |
 | `tabiji/` | Tabiji（旅路アニメマップ） | **`src/` からビルド**して `index.html` を生成 | localStorage `tabiji.trips` など | 直すのは `src/template.html`・`src/cities.js`。`cd tabiji/src && npm i d3@7 topojson-client@3 world-atlas@2 && node build.js` で `../index.html` を作り直す。`index.html` を直接編集しない |
 | `habita/` | Habita Daily | 1ファイル（一部圧縮） | 端末内 | 英単語10語・ランニング3km・睡眠ルールの記録 |
-| `soonsoon/` | soon soon | 1ファイル＋PWA | Supabase（合言葉付きURLで2人共有） | `sw.js` のキャッシュ名に注意 |
+| `soonsoon/` | soon soon | 1ファイル＋PWA | Supabase（合言葉付きURLで2人共有） | `sw.js` のキャッシュ名に注意。通知（Web Push）の「送る側」は Supabase にある：Edge Function `soonsoon-push`（コードの控えは `soonsoon/supabase/functions/soonsoon-push/index.ts`。これを変えても Supabase には反映されないので、反映は持ち主が Supabase で行う）。データベース（テーブル `soon_rooms`、関数 `soon_get` / `soon_image` / `soon_push_gone` など）の SQL 全文はまだ控えがない。VAPID 秘密鍵などの秘密の値はリポジトリに入れない |
 | `news/` | AIニュース | `index.html` ＋ `data/`（日ごとのJSON） | — | 毎朝のスケジュール済みタスクが `tools/add_day.py` で `data/` に追加する。形式を変えない |
 | `sotsupa-0218/` | 卒業お祝い 告知サイト | 1ファイル | — | 2027年2月18日のイベント告知 |
 
