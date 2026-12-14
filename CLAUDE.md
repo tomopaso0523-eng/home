@@ -20,7 +20,7 @@
 | フォルダ | アプリ | 中身の形 | データ | 注意 |
 |---|---|---|---|---|
 | `taxi/` | 送迎お小遣いメモ | 1ファイル・読めるコード | Supabase（2人共有、合言葉付きURL `#...`）＋ localStorage `taxi.key` | 父親と2人で毎日使う。共有URLを伝えるときは合言葉付きの押せるリンクで |
-| `schedule/` | きょうあした予定帳 | 1ファイル・読めるコード | localStorage `kyouashita.v1` | 今日・明日だけ。タイムラインは6〜24時。長押しで時間を決める操作＋振動 |
+| `schedule/` | きょうあした予定帳 | 1ファイル・読めるコード | Supabase（合言葉付きURL `#...` で端末どうし共有、準備SQLは `schedule/supabase.sql`）＋ localStorage `kyouashita.v1` / `kyouashita.key` | 今日・明日だけ。タイムラインは6〜24時。長押しで時間を決める操作＋振動 |
 | `english/` | DailyEnglish | **ビルド済み（圧縮済み）**1ファイル。元は React 18 + TypeScript + Vite | localStorage（端末内） | 元のソースはこのリポジトリにない。小さな修正は圧縮済みファイルを直接直す。大きく直すなら作り直しを持ち主に相談 |
 | `meishiki/` | 命式計算（四柱推命） | **ビルド済み（圧縮済み）**1ファイル | 端末内 | 同上。計算ロジックを変えるときは既存の結果と見比べて確認 |
 | `tabinoashi/` | 旅の足跡 | **Viteのビルド結果**（`assets/` の圧縮JS）＋ PWA（`sw.js`, `manifest.webmanifest`） | localStorage（端末内） | 元のソースはこのリポジトリにない。直したら `sw.js` のキャッシュ名を更新しないと古い版が表示され続ける |

@@ -14,6 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -62,7 +63,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .sync i{width:6px;height:6px;border-radius:50%;background:var(--muted)}
 .sync[data-s="synced"] i{background:#34C17B}
 .sync[data-s="saving"] i,.sync[data-s="connecting"] i{background:#EE9B1A}
-.sync[data-s="error"] i,.sync[data-s="waiting"] i{background:var(--red)}
+.sync[data-s="error"] i,.sync[data-s="waiting"] i,.sync[data-s="setup"] i{background:var(--red)}
 .icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface);box-shadow:var(--shadow)}
 .icon-btn svg{width:18px;height:18px}
 .menu{position:absolute;right:20px;top:54px;z-index:30;background:var(--surface);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.18);padding:6px;min-width:230px;display:none}
@@ -183,6 +184,8 @@ textarea{width:100%;min-height:64px;border:0;border-radius:12px;background:var(-
       <div class="menu" id="menu" role="menu">
         <button role="menuitem" id="m-carry">終わっていない予定を明日へ移す</button>
         <button role="menuitem" id="m-copy">この日の予定をテキストでコピー</button>
+        <button role="menuitem" id="m-share">ほかの端末で開くリンクをコピー</button>
+        <button role="menuitem" id="m-join">合言葉を入れてほかの端末とつなぐ</button>
       </div>
     </div>
     <div class="days" role="tablist" aria-label="日">
@@ -274,7 +277,7 @@ const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------- state ---------- */
 const state = { days:{}, off:0, needScroll:true };
-let meta = { syncedOnce:false };
+let meta = { syncedKey:null };
 const selKey = () => dayKey(state.off);
 
 function cleanItem(x){
@@ -314,11 +317,11 @@ function sorted(list){
   });
 }
 
-/* ---------- sync (claude db, falls back to this device) ---------- */
+/* ---------- sync（Supabase で端末どうし共有。つながらないときはこの端末に保存） ---------- */
 let remote = null;
 const pending = new Map();
 function setSync(s){
-  const L = {local:"この端末に保存", connecting:"同期を確認中…", synced:"同期済み", saving:"保存中…", waiting:"同期待ち（この端末の記録を表示中）", error:"同期できません（この端末には保存済み）"};
+  const L = {local:"この端末に保存", connecting:"同期を確認中…", synced:"同期済み", saving:"保存中…", waiting:"同期待ち（この端末の記録を表示中）", error:"同期できません（この端末には保存済み）", setup:"共有の準備がまだです（この端末に保存中）"};
   const el=$("sync"); el.dataset.s=s; el.querySelector("span").textContent=L[s]||"";
 }
 function changed(k){
@@ -331,7 +334,8 @@ function changed(k){
   setSync("saving");
 }
 async function writeDay(k){
-  return remote.col.doc("d-"+k).set({ items: state.days[k]||[], updatedAt: Date.now() });
+  const { error } = await remote.sb.rpc("sched_put", { p_key: remote.key, p_day: k, p_items: state.days[k]||[] });
+  if(error) throw error;
 }
 async function flush(k){
   const p = pending.get(k); if(!p) return;
@@ -340,57 +344,101 @@ async function flush(k){
   p.writing=true; const ver=p.ver; let ok=true;
   try{ await writeDay(k); }
   catch(e){
-    if(e && e.code==="unavailable"){
-      await new Promise(r=>setTimeout(r, 700+Math.random()*900));
-      try{ await writeDay(k); }catch(e2){ ok=false; }
-    } else {
-      ok=false;
-      if(e && e.code==="quota_exceeded") toast("保存容量がいっぱいです。古い日の予定を消すと保存できます");
-    }
+    await new Promise(r=>setTimeout(r, 700+Math.random()*900));
+    try{ await writeDay(k); }catch(e2){ ok=false; }
   }
   p.writing=false;
   if(p.again || p.ver!==ver){ p.again=false; flush(k); return; }
   pending.delete(k);
   if(!ok){ setSync("error"); return; }
-  if(pending.size===0){ meta.syncedOnce=true; saveLocal(); setSync("synced"); }
+  notify();
+  if(pending.size===0){ saveLocal(); setSync("synced"); }
 }
 function flushAll(){ for(const k of pending.keys()) flush(k); }
 
-async function initDb(){
-  if(!window.claude || typeof window.claude.use!=="function"){ setSync("local"); return; }
-  setSync("connecting");
-  let db=null, user=null;
-  try{ [db,user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]); }catch(e){}
-  if(!db || !user){ setSync("local"); return; }
-  let id=null; try{ id = await user.id(); }catch(e){}
-  if(!id){ setSync("local"); return; }
-  remote = { col: db.collection("data/users/"+id) };
-  let confirmed=false;
-  const timer = setTimeout(()=>{ if(!confirmed) setSync("waiting"); }, 10000);
-  remote.col.onSnapshot(snap=>{
+/* 合言葉（URLの #以降）。同じ合言葉で開いた端末どうしで予定が共有される */
+const SUPABASE_URL = "https://rbmeapmglmjnypfgrrij.supabase.co";
+const SUPABASE_KEY = "sb_publishable_7mCo7VvdkvGYO62n2jLykw_O9qpiuPy"; // 公開しても安全なキー
+const KEY_LS = "kyouashita.key";
+const KEY_RE = /^[A-Za-z0-9_-]{16,64}$/;
+function newKey(){
+  const c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"; let s="";
+  try{ const a=new Uint8Array(22); crypto.getRandomValues(a); a.forEach(b=>s+=c[b%c.length]); }
+  catch(e){ while(s.length<22) s+=c[Math.floor(Math.random()*c.length)]; }
+  return s;
+}
+function readKey(){
+  const h = decodeURIComponent((location.hash||"").replace(/^#/,"")).trim();
+  let k = KEY_RE.test(h) ? h : null;
+  if(!k){ try{ const v=localStorage.getItem(KEY_LS); if(v && KEY_RE.test(v)) k=v; }catch(e){} }
+  if(!k) k = newKey();
+  try{ localStorage.setItem(KEY_LS, k); }catch(e){}
+  try{ if(location.hash!=="#"+k) history.replaceState(null, "", "#"+k); }catch(e){}
+  return k;
+}
+const shareUrl = () => location.origin + location.pathname + "#" + (remote ? remote.key : readKey());
+let channel=null, chReady=false;
+function notify(){ if(channel && chReady) channel.send({ type:"broadcast", event:"changed", payload:{} }).catch(()=>{}); }
+
+let refreshing=false, refreshAgain=false;
+async function refresh(){
+  if(!remote) return;
+  if(refreshing){ refreshAgain=true; return; }
+  refreshing=true;
+  try{
+    const from = dayKey(-1);
+    const { data, error } = await remote.sb.rpc("sched_list", { p_key: remote.key, p_from: from });
+    if(error) throw error;
     const rd = {};
-    snap.docs.forEach(d=>{
-      if(!d.exists || d.id.indexOf("d-")!==0) return;
-      const v = d.data()||{};
-      rd[d.id.slice(2)] = Array.isArray(v.items) ? v.items.map(cleanItem).filter(Boolean) : [];
-    });
-    const definitive = !snap.metadata.fromCache;
-    if(definitive && !confirmed && !meta.syncedOnce){
-      for(const k in state.days){ if(!(k in rd) && state.days[k].length) changed(k); }
+    (data||[]).forEach(r=>{ if(r && typeof r.day==="string") rd[r.day.slice(0,10)] = Array.isArray(r.items) ? r.items.map(cleanItem).filter(Boolean) : []; });
+    if(meta.syncedKey!==remote.key){
+      // はじめてこの合言葉につないだ：この端末の予定も足してから共有する（同じ予定は重ねない）
+      for(const k in state.days){
+        if(k<from || !state.days[k].length) continue;
+        const base = rd[k]||[], ids = new Set(base.map(x=>x.id));
+        const add = state.days[k].filter(x=>!ids.has(x.id));
+        if(add.length){ rd[k] = base.concat(add); state.days[k]=rd[k]; changed(k); }
+      }
+      meta.syncedKey = remote.key;
     }
     for(const k in rd){ if(!pending.has(k)) state.days[k]=rd[k]; }
-    if(definitive){
-      for(const k in state.days){ if(!(k in rd) && !pending.has(k) && meta.syncedOnce) state.days[k]=[]; }
-      if(!confirmed){ confirmed=true; clearTimeout(timer); }
-      if(pending.size===0){ meta.syncedOnce=true; setSync("synced"); }
-    }
+    if(pending.size===0) setSync("synced");
     saveLocal(); render();
-  }, err=>{
-    clearTimeout(timer);
-    remote = null;
-    setSync(err && err.code==="revoked" ? "local" : "error");
-  });
+  }catch(e){
+    const msg = (e && e.message)||"";
+    if(e && (e.code==="PGRST202" || /could not find the function/i.test(msg))) setSync("setup");
+    else setSync("error");
+  }finally{
+    refreshing=false;
+    if(refreshAgain){ refreshAgain=false; refresh(); }
+  }
 }
+
+async function initDb(){
+  const key = readKey();
+  if(!window.supabase || !window.supabase.createClient){ setSync("error"); return; }
+  setSync("connecting");
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth:{ persistSession:false, autoRefreshToken:false } });
+  remote = { sb, key };
+  const timer = setTimeout(()=>{ if($("sync").dataset.s==="connecting") setSync("waiting"); }, 10000);
+  await refresh();
+  clearTimeout(timer);
+  // ほかの端末の変更をすぐ受け取る（合言葉から作った名前のチャンネル）
+  try{
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kyouashita:"+key));
+    const name = "sched-" + [...new Uint8Array(buf)].slice(0,12).map(b=>b.toString(16).padStart(2,"0")).join("");
+    channel = sb.channel(name, { config:{ broadcast:{ self:false } } })
+      .on("broadcast", { event:"changed" }, ()=>refresh())
+      .subscribe(st=>{ chReady = st==="SUBSCRIBED"; });
+  }catch(e){}
+  setInterval(()=>{ if(document.visibilityState==="visible" && pending.size===0) refresh(); }, 30000);
+  document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") refresh(); });
+  window.addEventListener("online", ()=>{ flushAll(); refresh(); });
+}
+window.addEventListener("hashchange", ()=>{
+  const h = decodeURIComponent((location.hash||"").replace(/^#/,"")).trim();
+  if(remote && KEY_RE.test(h) && h!==remote.key){ flushAll(); try{ localStorage.setItem(KEY_LS, h); }catch(e){} location.reload(); }
+});
 
 /* ---------- quick-add parser ---------- */
 function parseQuick(raw){
@@ -623,6 +671,24 @@ $("m-copy").addEventListener("click", async ()=>{
   closeMenu();
   try{ await navigator.clipboard.writeText(text); toast("コピーしました"); }
   catch(e){ toast("コピーできませんでした"); }
+});
+$("m-share").addEventListener("click", async ()=>{
+  closeMenu();
+  const url = shareUrl();
+  try{ await navigator.clipboard.writeText(url); toast("リンクをコピーしました。ほかの端末で開くと同じ予定が出ます"); }
+  catch(e){ prompt("このリンクをほかの端末で開いてください", url); }
+});
+$("m-join").addEventListener("click", ()=>{
+  closeMenu();
+  const v = prompt("ほかの端末でコピーしたリンク（または # のあとの合言葉）を貼り付けてください");
+  if(v==null) return;
+  const m = String(v).trim().match(/([A-Za-z0-9_-]{16,64})\s*$/);
+  if(!m){ toast("合言葉が読み取れませんでした"); return; }
+  if(remote && m[1]===remote.key){ toast("すでにつながっています"); return; }
+  flushAll();
+  try{ localStorage.setItem(KEY_LS, m[1]); }catch(e){}
+  location.hash = m[1];
+  location.reload();
 });
 
 /* ---------- events ---------- */
