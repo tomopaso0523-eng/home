@@ -178,6 +178,47 @@
   .sumbtns .btn{padding:11px 16px;font-size:14px}
   .sumbtns .ghost{background:#3b2a1d;color:#fff;border-color:#3b2a1d}
 
+  /* ===== 極秘任務 ===== */
+  .modecard.mission{background:linear-gradient(160deg,#2e251b,#120e0a);border-color:#c9a25a;color:#f2e2c0}
+  .modecard.mission .mt small{color:#c9a87a}
+  .modecard.mission .mv{color:#e8c070}
+  #brief{position:fixed;inset:0;z-index:50;background:rgba(6,5,4,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+  .doc{position:relative;width:min(420px,94vw);background:linear-gradient(170deg,#f1e6cc,#ddc9a2);color:#2a1d14;border-radius:4px;
+    padding:18px 18px 16px;box-shadow:0 18px 50px rgba(0,0,0,.8);transform:rotate(-.6deg);font-family:var(--min)}
+  .doc::before{content:"";position:absolute;inset:8px;border:1px solid rgba(90,60,30,.35);pointer-events:none}
+  .doc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .cls{font-family:var(--num);font-weight:800;font-size:11px;letter-spacing:.35em;color:#6b4a2b}
+  .stampTS{border:3px solid #b3261e;color:#b3261e;font-weight:900;font-size:20px;padding:2px 10px;transform:rotate(8deg);letter-spacing:.2em;opacity:.9}
+  .btxt{font-size:13.5px;line-height:1.8;min-height:250px;white-space:pre-wrap;font-weight:700}
+  .btxt .last{display:block;margin-top:8px;font-style:italic;color:#7a2018}
+  .bbtns{display:flex;gap:10px;justify-content:center;margin-top:12px}
+  .bbtns .ghost{background:#3b2a1d;color:#fff;border-color:#3b2a1d}
+  #cine{position:fixed;inset:0;z-index:42;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center}
+  #cine .cbar{position:fixed;left:0;right:0;height:12vh;background:#000;transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+  #cine .cbar.top{top:0;transform:translateY(-100%)} #cine .cbar.bot{bottom:0;transform:translateY(100%)}
+  #cine.show .cbar{transform:none}
+  #cine .cin{opacity:0;transition:opacity .35s;padding:16px 22px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.72) 18%,rgba(0,0,0,.72) 82%,rgba(0,0,0,0));width:100%}
+  #cine.show .cin{opacity:1}
+  #cineSmall{font-family:var(--num);font-size:12px;font-weight:800;letter-spacing:.35em;color:#e8c08a}
+  #cineBig{font-family:var(--min);font-weight:900;font-size:clamp(28px,8.5vw,46px);color:#fff;letter-spacing:.22em;margin:6px 0;
+    text-shadow:0 2px 16px #000}
+  #cineSub{font-size:12px;color:#e9dcc4;font-weight:700;letter-spacing:.08em}
+  #cine.ng #cineBig{color:#ff6b5b;animation:glitch .18s steps(2) infinite}
+  #cine.ok #cineBig{color:#f6d97a}
+  @keyframes glitch{0%{transform:translate(0,0)}50%{transform:translate(-2px,1px)}100%{transform:translate(2px,-1px)}}
+  #timer{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);z-index:11;pointer-events:none;
+    font-family:var(--num);font-weight:900;font-size:30px;color:#fff;text-shadow:0 2px 10px #000,0 0 3px #000;letter-spacing:.05em}
+  #timer.warn{color:#ff5a46;animation:pulse .5s ease-in-out infinite alternate}
+  @keyframes pulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.15)}}
+  .report{font-family:var(--min)}
+  .report .rstamp{display:inline-block;border:4px solid #b3261e;color:#b3261e;font-weight:900;font-size:30px;padding:2px 14px;transform:rotate(-6deg);letter-spacing:.2em;margin:6px 0}
+  .report .rstamp.ng{border-color:#555;color:#555}
+  @media (max-height:720px){
+    .logo .t1{font-size:42px} .logo .t2{font-size:28px} .stamp{width:32px;height:32px;font-size:11px;right:-20px;top:-14px}
+    .lead{margin:6px 0 8px;font-size:12px} .modes{gap:6px} .modecard{padding:7px 10px} .modecard .mi{font-size:21px}
+    .modecard .mt{font-size:14px} .modecard .mt small{font-size:10px} .subbtn{padding:8px 6px}
+  }
+
   #shareModal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px}
   .sm{background:#1d1814;border:2px solid #5a4a3a;border-radius:16px;max-width:440px;width:100%;padding:14px;text-align:center;color:#eee}
   .sm .cap{font-size:12px;color:#bcae96;margin-bottom:8px}
@@ -202,6 +243,7 @@
     <button type="button" class="modecard" data-mode="endless"><span class="mi">🎯</span><span class="mt">連続チャレンジ<small>3mm上を、外すまで撃ち続ける</small></span><span class="mv" id="mvEndless">最高 0</span></button>
     <button type="button" class="modecard daily" data-mode="daily"><span class="mi">📅</span><span class="mt">今日の1発<small>みんな同じ条件。1日3発だけ</small></span><span class="mv" id="mvDaily">あと3発</span></button>
     <button type="button" class="modecard" data-mode="order"><span class="mi">📜</span><span class="mt">指令モード<small>毎回ちがう高さを10発。合計ズレで勝負</small></span><span class="mv" id="mvOrder">ランク –</span></button>
+    <button type="button" class="modecard mission" data-mode="mission"><span class="mi">🏜️</span><span class="mt">極秘任務<small>砂嵐の野営地で、5つの作戦を制限時間内に</small></span><span class="mv" id="mvMission">未完遂</span></button>
   </div>
   <div class="subrow">
     <button type="button" id="zukanBtn" class="subbtn">🐾 猫図鑑<b id="zukanCount">1/5</b></button>
@@ -236,6 +278,16 @@
     </div>
   </div>
 </div>
+
+<div id="timer" class="hidden">20.0</div>
+
+<div id="brief" class="hidden"><div class="doc" id="briefDoc">
+  <div class="doc-top"><span class="cls">CLASSIFIED ／ 閲覧後廃棄</span><span class="stampTS">極秘</span></div>
+  <div id="briefText" class="btxt"></div>
+  <div class="bbtns"><button type="button" id="briefGo" class="btn fire" style="visibility:hidden">任務開始</button><button type="button" id="briefBack" class="btn ghost">戻る</button></div>
+</div></div>
+
+<div id="cine"><div class="cbar top"></div><div class="cbar bot"></div><div class="cin"><div id="cineSmall"></div><div id="cineBig"></div><div id="cineSub"></div></div></div>
 
 <div id="after" class="hidden">
   <div id="afterMm" class="card mmcard">+3.0mm</div>
@@ -290,6 +342,12 @@ const TOL = 0.5;           // クリアの許容誤差(mm)
 const HOLD_SEC = 3.0;
 const ORDER_N = 10;
 const DAILY_N = 3;
+const MISSION_N = 5;
+const MISSION_TARGET = [3.0, 2.5, 3.5, 2.0, 4.0];
+const MISSION_STORM  = [0.15, 0.35, 0.55, 0.75, 0.95];
+const MISSION_TIME   = [20, 20, 18, 16, 15];
+const CODE_A = ['砂','月','影','灯','風','星','夜'];
+const CODE_B = ['羽音','足跡','残響','静寂','境界','一閃','囁き'];
 const URL_APP = 'https://minervalab.jp/ahoge/';
 const F_MARU = '"Hiragino Maru Gothic ProN","Zen Maru Gothic","BIZ UDPGothic","Yu Gothic",sans-serif';
 const F_MIN  = '"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif';
@@ -322,7 +380,7 @@ const P = {
   yamiUnlocked: store.get('ahoge.yami','0') === '1',
   sound: store.get('ahoge.sound','1') === '1',
   cat: store.get('ahoge.cat','komugi'),
-  stats: store.json('ahoge.stats', {shots:0, clears:0, justs:0, punches:0, cuts:0, yamiClears:0, wataClears:0, slowmos:0, orders:0, dailyPerfect:0, yawnClears:0}),
+  stats: store.json('ahoge.stats', {shots:0, clears:0, justs:0, punches:0, cuts:0, yamiClears:0, wataClears:0, slowmos:0, orders:0, dailyPerfect:0, yawnClears:0, missions:0, missionPerfect:0, timeouts:0, missionBest:null}),
   order: store.json('ahoge.order', {total:null, rank:null}),
   dstreak: store.json('ahoge.dstreak', {last:'', n:0}),
   ach: store.arr('ahoge.ach', []),
@@ -366,6 +424,10 @@ const CATS = [
    base:'#b8ac98', base2:'#8f8471', patch:'#7a6c55', stripe:'#43392c', ear:'#c79085', line:'#2a2018', hair:['#2a2018','#6d5f48'], paw:'#d9d0c0',
    size:1.14, hairLen:40, hairs:1, breath:[3.4,4.2], amp:0.8, happen:[2.4,4.0], scene:'dusk', eye:'#fff', scar:true,
    unlock:()=>P.stats.justs >= 3, how:'PERFECT（誤差0.0mm）を累計3回'},
+  {id:'suna', name:'スナ', kind:'砂漠の猫', desc:'砂漠の野営地で眠る謎の猫。砂嵐の中でも起きない。',
+   base:'#f1d9b0', base2:'#d7b583', patch:'#c9945a', stripe:'#8f5f30', ear:'#e6a08a', line:'#3a2614', hair:['#6b4120','#d9a465'], paw:'#f1d9b0',
+   size:0.96, hairLen:36, hairs:1, breath:[2.6,3.4], amp:0.6, happen:[6,9], scene:'desert', eye:'#fff',
+   unlock:()=>P.stats.missions >= 1, how:'極秘任務を完遂する'},
 ];
 const catById = id => CATS.find(c => c.id === id) || CATS[0];
 const catUnlocked = c => { try{ return !!c.unlock(); }catch(e){ return false; } };
@@ -386,9 +448,12 @@ const ACH = [
   {id:'daily3', icon:'🗓️', name:'毎日の習慣',       desc:'今日の1発に3日連続で参加',         test:()=>P.dstreak.n >= 3},
   {id:'order1', icon:'📜', name:'指令完了',         desc:'指令モードを10発やりきる',         test:()=>P.stats.orders >= 1},
   {id:'orderS', icon:'💮', name:'完全指令',         desc:'指令モードでランクS',              test:()=>P.order.rank === 'S'},
+  {id:'mission1', icon:'🏜️', name:'砂漠の英雄',   desc:'極秘任務を完遂する',              test:()=>P.stats.missions >= 1},
+  {id:'mission2', icon:'🕶️', name:'完全潜入',     desc:'1回もしくじらずに極秘任務を完遂', test:()=>P.stats.missionPerfect >= 1},
   {id:'zukan',  icon:'🐱', name:'ねこ博士',         desc:'猫図鑑を全部そろえる',             test:()=>CATS.every(catUnlocked)},
   {id:'punch',  icon:'🐾', name:'ねこパンチ常連',   desc:'（不名誉）頭に5回当てる',          test:()=>P.stats.punches >= 5},
   {id:'cut',    icon:'✂️', name:'アホ毛ハンター',   desc:'（不名誉）アホ毛を3回消す',        test:()=>P.stats.cuts >= 3},
+  {id:'boom',   icon:'⏱️', name:'暴発',             desc:'（不名誉）時間切れで暴発させる',   test:()=>P.stats.timeouts >= 1},
 ];
 
 // ================= 部屋の配色 =================
@@ -399,6 +464,8 @@ const SCENES = {
          lat:'#a58460', frame:'#7a5838', floor:['#c8bb7a','#b2a463'], edge:'#2f4a36', base:'#3b2716', zzz:'#6b5a46', cushion:['#3f6aa8','#253f6e']},
   night:{wall:['#262838','#353447'], pillar:'#17120e', paper:['#4a5a88','#34406a','#28314f'], glow:'rgba(220,232,255,.42)', gx:140, moon:true,
          lat:'#1d2338', frame:'#120e0b', floor:['#4c4a33','#38361f'], edge:'#1a2a20', base:'#0e0a07', zzz:'#c9d4f0', cushion:['#6a3a8a','#3e1f55']},
+  desert:{desert:true, rug:true, wall:['#6a3b6b','#e0784a'], paper:['#f7c27a','#e89a5a','#b8693f'], lat:'rgba(0,0,0,0)', floor:['#e8b77c','#d39a5c'],
+         zzz:'#5a3a20', cushion:['#8e2a2a','#5e1a1e']},
 };
 
 // ================= 状態 =================
@@ -415,6 +482,7 @@ const S = {
   cork:null, rings:[], parts:[], lanterns:[], flies:[], floats:[],
   shake:0, flash:0, out:null, drag:null, firstHint:true,
   daily:null, order:null, slow:false, slowAmt:0,
+  mission:null, storm:0, sand:[], timeLeft:0, timedOut:false,
 };
 
 function camAim(){ return {zoom:2.6*S.zb, ay:S.H*0.46}; }
@@ -454,7 +522,7 @@ function highestTip(off, hairs){
   for (const h of (hairs || S.hairs)){ const t = hairTip(h, off); if (!best || t.y < best.y) best = t; }
   return best;
 }
-function hairTarget(h, rt){ return S.wind*0.12*h.wf + Math.sin(rt*h.f1 + h.ph)*0.045 + Math.sin(rt*1.3 + h.ph*0.7)*0.03; }
+function hairTarget(h, rt){ return S.wind*0.12*h.wf + Math.sin(rt*h.f1 + h.ph)*0.045 + Math.sin(rt*1.3 + h.ph*0.7)*0.03 + S.storm*0.07*Math.sin(rt*8.3 + h.ph); }
 function stepHairs(hairs, rt, dt){
   for (const h of hairs){ const acc = (hairTarget(h, rt) - h.ang)*h.k - h.vel*h.d; h.vel += acc*dt; h.ang += h.vel*dt; }
 }
@@ -497,9 +565,31 @@ function noise(t0, dur, vol, ftype, freq, q){
   const g = ac.createGain(); g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   src.connect(f); f.connect(g); g.connect(ac.destination); src.start(t0); src.stop(t0 + dur + 0.02);
 }
+let drone = [];
+function startMissionBGM(){
+  bgmBus = ac.createGain(); bgmBus.gain.value = 0.55; bgmBus.connect(ac.destination);
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 300; lp.connect(bgmBus);
+  for (const f of [55, 55.7, 82.4]){
+    const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f;
+    const g = ac.createGain(); g.gain.value = 0.045; o.connect(g); g.connect(lp); o.start(); drone.push(o);
+  }
+  bgmStep = 0;
+  const ost = [146.83,174.61,220,174.61,146.83,174.61,233.08,220];
+  bgmTimer = setInterval(()=>{
+    if (!ac || !bgmBus) return;
+    const t = ac.currentTime + 0.02, m = bgmStep % 32;
+    if (m % 8 === 0){ tone(62, t, 0.7, 'sine', 0.5, bgmBus, 32); }
+    if (m % 8 === 5) tone(70, t, 0.3, 'sine', 0.22, bgmBus, 40);
+    tone(ost[bgmStep % 8]*(m >= 16 ? 1.122 : 1), t, 0.16, 'sawtooth', 0.03, lp);
+    if (m === 16 || m === 0){ tone(73.42, t, 1.6, 'sawtooth', 0.05, lp); tone(110, t, 1.6, 'sawtooth', 0.035, lp); }
+    if (S.phase === 'AIM' && S.mode === 'mission' && S.timeLeft < 6 && m % 4 === 0){ tone(55, t, 0.12, 'sine', 0.45, bgmBus, 40); tone(55, t+0.17, 0.12, 'sine', 0.32, bgmBus, 40); }
+    bgmStep++;
+  }, 160);
+}
 function startBGM(){
   stopBGM();
   if (!ac || !P.sound) return;
+  if (S.mode === 'mission' && (S.phase === 'ZOOM' || S.phase === 'AIM' || S.phase === 'BRIEF')){ startMissionBGM(); return; }
   bgmBus = ac.createGain(); bgmBus.gain.value = 0.5; bgmBus.connect(ac.destination);
   bgmStep = 0;
   const night = S.cat.scene === 'night' || S.yamiNow;
@@ -521,6 +611,7 @@ function startBGM(){
 }
 function stopBGM(){
   if (bgmTimer){ clearInterval(bgmTimer); bgmTimer = null; }
+  drone.forEach(o => { try{ o.stop(); }catch(e){} }); drone = [];
   if (bgmBus && ac){ try{ bgmBus.gain.setTargetAtTime(0.0001, ac.currentTime, 0.05); }catch(e){} }
   bgmBus = null;
 }
@@ -540,6 +631,9 @@ function sfx(name, arg){
   else if (name === 'tick'){ tone(1800, t, 0.04, 'square', 0.03); }
   else if (name === 'ach'){ [1046.5,1318.5,1568,2093].forEach((f,i)=>tone(f, t+i*0.08, 0.45, 'sine', 0.1)); }
   else if (name === 'ui'){ tone(880, t, 0.08, 'triangle', 0.08); }
+  else if (name === 'tick2'){ tone(1500, t, 0.03, 'square', 0.06); }
+  else if (name === 'boom'){ tone(50, t, 1.4, 'sine', 0.75, null, 26); noise(t, 0.7, 0.3, 'lowpass', 260); tone(98, t, 1.0, 'sawtooth', 0.05, null, 49); }
+  else if (name === 'type'){ noise(t, 0.02, 0.06, 'highpass', 3000); }
 }
 
 // ================= トースト（順番に表示） =================
@@ -574,6 +668,7 @@ function syncMenu(){
   document.querySelector('.modecard.daily').classList.toggle('done', left <= 0);
   $('mvDaily').innerHTML = left > 0 ? ('あと' + left + '発') : '✓ 済み<br><small style="font-size:10px">結果を見る</small>';
   $('mvOrder').textContent = 'ランク ' + (P.order.rank || '–');
+  $('mvMission').textContent = P.stats.missions > 0 ? ('完遂 ' + P.stats.missions + '回') : '未完遂';
   $('zukanCount').textContent = CATS.filter(catUnlocked).length + '/' + CATS.length;
   $('achCount').textContent = P.ach.length + '/' + ACH.length;
   $('soundTitle').textContent = P.sound ? '🔊' : '🔇';
@@ -590,8 +685,8 @@ function showTitle(){
   S.cat = catById(P.cat);
   setupPreview();
   layout(); S.cam = camTitle();
-  ['hud','after','result','sumPanel','zukanPanel','achPanel','shareModal'].forEach(id => $(id).classList.add('hidden'));
-  $('slowText').classList.remove('show');
+  ['hud','after','result','sumPanel','zukanPanel','achPanel','shareModal','brief','timer'].forEach(id => $(id).classList.add('hidden'));
+  $('slowText').classList.remove('show'); hideCine();
   $('title').classList.remove('hidden');
   syncMenu();
 }
@@ -602,6 +697,62 @@ function setupPreview(){
   S.hairState = 'ok'; S.mood = 'sleep'; S.bump = null; S.bubble = null; S.slow = false; S.slowAmt = 0;
   S.lanterns = []; S.rings = []; S.parts = []; S.floats = []; S.out = null; S.cork = null;
   S.yamiNow = false; S.flies = []; if (S.yami) spawnFlies(Math.random);
+  S.storm = S.cat.scene === 'desert' ? 0.15 : 0; spawnSand();
+}
+function spawnSand(){
+  S.sand = [];
+  if (S.storm <= 0) return;
+  const n = Math.round(60 + S.storm*150);
+  for (let i=0;i<n;i++) S.sand.push({x:Math.random()*S.W, y:Math.random()*S.H, v:260 + Math.random()*420, len:6 + Math.random()*20});
+}
+function gust(){ return clamp(0.5 + 0.35*Math.sin(S.t*0.83) + 0.25*Math.sin(S.t*2.1 + 1), 0, 1); }
+const livesStr = n => '◆'.repeat(Math.max(0,n)) + '◇'.repeat(Math.max(0, 3-n));
+const stormStr = v => '▮'.repeat(Math.round(v*5)) + '▯'.repeat(5 - Math.round(v*5));
+
+// ---- テロップ ----
+let cineTimer = null;
+function cine(small, big, sub, ms, cls){
+  const el = $('cine');
+  $('cineSmall').textContent = small; $('cineBig').textContent = big; $('cineSub').textContent = sub || '';
+  el.className = 'show' + (cls ? ' ' + cls : '');
+  clearTimeout(cineTimer); cineTimer = setTimeout(hideCine, ms || 2000);
+}
+function hideCine(){ clearTimeout(cineTimer); $('cine').className = ''; }
+
+// ---- 任務説明 ----
+let typeTimer = null;
+function showBriefing(){
+  $('title').classList.add('hidden');
+  S.phase = 'BRIEF';
+  S.cat = catById('suna'); setupPreview(); S.storm = 0.3; spawnSand();
+  const M = S.mission;
+  const lines = [
+    '■ 作戦名：「' + M.code + '」',
+    '■ 場所：砂漠の野営地（座標は非公開）',
+    '■ 標的：テントの前で眠る猫「スナ」',
+    '■ 任務：アホ毛のちょうど上を、気づかれずに撃ち抜け',
+    '■ 条件：作戦は全部で5つ。それぞれ制限時間あり。3回しくじれば任務失敗',
+    '■ 注意：砂嵐は作戦ごとに強まる。視界と風に警戒せよ',
+  ];
+  const lastLine = 'なお、この任務は記録に残らない。';
+  const el = $('briefText'); el.innerHTML = '';
+  $('briefGo').style.visibility = 'hidden';
+  $('brief').classList.remove('hidden');
+  const full = lines.join('\n');
+  let i = 0;
+  clearInterval(typeTimer);
+  const finish = () => {
+    clearInterval(typeTimer); typeTimer = null;
+    el.textContent = full; const sp = document.createElement('span'); sp.className = 'last'; sp.textContent = lastLine; el.appendChild(sp);
+    $('briefGo').style.visibility = 'visible';
+  };
+  typeTimer = setInterval(() => {
+    i += 2; el.textContent = full.slice(0, i);
+    if (i % 6 === 0) sfx('type');
+    if (i >= full.length) finish();
+  }, 22);
+  $('briefDoc').onclick = e => { if (e.target.closest('button')) return; if (typeTimer) finish(); };
+  if (P.sound){ ensureAudio(); startBGM(); }
 }
 function spawnFlies(r){
   S.flies = [];
@@ -618,6 +769,9 @@ function startMode(mode){
     for (let i=0;i<ORDER_N;i++) targets.push(pick(pool));
     S.order = {i:0, targets, res:[]};
     startRound(false);
+  } else if (mode === 'mission'){
+    S.mission = {i:0, lives:3, code:pick(CODE_A) + 'の' + pick(CODE_B), res:[]};
+    showBriefing();
   } else {
     S.daily = loadDaily();
     if (S.daily.shots.length >= DAILY_N){ $('title').classList.add('hidden'); showDailySummary(); return; }
@@ -626,12 +780,13 @@ function startMode(mode){
 }
 function dailyDay(){
   const key = todayKey(), r = mulberry32(hashStr('ahoge-day-' + key));
-  return {key, cat: CATS[Math.floor(r()*CATS.length)], target: pick([2.0,2.5,3.0,3.5,4.0], r)};
+  const pool = CATS.filter(c => c.id !== 'suna');
+  return {key, cat: pool[Math.floor(r()*pool.length)], target: pick([2.0,2.5,3.0,3.5,4.0], r)};
 }
 
 function startRound(quick){
   ensureAudio(); layout();
-  ['title','result','after','special','shareModal','sumPanel'].forEach(id => $(id).classList.add('hidden'));
+  ['title','result','after','special','shareModal','sumPanel','brief','timer'].forEach(id => $(id).classList.add('hidden'));
   $('hud').classList.remove('hidden'); $('hud').classList.add('fade');
   resetResultAnim();
 
@@ -642,6 +797,9 @@ function startRound(quick){
   } else if (S.mode === 'order'){
     S.cat = catById(P.cat); S.target = S.order.targets[S.order.i]; S.level = S.order.i;
     if (S.order.i >= 6) lanternN = S.order.i >= 8 ? 2 : 1;
+  } else if (S.mode === 'mission'){
+    const M = S.mission;
+    S.cat = catById('suna'); S.target = MISSION_TARGET[M.i]; S.level = 2 + M.i*2;
   } else {
     const day = dailyDay(), k = S.daily.shots.length;
     S.cat = day.cat; S.target = day.target; S.level = 3 + k*2;
@@ -650,16 +808,19 @@ function startRound(quick){
   }
   const r = mulberry32(seed);
   S.yamiNow = S.mode === 'endless' && S.yami;
+  S.storm = S.mode === 'mission' ? MISSION_STORM[S.mission.i] : (S.cat.scene === 'desert' ? 0.15 : 0);
+  S.timedOut = false;
 
   S.rt = 0;
   S.wind = (r() > 0.45 ? 1 : -1) * (0.6 + r()*(0.4 + Math.min(0.8, S.level*0.09)));
+  S.wind *= (1 + S.storm*0.8);
   S.hairs = makeHairs(S.cat, r);
   S.hairShake = 0; S.hairState = 'ok';
   S.mood = 'sleep'; S.bump = null; S.bubble = null; S.floats = []; S.tw = false;
   S.breathAmp = (S.cat.amp + Math.min(1.0, S.level*0.09)) * PX;
   S.breathPeriod = S.cat.breath[0] + r()*(S.cat.breath[1]-S.cat.breath[0]) - Math.min(0.6, S.level*0.05);
   S.bph = r()*S.breathPeriod;
-  S.swayK = 1 + Math.min(0.6, S.level*0.06) + (S.yamiNow ? 0.2 : 0);
+  S.swayK = 1 + Math.min(0.6, S.level*0.06) + (S.yamiNow ? 0.2 : 0) + S.storm*0.35;
   S.events = [];
   let tt = 2.2 + r()*2;
   while (tt < 120){
@@ -678,10 +839,18 @@ function startRound(quick){
   }
   updateLanterns(0);
   S.flies = []; if (S.yamiNow) spawnFlies(r);
+  spawnSand();
 
   syncHUD(); syncHold();
   S.cam0 = {zoom:S.cam.zoom, ay:S.cam.ay};
   S.camDur = quick ? 0.45 : 1.1;
+  if (S.mode === 'mission'){
+    const M = S.mission;
+    S.camDur = 2.2; S.timeLeft = MISSION_TIME[M.i];
+    cine('OPERATION ' + (M.i + 1) + ' / ' + MISSION_N + '　' + clockStr(), '作戦' + '一二三四五'[M.i],
+         '標的：アホ毛の' + fmtT(S.target) + 'mm上　砂嵐 ' + stormStr(S.storm) + '　制限 ' + S.timeLeft + '秒', 2300);
+    setTimeout(() => sfx('boom'), 120);
+  }
   S.phase = 'ZOOM'; S.pt = 0;
 
   const aim = camAim();
@@ -689,19 +858,27 @@ function startRound(quick){
   S.scope.x = S.scope.tx = clamp(tx + (r()-0.5)*140, 40, S.W-40);
   S.scope.y = S.scope.ty = clamp(ty - S.target*PX*aim.zoom - 30 - r()*50, 60, S.H-160);
 
-  if (!quick) sfx('start');
+  if (!quick && S.mode !== 'mission') sfx('start');
   if (P.sound) startBGM();
+}
+function clockStr(){ const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ' 現地時間'; }
+function syncTimer(){
+  const el = $('timer');
+  el.textContent = Math.max(0, S.timeLeft).toFixed(1);
+  el.classList.toggle('warn', S.timeLeft < 5);
 }
 
 function syncHUD(){
   const multi = S.cat.hairs > 1;
   $('orderCard').innerHTML = (multi ? 'いちばん高い毛の' : 'アホ毛の') + '<em>' + fmtT(S.target) + 'mm</em>上を撃て' +
-    '<small>' + S.cat.name + '（' + S.cat.kind + '）' + (S.mode === 'daily' ? '・今日の猫' : '') + '</small>';
+    '<small>' + (S.mode === 'mission' ? ('標的：スナ　砂嵐 ' + stormStr(S.storm)) : (S.cat.name + '（' + S.cat.kind + '）' + (S.mode === 'daily' ? '・今日の猫' : ''))) + '</small>';
   let info = '';
   if (S.mode === 'endless') info = '連続<b>' + S.streak + '</b><small>最高 ' + P.best + '</small>';
   else if (S.mode === 'order'){
     const tot = S.order.res.reduce((a,b)=>a+b.pen, 0);
     info = '指令<b>' + Math.min(ORDER_N, S.order.i + 1) + '</b>/' + ORDER_N + '<small>合計ズレ ' + tot.toFixed(1) + 'mm</small>';
+  } else if (S.mode === 'mission'){
+    info = '作戦<b>' + Math.min(MISSION_N, S.mission.i + 1) + '</b>/' + MISSION_N + '<small>残機 ' + livesStr(S.mission.lives) + '</small>';
   } else info = '今日の1発<b>' + Math.min(DAILY_N, S.daily.shots.length + 1) + '</b>/' + DAILY_N + '<small>' + todayKey().slice(5).replace('-','/') + '</small>';
   $('infoCard').innerHTML = info;
   $('infoCard').className = (S.mode === 'endless' && S.streak >= 5 ? 'kin' : 'card') + ' info';
@@ -722,6 +899,7 @@ function syncHold(){
 function enterAim(){
   S.phase = 'AIM'; S.cam = camAim();
   $('hud').classList.remove('fade');
+  if (S.mode === 'mission'){ $('timer').classList.remove('hidden'); syncTimer(); }
   if (S.firstHint){ S.firstHint = false; toast('画面をドラッグして照準を動かす<br>猫は呼吸で上下する。あくびにも注意', 3000); }
   if (S.mode === 'daily' && S.daily.shots.length === 0) toast('📅 今日の猫は<b>' + S.cat.name + '</b>。お題は<b>' + fmtT(S.target) + 'mm上</b>', 2600);
   else if (S.mode === 'order') toast('📜 指令' + (S.order.i + 1) + '：<b>' + fmtT(S.target) + 'mm上</b>を撃て', 1600);
@@ -738,6 +916,7 @@ function fire(){
   ensureAudio(); stopBGM(); sfx('pop');
   if (navigator.vibrate) try{ navigator.vibrate(18); }catch(e){}
   S.holdOn = false; syncHold();
+  $('timer').classList.add('hidden');
   const sx = S.scope.x + S.sway.x, sy = S.scope.y + S.sway.y;
   const aim = s2w(sx, sy), st = s2w(S.W/2, S.H + 40);
   S.cork = {sx:st.x, sy:st.y, x:aim.x, y:aim.y, t:0, dur:0.26};
@@ -799,6 +978,7 @@ function evaluate(){
   if (kind === 'head') P.stats.punches++;
   if (kind === 'cut') P.stats.cuts++;
   if (S.slow) P.stats.slowmos++;
+  if (S.timedOut) P.stats.timeouts++;
 
   let unlock5 = false, unlock10 = false;
   if (S.mode === 'endless'){
@@ -810,6 +990,9 @@ function evaluate(){
     } else S.streak = 0;
   } else if (S.mode === 'order'){
     S.order.res.push({target:S.target, mm, diff, kind, pen});
+  } else if (S.mode === 'mission'){
+    S.mission.res.push({target:S.target, mm, diff, kind, pen});
+    if (!ok) S.mission.lives--;
   } else {
     const first = S.daily.shots.length === 0;
     S.daily.shots.push({target:S.target, mm:Math.round(mm*10)/10, diff, kind, cat:S.cat.id});
@@ -868,6 +1051,7 @@ function evaluate(){
   let badge = L.badge, head = pick(L.heads), sub = '';
   if (unlock10){ badge = '10連続 解放!'; head = '闇夜モード解放'; sub = 'メニューで切り替えできます'; }
   else if (unlock5){ badge = '5連続 達成!'; head = '提灯まつり開幕'; sub = '金のコルク銃に。次から提灯がじゃまをする'; }
+  else if (S.timedOut) sub = '時間切れで暴発';
   else if (S.slow && ok) sub = 'ギリギリの一撃';
   else if (hp.yawn && ok) sub = 'あくびの隙を突いた';
 
@@ -922,6 +1106,10 @@ function showResult(){
     const tot = S.order.res.reduce((a,b)=>a+b.pen, 0);
     sub += '指令 <b>' + S.order.res.length + '</b>/' + ORDER_N + '　合計ズレ <b>' + tot.toFixed(1) + 'mm</b>';
     btns = S.order.res.length < ORDER_N ? (btnHTML('nextOrder','fire','次の指令 ▶') + btnHTML('menu','ghost','やめる')) : btnHTML('orderSum','fire','結果を見る ▶');
+  } else if (o.mode === 'mission'){
+    const M = S.mission, done = M.lives <= 0 || M.res.length >= MISSION_N;
+    sub += '作戦 <b>' + M.res.length + '</b>/' + MISSION_N + '　残機 <b>' + livesStr(M.lives) + '</b>';
+    btns = done ? btnHTML('missionEnd','fire','報告書へ ▶') : (btnHTML('nextMission','fire','次の作戦 ▶') + btnHTML('menu','ghost','撤退'));
   } else {
     sub += '今日の1発 <b>' + S.daily.shots.length + '</b>/' + DAILY_N;
     btns = S.daily.shots.length < DAILY_N ? (btnHTML('nextDaily','fire','次の1発 ▶') + btnHTML('menu','ghost','あとで')) : btnHTML('dailySum','fire','今日の結果 ▶');
@@ -947,7 +1135,45 @@ $('resBtns').addEventListener('click', e => {
   else if (a === 'orderSum') showOrderSummary();
   else if (a === 'nextDaily') startRound(true);
   else if (a === 'dailySum') showDailySummary();
+  else if (a === 'nextMission'){ S.mission.i++; startRound(false); }
+  else if (a === 'missionEnd') missionEnd();
 });
+
+function missionEnd(){
+  const M = S.mission, success = M.lives > 0 && M.res.length >= MISSION_N;
+  const tot = M.res.reduce((a,b)=>a+b.pen, 0);
+  $('result').classList.add('hidden');
+  S.phase = 'SUMMARY';
+  stopBGM(); sfx('boom');
+  if (success){
+    P.stats.missions++;
+    if (M.res.every(x => x.kind === 'just' || x.kind === 'clear')) P.stats.missionPerfect++;
+    if (P.stats.missionBest === null || tot < P.stats.missionBest) P.stats.missionBest = Math.round(tot*10)/10;
+  }
+  saveAll();
+  if (success) cine('MISSION COMPLETE', '任務完了', '作戦「' + M.code + '」は成功した。', 2600, 'ok');
+  else cine('MISSION FAILED', '任務失敗', 'この任務は、なかったことになる。', 2600, 'ng');
+  setTimeout(() => showMissionReport(success, tot), 2700);
+}
+function showMissionReport(success, tot){
+  const M = S.mission;
+  const rank = success ? (tot <= 1.0 ? 'S' : tot <= 2.0 ? 'A' : tot <= 3.5 ? 'B' : tot <= 6 ? 'C' : 'D') : '–';
+  const emo = M.res.map(emojiFor).join('');
+  const rows = M.res.map((x,i) => '<div class="sumrow"><span>作戦' + '一二三四五'[i] + '　' + fmtT(x.target) + 'mm　' + emojiFor(x) + ' ' + KIND_JA[x.kind] + '</span><b>' + fmtMm(x.mm) + '</b></div>').join('');
+  openSum('<div class="report"><div class="shead"><h2>🏜️ 任務報告書</h2><button type="button" class="close" data-act="menu">✕</button></div>' +
+    '<p class="note">作戦名「<b>' + M.code + '</b>」　標的：スナ（砂漠の猫）</p>' +
+    '<div class="sumbig"><div class="rstamp' + (success ? '' : ' ng') + '">' + (success ? '完遂' : '失敗') + '</div>' +
+    (success ? '<div style="font-weight:800;font-size:13px">評価 <b style="font-size:26px;color:#d23f2b">' + rank + '</b></div>' : '<div style="font-weight:800;font-size:13px">作戦' + M.res.length + 'で撤収</div>') +
+    '<div class="tot">合計ズレ ' + tot.toFixed(1) + 'mm</div><div style="font-size:22px;margin-top:6px;letter-spacing:3px">' + emo + '</div></div>' +
+    '<div class="sumrows">' + rows + '<div class="sumrow"><span>残機</span><b>' + livesStr(M.lives) + '</b></div>' +
+    (P.stats.missionBest !== null ? '<div class="sumrow"><span>完遂の最少ズレ</span><b>' + P.stats.missionBest.toFixed(1) + 'mm</b></div>' : '') + '</div>' +
+    '<div class="sumbtns">' + btnHTML('againMission','fire','再出撃 ↻') + btnHTML('sumShare','share','シェア') + btnHTML('menu','ghost','メニューへ') + '</div></div>');
+  sumShare = {
+    text: ['アホ毛3mm 極秘任務「' + M.code + '」', (success ? '任務完了 評価' + rank : '任務失敗') + '（合計ズレ' + tot.toFixed(1) + 'mm）', emo, URL_APP, '#アホ毛3mm'].join('\n'),
+    card: {title:'極秘任務「' + M.code + '」', big: success ? rank : '失敗', line1:(success ? '任務完了' : '任務失敗') + ' ・ 合計ズレ ' + tot.toFixed(1) + 'mm', line2:emo, line3:'残機 ' + livesStr(M.lives), cat:catById('suna'), rank:true}
+  };
+  checkUnlocks();
+}
 
 // ---- まとめ ----
 function emojiFor(x){
@@ -1010,6 +1236,7 @@ $('sumPanel').addEventListener('click', e => {
   const a = b.dataset.act;
   if (a === 'menu') showTitle();
   else if (a === 'againOrder') startMode('order');
+  else if (a === 'againMission') startMode('mission');
   else if (a === 'sumShare') shareSummary();
 });
 
@@ -1047,7 +1274,7 @@ function makeCard(cd){
   const bg = c.createLinearGradient(0,0,0,H); bg.addColorStop(0, sc.paper[0]); bg.addColorStop(0.7, sc.wall[1]); bg.addColorStop(1, sc.floor[0]);
   c.fillStyle = bg; c.fillRect(0,0,W,H);
   const keep = G; G = c;
-  drawCat(cd.cat, W/2, 640, {off:0, mood:'sleep', hairs:makeHairs(cd.cat, () => 0.3), hairState:'ok', t:0.5, zzz:true, scale:1.35});
+  drawCat(cd.cat, W/2, 600, {off:0, mood:'sleep', hairs:makeHairs(cd.cat, () => 0.3), hairState:'ok', t:0.5, zzz:true, scale:1.7});
   G = keep;
   c.fillStyle = 'rgba(20,14,10,.6)'; c.fillRect(0, 0, W, 190); c.fillRect(0, H-120, W, 120);
   c.textAlign = 'center';
@@ -1106,6 +1333,20 @@ function update(rdt){
     S.cam.ay = S.cam0.ay + (a.ay - S.cam0.ay)*e;
     if (p >= 1) enterAim();
   }
+  if (S.phase === 'AIM' && S.mode === 'mission'){
+    const before = Math.ceil(S.timeLeft);
+    S.timeLeft -= rdt;
+    if (Math.ceil(S.timeLeft) !== before && S.timeLeft < 5.5 && S.timeLeft > 0) sfx('tick2');
+    syncTimer();
+    if (S.timeLeft <= 0){ S.timedOut = true; fire(); }
+  }
+  if (S.sand.length){
+    const dir = S.wind >= 0 ? 1 : -1, gu = gust();
+    for (const p of S.sand){
+      p.x += dir*p.v*rdt*(0.4 + gu)*(0.5 + S.storm); p.y += Math.sin(S.t*3 + p.x*0.01)*12*rdt;
+      if (p.x > S.W + 30) p.x = -30; if (p.x < -30) p.x = S.W + 30;
+    }
+  }
   if (S.phase === 'AIM' || S.phase === 'ZOOM'){
     if (S.holdOn){ S.holdT = Math.max(0, S.holdT - dt); if (S.holdT <= 0) S.holdOn = false; syncHold(); }
     S.scope.x += (S.scope.tx - S.scope.x)*Math.min(1, dt*18);
@@ -1138,7 +1379,7 @@ function update(rdt){
     S.cam.zoom += (a.zoom - S.cam.zoom)*k; S.cam.ay += (a.ay - S.cam.ay)*k;
     if (S.phase === 'AFTER' && S.pt >= (S.mode === 'order' ? 1.3 : 2.0)) showResult();
   }
-  if (S.phase === 'TITLE'){ const a = camTitle(), k = Math.min(1, rdt*3); S.cam.zoom += (a.zoom - S.cam.zoom)*k; S.cam.ay += (a.ay - S.cam.ay)*k; }
+  if (S.phase === 'TITLE' || S.phase === 'BRIEF'){ const a = camTitle(), k = Math.min(1, rdt*3); S.cam.zoom += (a.zoom - S.cam.zoom)*k; S.cam.ay += (a.ay - S.cam.ay)*k; }
 
   stepHairs(S.hairs, S.rt, cdt);
   S.hairShake = Math.max(0, S.hairShake - dt*0.9);
@@ -1173,7 +1414,57 @@ function updateLanterns(dt){
 // ================= 描画 =================
 let G = ctx;   // 描画先（図鑑の絵・シェア画像にも使い回す）
 
+function dune(g, cx, y, col, amp, f, ph){
+  g.fillStyle = col; g.beginPath(); g.moveTo(cx-3000, y+40);
+  for (let x=-1000;x<=1000;x+=25) g.lineTo(cx+x, y - Math.max(0, Math.sin(x*f + ph))*amp - Math.sin(x*f*2.3 + ph)*amp*0.25);
+  g.lineTo(cx+3000, y+40); g.lineTo(cx+3000, y+3000); g.lineTo(cx-3000, y+3000); g.closePath(); g.fill();
+}
+function drawDesert(){
+  const g = G, cx = S.fx, ht = S.headTop;
+  const sky = g.createLinearGradient(0, ht-700, 0, ht+60);
+  sky.addColorStop(0, '#1f1a3d'); sky.addColorStop(0.45, '#6a3b6b'); sky.addColorStop(0.78, '#e0784a'); sky.addColorStop(1, '#f7c27a');
+  g.fillStyle = sky; g.fillRect(cx-3000, ht-3000, 6000, 3200);
+  g.fillStyle = 'rgba(255,255,255,.7)';
+  for (let i=0;i<46;i++){ g.fillRect(cx-620 + ((i*137)%1240), ht-700 + ((i*71)%280), 1.6, 1.6); }
+  const sg = g.createRadialGradient(cx+170, ht+10, 10, cx+170, ht+10, 210);
+  sg.addColorStop(0, 'rgba(255,230,160,.95)'); sg.addColorStop(0.35, 'rgba(255,190,110,.45)'); sg.addColorStop(1, 'rgba(255,160,90,0)');
+  g.fillStyle = sg; g.fillRect(cx-60, ht-220, 460, 460);
+  g.fillStyle = '#ffe2a6'; g.beginPath(); g.arc(cx+170, ht+10, 52, 0, Math.PI*2); g.fill();
+  dune(g, cx, ht+20, '#b8693f', 34, 0.006, 1);
+  dune(g, cx, ht+66, '#cf8a52', 22, 0.009, 2.2);
+  // テント
+  const tx0 = cx-480, tx1 = cx-96, ax = cx-290, ay = ht-176, by = ht+110;
+  g.save();
+  g.beginPath(); g.moveTo(tx0, by); g.lineTo(ax, ay); g.lineTo(tx1, by); g.closePath();
+  g.fillStyle = '#eadcbf'; g.fill(); g.clip();
+  g.fillStyle = 'rgba(160,55,40,.6)';
+  for (let k=-7;k<=7;k++){ g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax + k*40 - 14, by); g.lineTo(ax + k*40 + 6, by); g.closePath(); g.fill(); }
+  g.fillStyle = 'rgba(40,20,10,.22)'; g.beginPath(); g.moveTo(ax, ay); g.lineTo(tx1, by); g.lineTo(ax, by); g.closePath(); g.fill();
+  g.restore();
+  g.fillStyle = '#24160f'; g.beginPath(); g.moveTo(ax, ay+96); g.lineTo(ax-42, by); g.lineTo(ax+42, by); g.closePath(); g.fill();
+  g.fillStyle = 'rgba(255,170,80,.35)'; g.beginPath(); g.ellipse(ax, by-14, 16, 10, 0, 0, Math.PI*2); g.fill();
+  g.strokeStyle = '#5a3a22'; g.lineWidth = 4; g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax, ay-26); g.stroke();
+  g.strokeStyle = 'rgba(80,50,30,.75)'; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(ax, ay-8); g.lineTo(tx0-70, by+12); g.moveTo(ax, ay-8); g.lineTo(tx1+46, by+8); g.stroke();
+  g.fillStyle = '#9c2a22'; g.beginPath(); g.moveTo(ax, ay-26); g.lineTo(ax + 24, ay-19 + Math.sin(S.t*7)*3*(1 + S.storm)); g.lineTo(ax, ay-12); g.closePath(); g.fill();
+  // 砂地
+  const ng = g.createLinearGradient(0, ht+100, 0, ht+500); ng.addColorStop(0, '#e8b77c'); ng.addColorStop(1, '#d39a5c');
+  g.fillStyle = ng; g.beginPath(); g.moveTo(cx-3000, ht+108);
+  for (let x=-900;x<=900;x+=30) g.lineTo(cx+x, ht+104 + Math.sin(x*0.01 + 0.5)*6);
+  g.lineTo(cx+3000, ht+108); g.lineTo(cx+3000, ht+3000); g.lineTo(cx-3000, ht+3000); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(150,90,40,.18)'; g.lineWidth = 1.5; g.beginPath();
+  for (let r=0;r<12;r++){ const y = ht+132 + r*22; g.moveTo(cx-900, y); for (let x=-900;x<=900;x+=40) g.lineTo(cx+x, y + Math.sin(x*0.02 + r)*3); }
+  g.stroke();
+  // ランプ
+  const lx = cx+236, ly = ht+150;
+  const lg = g.createRadialGradient(lx, ly-14, 2, lx, ly-14, 60); lg.addColorStop(0, 'rgba(255,200,110,.55)'); lg.addColorStop(1, 'rgba(255,200,110,0)');
+  g.fillStyle = lg; g.fillRect(lx-60, ly-74, 120, 120);
+  g.fillStyle = '#6b4a22'; g.fillRect(lx-9, ly-4, 18, 8);
+  g.fillStyle = 'rgba(255,220,150,.85)'; g.beginPath(); g.ellipse(lx, ly-14, 8, 11, 0, 0, Math.PI*2); g.fill();
+  g.strokeStyle = '#3a2614'; g.lineWidth = 2; g.strokeRect(lx-9, ly-28, 18, 26);
+}
 function drawRoom(sc){
+  if (sc.desert){ drawDesert(); return; }
   const g = G, cx = S.fx, ht = S.headTop, floorY = ht + 105;
   const wg = g.createLinearGradient(0, ht-420, 0, floorY);
   wg.addColorStop(0, sc.wall[0]); wg.addColorStop(1, sc.wall[1]);
@@ -1221,7 +1512,14 @@ function drawCat(cat, cx, ht, o){
   g.beginPath(); g.moveTo(-170, 138); g.lineTo(170, 138); g.lineTo(200, 206); g.lineTo(-200, 206); g.closePath();
   const cg = g.createLinearGradient(0, 138, 0, 206); cg.addColorStop(0, sc.cushion[0]); cg.addColorStop(1, sc.cushion[1]);
   g.fillStyle = cg; g.fill();
-  g.strokeStyle = 'rgba(255,220,150,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-185, 172); g.lineTo(185, 172); g.stroke();
+  if (sc.rug){
+    g.strokeStyle = '#e0b545'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(-160, 146); g.lineTo(160, 146); g.lineTo(186, 198); g.lineTo(-186, 198); g.closePath(); g.stroke();
+    g.fillStyle = 'rgba(30,60,90,.75)';
+    for (let x=-150;x<=150;x+=30){ g.beginPath(); g.moveTo(x*1.08, 172-9); g.lineTo(x*1.08+8, 172); g.lineTo(x*1.08, 172+9); g.lineTo(x*1.08-8, 172); g.closePath(); g.fill(); }
+  } else {
+    g.strokeStyle = 'rgba(255,220,150,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-185, 172); g.lineTo(185, 172); g.stroke();
+  }
   g.fillStyle = '#e0b545';
   for (const [x,y] of [[-170,138],[170,138],[-200,206],[200,206]]){ g.beginPath(); g.arc(x, y, 5, 0, Math.PI*2); g.fill(); g.fillRect(x-1.5, y, 3, 12); }
   g.restore();
@@ -1496,6 +1794,17 @@ function drawYami(){
     ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x, p.y, r*3, 0, Math.PI*2); ctx.fill();
   }
 }
+function drawStorm(){
+  if (S.storm <= 0 || !S.sand.length) return;
+  const live = ['AIM','ZOOM','FLIGHT','BRIEF','TITLE'].includes(S.phase);
+  const k = live ? 1 : 0.25, gu = gust();
+  ctx.fillStyle = 'rgba(214,168,108,' + (S.storm*(0.12 + 0.45*gu)*k) + ')'; ctx.fillRect(0, 0, S.W, S.H);
+  const dir = S.wind >= 0 ? 1 : -1;
+  ctx.strokeStyle = 'rgba(255,238,200,.85)'; ctx.lineWidth = 1.7; ctx.globalAlpha = Math.min(1, S.storm*1.3*k);
+  ctx.beginPath();
+  for (const p of S.sand){ ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - dir*p.len*(0.5 + gu), p.y - 0.6); }
+  ctx.stroke(); ctx.globalAlpha = 1;
+}
 function drawScope(){
   if (S.phase !== 'AIM' && S.phase !== 'ZOOM') return;
   const a = S.phase === 'ZOOM' ? Math.min(1, S.pt/S.camDur*1.4) : 1;
@@ -1553,6 +1862,7 @@ function render(){
   drawLanterns(); drawFX(); drawCork();
   ctx.restore();
   drawYami();
+  drawStorm();
   drawScope();
   if (S.slowAmt > 0){ const b = S.H*0.09*S.slowAmt; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, S.W, b); ctx.fillRect(0, S.H-b, S.W, b); }
   if (S.flash > 0){ ctx.fillStyle = 'rgba(255,248,225,' + S.flash + ')'; ctx.fillRect(0, 0, S.W, S.H); }
@@ -1592,6 +1902,7 @@ function drawPortrait(cv, cat, unlocked){
   c.strokeStyle = sc.lat; c.lineWidth = 2; c.beginPath();
   for (let x=24;x<280;x+=46){ c.moveTo(x,0); c.lineTo(x,150); } for (let y=36;y<150;y+=52){ c.moveTo(0,y); c.lineTo(280,y); } c.stroke();
   c.fillStyle = sc.floor[0]; c.fillRect(0,150,280,90);
+  if (sc.desert){ c.fillStyle = '#cf8a52'; c.beginPath(); c.moveTo(0,150); c.quadraticCurveTo(90,112,180,140); c.quadraticCurveTo(240,120,280,138); c.lineTo(280,150); c.closePath(); c.fill(); }
   const keep = G; G = c;
   drawCat(cat, 140, 64, {off:0, mood:'sleep', hairs:makeHairs(cat, () => 0.3), hairState:'ok', t:0.3, scale:0.6});
   G = keep;
@@ -1623,6 +1934,8 @@ $('soundBtn').addEventListener('click', e => {
   if (P.sound && (S.phase === 'AIM' || S.phase === 'ZOOM')) startBGM(); else stopBGM();
 });
 $('menuBtn').addEventListener('click', e => { e.stopPropagation(); showTitle(); });
+$('briefGo').addEventListener('click', e => { e.stopPropagation(); clearInterval(typeTimer); typeTimer = null; startRound(false); });
+$('briefBack').addEventListener('click', e => { e.stopPropagation(); clearInterval(typeTimer); typeTimer = null; showTitle(); });
 $('holdBtn').addEventListener('click', e => { e.stopPropagation(); toggleHold(); });
 $('fireBtn').addEventListener('click', e => { e.stopPropagation(); fire(); });
 $('closeShare').addEventListener('click', e => { e.stopPropagation(); $('shareModal').classList.add('hidden'); });

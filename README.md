@@ -13,4 +13,4 @@ https://minervalab.jp のソースです。
 - [Tabiji](https://minervalab.jp/tabiji/) — 旅の経路を3D地球儀の上で乗り物が走るアニメにして動画保存できる旅路アニメマップ（データは端末内）
 - [soon soon](https://minervalab.jp/soonsoon/) — ふたりの次の楽しみまでの日数を静かに眺める共有カウントダウン（合言葉付きURLで2人共有・Supabase）
 - [AIニュース](https://minervalab.jp/news/) — Claude・ChatGPT・Gemini・Manusの公式発表を毎朝まとめる日刊ニュース（用語はタップで解説、毎朝9時に自動更新）
-- [アホ毛3mm](https://minervalab.jp/ahoge/) — 寝ている猫のアホ毛のちょうど上を撃ち抜く精密射撃ゲーム。連続チャレンジ・今日の1発・指令モード、猫図鑑5匹、称号17個（記録は端末内）
+- [アホ毛3mm](https://minervalab.jp/ahoge/) — 寝ている猫のアホ毛のちょうど上を撃ち抜く精密射撃ゲーム。連続チャレンジ・今日の1発・指令モード・極秘任務、猫図鑑6匹、称号20個（記録は端末内）
