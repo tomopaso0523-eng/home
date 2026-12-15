@@ -28,6 +28,7 @@
 | `habita/` | Habita Daily | 1ファイル（一部圧縮） | 端末内 | 英単語10語・ランニング3km・睡眠ルールの記録 |
 | `soonsoon/` | soon soon | 1ファイル＋PWA | Supabase（合言葉付きURLで2人共有） | `sw.js` のキャッシュ名に注意。通知（Web Push）の「送る側」は Supabase にある：Edge Function `soonsoon-push`（コードの控えは `soonsoon/supabase/functions/soonsoon-push/index.ts`。これを変えても Supabase には反映されないので、反映は持ち主が Supabase で行う）。データベースの SQL 控えは `soonsoon/supabase/sql/`（`rooms.sql`＝部屋・予定・パスコード、`history.sql`＝思い出カレンダー）。2026-12-15 時点で Supabase に soon 系が何もなかったので作り直した。通知用（`soon_push_save` / `soon_push_delete` / `soon_push_gone`・毎日の送信）はまだ作っていない。合言葉（部屋のキー）はリポジトリに書かない。下のタブで「カウントダウン／思い出」を切り替える。VAPID 秘密鍵などの秘密の値はリポジトリに入れない |
 | `news/` | AIニュース | `index.html` ＋ `data/`（日ごとのJSON） | — | 毎朝のスケジュール済みタスクが `tools/add_day.py` で `data/` に追加する。形式を変えない |
+| `ahoge/` | アホ毛3mm（射撃ゲーム） | 1ファイル・読めるコード（Canvas＋Web Audio） | localStorage `ahoge.best` / `ahoge.yami` / `ahoge.sound` / `ahoge.cat` / `ahoge.stats` / `ahoge.order` / `ahoge.daily` / `ahoge.dstreak` / `ahoge.ach` / `ahoge.catsSeen` | 「5mm上を撃て！」から着想したが、絵・テーマ・コードはすべてオリジナル（元のコードは流用しない）。モード4つ（連続／今日の1発＝日付から作る同じ条件／指令10発／極秘任務＝砂漠・砂嵐・制限時間・残機3の5作戦）、猫6匹（`CATS`、砂漠の猫スナは任務完遂で解放）、称号（`ACH`）。極秘任務はドラマ『VIVANT』風の雰囲気だが、作品名・人物名・組織名・セリフ・ロゴは権利上使わない方針（持ち主と合意済み）。コルクが飛んでいる間は猫の時間を止めて、撃った瞬間の見た目で判定する |
 | `sotsupa-0218/` | 卒業お祝い 告知サイト（転送のみ） | 転送用の1ファイル | — | 本体は別リポジトリ `tomopaso0523-eng/notmcpam`（https://notmcpam.minervalab.jp/）に移した。ここは新URLへ飛ばすだけなので触らない |
 
 持ち物リストは別リポジトリ `tomopaso0523-eng/list`（https://list.minervalab.jp/）。
