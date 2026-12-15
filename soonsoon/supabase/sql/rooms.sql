@@ -89,6 +89,13 @@ begin
     pass_hash = case when p_new_pass is not null then extensions.crypt(p_new_pass, extensions.gen_salt('bf')) else pass_hash end,
     is_initial = false, updated_at = now()
   where room_key = p_key;
+  -- 相手のスマホに「更新したよ」の通知（通知のしくみがまだ無くても、保存は成功させる）
+  begin
+    perform public.soon_push_notify(p_key, p_device, '予定が更新されたよ',
+      trim(p_name) || '（' || to_char(p_date, 'FMMM月FMDD日') || '）' ||
+      case when p_image_mode in ('set', 'clear') then '・写真も変わったよ' else '' end);
+  exception when others then null;
+  end;
   return jsonb_build_object('ok', true, 'locked', false);
 end $$;
 

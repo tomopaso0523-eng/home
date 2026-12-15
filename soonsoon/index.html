@@ -335,7 +335,7 @@
     <div class="opt">
       <div class="opt-text">
         <div class="opt-title">予定が更新されたとき</div>
-        <div class="opt-sub">相手が予定や写真を変えたら届きます</div>
+        <div class="opt-sub">予定や写真が変わったり、思い出が増えたら届きます</div>
       </div>
       <button class="switch" id="updateSwitch" role="switch" aria-checked="false" aria-label="予定が更新されたときのお知らせ"></button>
     </div>
@@ -525,7 +525,7 @@
   const $ = (id) => document.getElementById(id);
 
   // 通知用の公開鍵（公開しても安全）と、この端末の名札
-  const VAPID_PUBLIC = "BFSMIMrY7FA1nJEAop1QajkxCsmXB7IoMZMPNODx34AQpH57PmhhE7h1-Pm6ij-zeb3EhH1_xeQOnZ9w1YHJUqM";
+  const VAPID_PUBLIC = "BJ6JQ_8yVWE2XedSQwCudk3_mKqlUtfY781hLvH9qbFoZUigs4hsG9-RYpx4dxIf2Uzykv8gLKbRQUNVEgsZsY8";
   const DEVICE_ID = ls.get(LS.device) || (() => {
     let v = "dev_";
     try { v += crypto.randomUUID(); } catch (_) { v += Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
@@ -655,7 +655,7 @@
       histPhoto: (id) => call("soon_history_photo", { p_id: id }),
       histSave: (p) => call("soon_history_save", {
         p_pass: p.pass, p_id: p.id || null, p_date: p.date, p_title: p.title, p_memo: p.memo,
-        p_photo_mode: p.photoMode, p_photo: p.photoMode === "set" ? p.photo : null,
+        p_photo_mode: p.photoMode, p_photo: p.photoMode === "set" ? p.photo : null, p_device: DEVICE_ID,
       }),
       histDelete: (pass, id) => call("soon_history_delete", { p_pass: pass, p_id: id }),
     };
@@ -1051,6 +1051,11 @@
         }
         if (Notification.permission !== "granted") { pushState = "idle"; return; }
         pushState = "working"; renderNotify();
+        // 通知の鍵を変えたので、古い鍵で登録したままの端末は登録し直す
+        if (sub && sub.options && sub.options.applicationServerKey) {
+          const cur = new Uint8Array(sub.options.applicationServerKey), want = b64ToBytes(VAPID_PUBLIC);
+          if (cur.length !== want.length || cur.some((v, i) => v !== want[i])) { try { await sub.unsubscribe(); } catch (_) {} sub = null; }
+        }
         if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID_PUBLIC) });
         const j = sub.toJSON();
         let tz = "Asia/Tokyo"; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (_) {}

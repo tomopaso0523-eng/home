@@ -3,7 +3,7 @@
 import webpush from "npm:web-push@3.6.7";
 
 // このアプリ専用（ほかの鍵での送信はことわる）
-const APP_PUBLIC_KEY = "BFSMIMrY7FA1nJEAop1QajkxCsmXB7IoMZMPNODx34AQpH57PmhhE7h1-Pm6ij-zeb3EhH1_xeQOnZ9w1YHJUqM";
+const APP_PUBLIC_KEY = "BJ6JQ_8yVWE2XedSQwCudk3_mKqlUtfY781hLvH9qbFoZUigs4hsG9-RYpx4dxIf2Uzykv8gLKbRQUNVEgsZsY8";
 
 type Msg = { endpoint: string; p256dh: string; auth: string; payload: unknown };
 

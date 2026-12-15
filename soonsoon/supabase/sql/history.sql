@@ -54,8 +54,10 @@ begin
   return (select photo from public.soon_history where room_key = p_key and id = p_id);
 end $$;
 
+drop function if exists public.soon_history_save(text, text, bigint, date, text, text, text, text);
 create or replace function public.soon_history_save(
-  p_key text, p_pass text, p_id bigint, p_date date, p_title text, p_memo text, p_photo_mode text, p_photo text
+  p_key text, p_pass text, p_id bigint, p_date date, p_title text, p_memo text, p_photo_mode text, p_photo text,
+  p_device text default null
 ) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare v jsonb; nid bigint;
@@ -74,6 +76,11 @@ begin
     insert into public.soon_history (room_key, day, title, memo, photo)
     values (p_key, p_date, coalesce(p_title, ''), coalesce(p_memo, ''), case when p_photo_mode = 'set' then p_photo end)
     returning id into nid;
+    begin
+      perform public.soon_push_notify(p_key, p_device, '思い出が増えたよ',
+        coalesce(nullif(trim(p_title), ''), 'ふたりの思い出') || '（' || to_char(p_date, 'FMMM月FMDD日') || '）');
+    exception when others then null;
+    end;
   else
     update public.soon_history set
       day = p_date, title = coalesce(p_title, ''), memo = coalesce(p_memo, ''),
@@ -103,6 +110,6 @@ revoke all on function public.soon_history_check(text) from public, anon, authen
 revoke all on function public.soon_history_auth(text, text) from public, anon, authenticated;
 grant execute on function public.soon_history_list(text) to anon, authenticated;
 grant execute on function public.soon_history_photo(text, bigint) to anon, authenticated;
-grant execute on function public.soon_history_save(text, text, bigint, date, text, text, text, text) to anon, authenticated;
+grant execute on function public.soon_history_save(text, text, bigint, date, text, text, text, text, text) to anon, authenticated;
 grant execute on function public.soon_history_delete(text, text, bigint) to anon, authenticated;
 notify pgrst, 'reload schema';
