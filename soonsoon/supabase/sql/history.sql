@@ -13,6 +13,8 @@ create table if not exists public.soon_history (
   updated_at timestamptz not null default now()
 );
 create index if not exists soon_history_room_idx on public.soon_history (room_key, day);
+-- kind: memo＝自分で書いた記録 / countdown＝カウントダウンに設定した予定（自動で残る）
+alter table public.soon_history add column if not exists kind text not null default 'memo';
 alter table public.soon_history enable row level security;
 revoke all on public.soon_history from anon, authenticated;
 
@@ -40,7 +42,7 @@ begin
   perform public.soon_history_check(p_key);
   return coalesce((
     select jsonb_agg(jsonb_build_object(
-      'id', id, 'date', day, 'title', title, 'memo', memo,
+      'id', id, 'date', day, 'title', title, 'memo', memo, 'kind', kind,
       'has_photo', photo is not null, 'v', floor(extract(epoch from updated_at))
     ) order by day desc, id desc)
     from public.soon_history where room_key = p_key
@@ -105,9 +107,31 @@ begin
   return jsonb_build_object('ok', true);
 end $$;
 
+-- カウントダウンに設定した予定を、その日の思い出として残す（soon_update から呼ばれる）
+-- まだ来ていない予定の日付を変えたときは、同じ記録を新しい日付へ動かす
+create or replace function public.soon_history_from_room(p_key text, p_old_date date) returns void
+language plpgsql security definer set search_path = public as $$
+declare r public.soon_rooms; today date := (now() at time zone 'Asia/Tokyo')::date; hid bigint;
+begin
+  select * into r from public.soon_rooms where room_key = p_key;
+  if not found or r.is_initial then return; end if;
+  if p_old_date is not null and p_old_date <> r.event_date and p_old_date >= today
+     and not exists (select 1 from public.soon_history where room_key = p_key and kind = 'countdown' and day = r.event_date) then
+    update public.soon_history set day = r.event_date where room_key = p_key and kind = 'countdown' and day = p_old_date;
+  end if;
+  select id into hid from public.soon_history where room_key = p_key and kind = 'countdown' and day = r.event_date order by id limit 1;
+  if hid is null then
+    insert into public.soon_history (room_key, day, title, photo, kind) values (p_key, r.event_date, r.event_name, r.image_data, 'countdown');
+  else
+    update public.soon_history set title = r.event_name, photo = r.image_data, updated_at = now()
+    where id = hid and (title is distinct from r.event_name or photo is distinct from r.image_data);
+  end if;
+end $$;
+
 -- 呼び出せるのはアプリが使う4つだけ（確認用の2つは外から呼べないようにする）
 revoke all on function public.soon_history_check(text) from public, anon, authenticated;
 revoke all on function public.soon_history_auth(text, text) from public, anon, authenticated;
+revoke all on function public.soon_history_from_room(text, date) from public, anon, authenticated;
 grant execute on function public.soon_history_list(text) to anon, authenticated;
 grant execute on function public.soon_history_photo(text, bigint) to anon, authenticated;
 grant execute on function public.soon_history_save(text, text, bigint, date, text, text, text, text, text) to anon, authenticated;

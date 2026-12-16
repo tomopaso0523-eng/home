@@ -71,10 +71,11 @@ create or replace function public.soon_update(
   p_pos_x int, p_pos_y int, p_new_pass text, p_device text default null
 ) returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare v jsonb;
+declare v jsonb; old_date date;
 begin
   v := public.soon_verify(p_key, p_pass);
   if not (v->>'ok')::boolean then return v; end if;
+  select event_date into old_date from public.soon_rooms where room_key = p_key;
   if coalesce(trim(p_name), '') = '' or length(p_name) > 160 then raise exception 'bad name'; end if;
   if p_date is null then raise exception 'bad date'; end if;
   if p_image_mode = 'set' and (p_image is null or length(p_image) > 2500000 or p_image not like 'data:image/%') then
@@ -89,6 +90,11 @@ begin
     pass_hash = case when p_new_pass is not null then extensions.crypt(p_new_pass, extensions.gen_salt('bf')) else pass_hash end,
     is_initial = false, updated_at = now()
   where room_key = p_key;
+  -- カウントダウンを思い出カレンダーにも残す（しくみがまだ無くても、保存は成功させる）
+  begin
+    perform public.soon_history_from_room(p_key, old_date);
+  exception when others then null;
+  end;
   -- 相手のスマホに「更新したよ」の通知（通知のしくみがまだ無くても、保存は成功させる）
   begin
     perform public.soon_push_notify(p_key, p_device, '予定が更新されたよ',
