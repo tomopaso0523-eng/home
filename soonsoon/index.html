@@ -65,6 +65,7 @@
     display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
     background: var(--green); color: var(--green-ink); font-size: 11.5px; white-space: nowrap; border: 1px solid #d9e6d3;
   }
+  button.sync { font-family: inherit; cursor: pointer; }
   .sync::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .8; }
   .sync[data-s="loading"] { background: #fbefe2; color: var(--ink-soft); border-color: var(--line); }
   .sync[data-s="loading"]::before { animation: breathe 1.6s ease-in-out infinite; }
@@ -142,7 +143,7 @@
   .hero {
     position: relative; overflow: hidden; border-radius: 28px; border: 1px solid var(--line); background: #fbe3d4;
     box-shadow: 0 22px 50px -30px rgba(120, 70, 40, .55);
-    height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 292px); min-height: 330px; max-height: 760px;
+    height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 292px); min-height: 250px; max-height: 760px;
     max-width: 560px; margin: 0 auto;
   }
   .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -315,6 +316,26 @@
   @keyframes breathe { 50% { opacity: .25; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   [hidden] { display: none !important; }
+  /* 小さい画面（iPhone SE など）でもスクロールしないように詰める */
+  @media (max-height: 700px) {
+    .wrap { padding-top: calc(env(safe-area-inset-top) + 10px); padding-bottom: calc(env(safe-area-inset-bottom) + 84px); }
+    .wrap > header { margin-bottom: 10px; }
+    .hero { height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 236px); min-height: 240px; }
+    .hero-card { padding: 10px 14px 12px; }
+    .hero-card .event { font-size: 16px; }
+    .hero-card .days .num { font-size: clamp(60px, 19vw, 96px); }
+    .notice { margin-top: 10px; }
+    .notice summary { min-height: 46px; }
+    .tabs { bottom: calc(env(safe-area-inset-bottom) + 10px); }
+    .notice[open] { padding-bottom: 14px; }
+  }
+  /* 幅のせまい画面では見出しを小さく（1行に収める） */
+  @media (max-width: 360px) {
+    .eyebrow { display: none; }
+    h1 { font-size: 22px; white-space: nowrap; }
+    .mark { width: 38px; height: 38px; }
+    .sync { padding: 4px 9px; font-size: 11px; }
+  }
 </style>
 </head>
 <body>
@@ -332,7 +353,7 @@
       <div class="eyebrow">A little place to wait</div>
       <h1>soon soon</h1>
     </div>
-    <span class="sync" id="sync" data-s="loading">同期中</span>
+    <button class="sync" id="sync" data-s="loading" type="button">同期中</button>
     <button class="icon-btn" id="openAdmin" aria-label="設定">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
@@ -521,6 +542,24 @@
       <button class="btn ghost" data-close>とじる</button>
       <button class="btn primary" id="saveBtn">保存する</button>
     </div>
+  </div>
+</div>
+
+<!-- 合言葉をつなぐ（ホーム画面のアプリは #合言葉 が消えるので、ここで入れてもらう） -->
+<div class="modal" id="keyModal" aria-hidden="true">
+  <div class="bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="keyTitle">
+    <div class="grab"></div>
+    <h2 id="keyTitle">ふたりの部屋につなぐ</h2>
+    <p class="lead">共有用のURL（#から始まる合言葉付き）を貼ってください。一度つなげば、次からは自動でつながります。</p>
+    <form id="keyForm" autocomplete="off">
+      <input class="input" id="keyInput" placeholder="https://minervalab.jp/soonsoon/#…" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <div class="err" id="keyErr"></div>
+      <div class="actions">
+        <button type="button" class="btn ghost" data-close>あとで</button>
+        <button type="submit" class="btn primary">つなぐ</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -1351,15 +1390,54 @@
     navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => { try { reg.update(); } catch (_) {} }).catch(() => {});
   }
 
+  /* ===== 合言葉をつなぐ ===== */
+  function openKey() {
+    $("keyInput").value = ""; $("keyErr").textContent = "";
+    openModal("keyModal");
+    setTimeout(() => $("keyInput").focus(), 60);
+  }
+  $("keyForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = $("keyInput").value.trim();
+    const m = /#([A-Za-z0-9_-]{8,64})\s*$/.exec(v) || /^([A-Za-z0-9_-]{8,64})$/.exec(v);
+    if (!m) { $("keyErr").textContent = "URLの「#」から後ろが見つかりません。共有用のURLを丸ごと貼ってください"; return; }
+    ls.set(LS.key, m[1]);
+    location.replace(location.pathname + "#" + m[1]);
+    location.reload();
+  });
+  $("sync").addEventListener("click", () => { if (mode === "local") openKey(); });
+
+  // ホーム画面に追加したときも合言葉付きで開くように、合言葉入りの説明書（manifest）に差し替える
+  function keyManifest(key) {
+    try {
+      const base = location.origin + location.pathname;
+      const dir = base.replace(/[^/]*$/, "");
+      const mf = {
+        name: "soon soon", short_name: "soon soon", id: base, start_url: base + "#" + key, scope: dir,
+        display: "standalone", background_color: "#FFF9F1", theme_color: "#D77961", lang: "ja",
+        icons: [
+          { src: dir + "icon-192.png", sizes: "192x192", type: "image/png" },
+          { src: dir + "icon-512.png", sizes: "512x512", type: "image/png" },
+          { src: dir + "icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+        ],
+      };
+      const link = document.querySelector('link[rel="manifest"]');
+      if (link) link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(mf));
+    } catch (_) {}
+  }
+
   /* ===== はじめる ===== */
   render();
   setTab(curTab);
   setInterval(() => { if (curTab === "memo" && document.visibilityState === "visible") refreshHist(); }, 30000);
   (async () => {
     const key = readKey();
+    if (key) keyManifest(key);
     if (!key) {
       backend = localBackend();
       setMode("local");
+      // ホーム画面から開いて合言葉がないときは、つなぐ画面を出す
+      if (isStandalone) setTimeout(openKey, 400);
     } else if (!window.supabase || !window.supabase.createClient) {
       setMode("error");
       toast("共有データを読み込めません。電波の良い場所で開き直してください", 6000);
