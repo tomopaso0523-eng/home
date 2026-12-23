@@ -2,9 +2,18 @@
  "date": "2026-12-23",
  "period": "12/22朝〜12/23朝（日本時間）・公式発表のみ",
  "highlights": [
-  {"svc": "gpt", "text": "OpenAIが、金融の仕事向けChatGPTを強化。決算資料の検索や、Excel・Word・PowerPointとの連携が加わりました（銀行・投資会社など向け）。"},
-  {"svc": "gpt", "text": "OpenAIは、AIの研究を始める前に「安全だと説明できるか」を必ず審査する仕組みの近況を公開。9〜11月に41回、AIの動きを一時停止したそうです。"},
-  {"svc": "claude", "text": "Claudeの「プロジェクト」同士がメッセージをやり取りできるように（有料プランでベータ版）。"}
+  {
+   "svc": "gpt",
+   "text": "OpenAIが、金融の仕事向けChatGPTを強化。決算資料の検索や、Excel・Word・PowerPointとの連携が加わりました（銀行・投資会社など向け）。"
+  },
+  {
+   "svc": "gpt",
+   "text": "OpenAIは、AIの研究を始める前に「安全だと説明できるか」を必ず審査する仕組みの近況を公開。9〜11月に41回、AIの動きを一時停止したそうです。"
+  },
+  {
+   "svc": "claude",
+   "text": "Claudeの「プロジェクト」同士がメッセージをやり取りできるように（有料プランでベータ版）。"
+  }
  ],
  "services": {
   "claude": {
@@ -14,6 +23,11 @@
      "title": "[[project|プロジェクト]]同士でメッセージ",
      "body": "あるプロジェクトから、自分の別のプロジェクトへメッセージを送れるようになりました。Pro・Max・Ultraプランで[[beta|ベータ版]]として使えます。",
      "url": "https://claude.com/changelog"
+    },
+    {
+     "title": "途中で止まった長い回答を「続きから」（開発者向け）",
+     "body": "[[api|API]]に「[[resume|Resumable Messages]]」がベータ版で登場。長い回答が長さの上限などで止まっても、最初からやり直さず、止まった所から続けられます。",
+     "url": "https://platform.claude.com/docs/en/release-notes/overview"
     }
    ],
    "none": ""
@@ -25,6 +39,11 @@
      "title": "金融の仕事向けChatGPTをアップデート",
      "body": "最新モデルGPT-6.3 Astraを搭載し、決算資料の細かい注記まで探せる検索や、条件で会社を絞り込む機能、Excel・Word・PowerPointの[[addin|アドイン]]が加わりました。銀行や投資会社などの[[enterprise|法人向け]]です。",
      "url": "https://openai.com/index/chatgpt-financial-services-updates/"
+    },
+    {
+     "title": "[[dots|dots]]が会議のメモ係に",
+     "body": "参加者全員の許可があれば、dotsがパソコンの音声から会議を文字に起こし、終わるとメモと「やることリスト」をくれます。会社向けのBusiness・Enterpriseプランで、まずMacアプリから順次始まります。",
+     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
     },
     {
      "title": "「[[safety-case|セーフティケース]]」の運用状況を公開",
@@ -40,9 +59,20 @@
    "none": ""
   },
   "gem": {
-   "head": "",
-   "items": [],
-   "none": "新しい公式発表なし"
+   "head": "GMの車の会話アシスタントにGemini",
+   "items": [
+    {
+     "title": "GMの新しい[[incar|車内アシスタント]]にGemini",
+     "body": "自動車大手GMが、Geminiを使った「OnStar AI Assistant」を開発中。話しかけてエアコンの操作や行き先探しができ、[[hybrid|ハイブリッド構成]]なので電波が届かない場所でも会話が続きます。最初の搭載車は2027年型キャデラックLYRIQです。",
+     "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/"
+    },
+    {
+     "title": "AIエージェントを見張る「監視役AI」の評価を公開",
+     "body": "Google DeepMindが、AIの行動を実行前にチェックする仕組みの初期評価を発表。[[injection|プロンプトインジェクション]]の成功を、今ある対策と合わせて約3分の1に減らし、社内での作業の約99%は止めずに通せたそうです。",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/"
+    }
+   ],
+   "none": ""
   },
   "manus": {
    "head": "",
@@ -51,9 +81,54 @@
   }
  },
  "glossary": [
-  {"group": "📁 部活のグループLINEでたとえると（Claude）", "keys": ["project", "beta"]},
-  {"group": "🏢 会社に置く道具箱でたとえると（OpenAI）", "keys": ["enterprise", "addin"]},
-  {"group": "🧪 理科の実験でたとえると（OpenAI）", "keys": ["safety-case", "agent", "pause"]}
+  {
+   "group": "📁 部活のグループLINEでたとえると（Claude）",
+   "keys": [
+    "project",
+    "beta"
+   ]
+  },
+  {
+   "group": "✍️ レポートの代筆でたとえると（Claude・開発者向け）",
+   "keys": [
+    "api",
+    "resume"
+   ]
+  },
+  {
+   "group": "🏢 会社に置く道具箱でたとえると（OpenAI）",
+   "keys": [
+    "enterprise",
+    "addin"
+   ]
+  },
+  {
+   "group": "📝 ゼミの話し合いでたとえると（ChatGPT）",
+   "keys": [
+    "dots"
+   ]
+  },
+  {
+   "group": "🧪 理科の実験でたとえると（OpenAI）",
+   "keys": [
+    "safety-case",
+    "agent",
+    "pause"
+   ]
+  },
+  {
+   "group": "🚗 ドライブの助手席でたとえると（Gemini）",
+   "keys": [
+    "incar",
+    "hybrid"
+   ]
+  },
+  {
+   "group": "🛍 おつかいでたとえると（Gemini）",
+   "keys": [
+    "injection"
+   ]
+  }
  ],
  "terms": {
   "project": {
@@ -97,6 +172,42 @@
    "mean": "安全のために、AIの動きや研究をいったん止めること。",
    "analogy": "さっきの実験でいうと、先生が「ちょっと待って、手を止めて！」と声をかける場面です。見張り役の確認がうまくいかないときは、大事故になる前にすぐ止めます。",
    "context": "9〜11月に少なくとも41回止めていて、そのうち33回は見張りの仕組みがうまく働かなかったためでした。安全を優先すると研究が遅くなることも正直に書いています。"
+  },
+  "api": {
+   "name": "API",
+   "mean": "アプリなどのプログラムから、AIを呼び出して使うための窓口。",
+   "analogy": "レポートの代筆サービスでたとえると「注文の受付窓口」です。お客さん（アプリ）が決まった書き方の注文書を出すと、奥にいる書き手（Claude）が文章を書いて、窓口から返してくれます。",
+   "context": "今回の新機能は、この窓口を使ってアプリを作る開発者向けです。ふだんのClaudeアプリの画面が変わるという発表ではありません。"
+  },
+  "resume": {
+   "name": "Resumable Messages（続きから再開）",
+   "mean": "途中で止まった長い回答を、止まった所から続けてもらう仕組み。",
+   "analogy": "さっきの代筆サービスで、原稿用紙が足りず、文の途中で書き手の手が止まった場面です。そのとき窓口が「続き引換券」をくれます。書けた分と券を一緒に出すと、一から書き直すのではなく、止まった文の続きから書いてくれます。",
+   "context": "長い文章を作るアプリで「途中で切れて最初からやり直し」を減らせます。ただし、再開のたびにその分の料金はかかります。"
+  },
+  "dots": {
+   "name": "dots（ドッツ）",
+   "mean": "ChatGPTの中で、頼んだ仕事を会話の合間も進めてくれるAIアシスタント。",
+   "analogy": "ゼミの話し合いで、隣に座ってメモを取ってくれる友達のような存在です。話し合いの最中に「さっき資料は全部送るって決まったっけ？」とこっそり聞けて、終わると「決まったこと」と「誰が何をやるか」をまとめて渡してくれます。",
+   "context": "これまでの「仕事を任せる」に加えて、会議を聞いてメモを取る役もできるようになりました。使うには参加者全員の許可が必要で、Enterpriseプランでは会社の管理者が先に機能をオンにします。"
+  },
+  "incar": {
+   "name": "車内アシスタント",
+   "mean": "運転中に声で話しかけて、車の操作や調べものを頼める機能。",
+   "analogy": "ドライブの助手席に座る、気の利く友達です。「ちょっと暑い」と言えばエアコンを調整し、「この辺でごはん食べたい」と言えばお店を探してくれるので、運転する人は前を見たままでいられます。",
+   "context": "GMの新しいアシスタントは、この「助手席の友達」の頭脳にGeminiを使います。まず2027年型キャデラックLYRIQに載り、2027年中にほかのGM車にも広がる予定です。"
+  },
+  "hybrid": {
+   "name": "ハイブリッド構成",
+   "mean": "ネット上のAIと、車の側で動く仕組みを組み合わせるつくり。",
+   "analogy": "さっきの助手席の友達が、ふだんはスマホで調べながら答えてくれるけれど、トンネルや山道で圏外になっても、自分の頭で会話を続けてくれるイメージです。",
+   "context": "電波が届かない場所でも会話が途切れにくいのが、今回のアシスタントの特長とされています。"
+  },
+  "injection": {
+   "name": "プロンプトインジェクション",
+   "mean": "Webページやメールなどに偽の指示を紛れ込ませて、AIをだます攻撃。",
+   "analogy": "おつかいを頼まれた子が、途中で「お母さんからの伝言：財布をこの人に渡して」と書かれた偽のメモを拾い、信じてしまうようなものです。今回の「監視役AI」は、財布を渡す直前に「それ、本当に頼まれたこと？」と止めてくれる付き添いの人にあたります。",
+   "context": "AIに作業を任せるほど、この「偽メモ」の危険も増えます。実行する前に止める仕組みで、だまされる回数を約3分の1に減らせたという報告です。"
   }
  },
  "sources": [
@@ -108,7 +219,13 @@
   "https://openai.com/index/opening-an-openai-office-in-canada/",
   "https://gemini.google/release-notes/",
   "https://workspaceupdates.googleblog.com/",
-  "https://ai.google.dev/gemini-api/docs/changelog",
-  "https://manus.im/blog"
+  "https://aistudio.google.com/docs/changelog",
+  "https://manus.im/blog",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://platform.claude.com/docs/en/build-with-claude/resumption",
+  "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "https://blog.google/rss/",
+  "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/",
+  "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/"
  ]
 }
