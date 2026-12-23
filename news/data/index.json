@@ -1,6 +1,191 @@
 {
  "days": [
   {
+   "date": "2026-12-23",
+   "highlight": "OpenAIが、金融の仕事向けChatGPTを強化。決算資料の検索や、Excel・Word・PowerPointとの連携が加わりました（銀行・投資会社など向け）。",
+   "total": 4
+  },
+  {
+   "date": "2026-12-22",
+   "highlight": "Anthropicが新しいAIモデル「Claude Opus 5.6」と「Sonnet 5.6」を公開。値段そのままで賢くなり、無料プランもSonnet 5.6に。1/3まで有料プランの利用上限が最大2倍です。",
+   "total": 5
+  },
+  {
+   "date": "2026-12-21",
+   "highlight": "週末で大きな発表はなし。Claudeが「今週の小さな改良まとめ」を公開し、プログラミング用のClaude Codeの使い勝手が細かく良くなりました。",
+   "total": 1
+  },
+  {
+   "date": "2026-12-20",
+   "highlight": "Anthropicが、次のOpusモデルでは「AIの基礎の作り方（事前学習）」の研究をClaudeに手伝わせないと発表。AIの進歩が速くなりすぎるのを防ぐためです。",
+   "total": 2
+  },
+  {
+   "date": "2026-12-19",
+   "highlight": "OpenAIが新しい声のAI「GPT-Live-1.2」を公開。ChatGPTが話を聞きながら、カメラやスマホ画面も同時に見て会話できるように（有料プランのiPhone・Android）。",
+   "total": 5
+  },
+  {
+   "date": "2026-12-18",
+   "highlight": "Claudeで表計算を作る「Claude Sheets」と、みんなで書き込めるホワイトボード「Claude Whiteboards」が、お試しを終えて正式版に。",
+   "total": 4
+  },
+  {
+   "date": "2026-12-17",
+   "highlight": "Googleが、見る・聞く・話すを同時にこなす声のAI「Gemini Live Duplex 1」を発表。相手の話を待たずに自然に会話できます。",
+   "total": 6
+  },
+  {
+   "date": "2026-12-16",
+   "highlight": "Claude Codeに声で話しかけて作業を頼めるように（Web・デスクトップ、Pro・Max・Ultra・Teamのベータ版）。",
+   "total": 9
+  },
+  {
+   "date": "2026-12-15",
+   "highlight": "Geminiアプリに、メールや予定を見て先回りで用事を進める「Geminiエージェント」が登場（無料・まず米国など4か国、日本はまだ対象外）。",
+   "total": 8
+  },
+  {
+   "date": "2026-12-14",
+   "highlight": "週末（米国の土曜〜日曜）にあたり、Claude・ChatGPT・Gemini・Manusとも新しい公式発表はありませんでした。",
+   "total": 0
+  },
+  {
+   "date": "2026-12-13",
+   "highlight": "Anthropicが、アメリカの代表的な株の指標「ナスダック100」に12月21日から入ることが正式に決まりました。",
+   "total": 2
+  },
+  {
+   "date": "2026-12-12",
+   "highlight": "OpenAIが新しい最上位AI「GPT-6.3 Astra」を公開。デザインやプログラミングが上手になり、音声や動画もそのまま理解できるように（ChatGPTの有料プラン・Codex・API）。",
+   "total": 5
+  },
+  {
+   "date": "2026-12-11",
+   "highlight": "先回りしてメールや予定を見て仕事を進めるClaudeの助手「Claude Duet」が、お試し期間を終えて順番待ちなしで使えるように（Pro・Max・Ultra・Team）。",
+   "total": 5
+  },
+  {
+   "date": "2026-12-10",
+   "highlight": "Googleが仕事用の「Geminiエージェント」を世界中の会社向けに拡大。管理者が許可すればClaudeも中で使えます。",
+   "total": 7
+  },
+  {
+   "date": "2026-12-09",
+   "highlight": "Slackで「@Claude」と呼びかけて仕事を頼める「Claude Tag」が、試験運用を終えて正式に使えるように（会社・チーム向けプラン）。",
+   "total": 6
+  },
+  {
+   "date": "2026-12-08",
+   "highlight": "Manusが「Manus 2.0のスライド作りが、作った道具を隠して見比べる人気投票ランキングで1位になった」と発表。",
+   "total": 2
+  },
+  {
+   "date": "2026-12-07",
+   "highlight": "週末（米国の土曜〜日曜）にあたり、Claude・ChatGPT・Gemini・Manusとも新しい公式発表はありませんでした。",
+   "total": 0
+  },
+  {
+   "date": "2026-12-06",
+   "highlight": "AnthropicとOpenAIが共同声明。開発中のAIをテストする中で、ネットで使われている暗号の一部に弱点を見つけ、米国政府に報告したと発表しました。",
+   "total": 2
+  },
+  {
+   "date": "2026-12-05",
+   "highlight": "会社向けClaudeで、社員がアップロードするファイルを、保存する前に会社のルールでチェックして止められるように（ベータ版）。",
+   "total": 1
+  },
+  {
+   "date": "2026-12-04",
+   "highlight": "Google Labsが、話しかけるだけで2D・3Dゲームを作れる実験ツール「Pillowfort」を公開。日本でも先行して使えます（18歳以上）。",
+   "total": 10
+  },
+  {
+   "date": "2026-12-03",
+   "highlight": "ChatGPTの「dots」（頼む前に先回りして動く助手）が、世界中のPlusプランでも使えるように。",
+   "total": 4
+  },
+  {
+   "date": "2026-12-02",
+   "highlight": "Apple WatchからClaudeと声で会話できるように。無料プランを含むすべてのプランで使えます。",
+   "total": 4
+  },
+  {
+   "date": "2026-12-01",
+   "highlight": "AnthropicのCEOが、次のClaudeの「基礎の学習」を少なくとも6週間遅らせると発表。安全対策と守りを固めるためです。",
+   "total": 5
+  },
+  {
+   "date": "2026-11-30",
+   "highlight": "米国の日曜日にあたり、Claude・ChatGPT・Gemini・Manusとも新しい公式発表はありませんでした。",
+   "total": 0
+  },
+  {
+   "date": "2026-11-29",
+   "highlight": "米国の感謝祭の連休明けの週末にあたり、Claude・ChatGPT・Gemini・Manusとも新しい公式発表はありませんでした。",
+   "total": 0
+  },
+  {
+   "date": "2026-11-28",
+   "highlight": "米国の感謝祭の連休（ブラックフライデー）にあたり、Claude・ChatGPT・Gemini・Manusとも新しい公式発表はありませんでした。",
+   "total": 0
+  },
+  {
+   "date": "2026-11-27",
+   "highlight": "米国の感謝祭（11/26）の連休にあたり、Claude・ChatGPT・Gemini・Manusとも新しい公式発表はありませんでした。",
+   "total": 0
+  },
+  {
+   "date": "2026-11-26",
+   "highlight": "家のスピーカーやディスプレイで使う「Gemini for Home」が、物語を語る・会話の流れを覚える・答えの出典を見せる、などパワーアップ。",
+   "total": 2
+  },
+  {
+   "date": "2026-11-25",
+   "highlight": "Claudeが作ったアプリ（アーティファクト）を、Mac・Windowsに普通のアプリのようにインストールできるように（ベータ版）。",
+   "total": 7
+  },
+  {
+   "date": "2026-11-24",
+   "highlight": "Gemini APIが、PDFや表計算・動画の「必要な部分だけ」をAIに読ませられるように。読ませた分だけの料金で済みます。",
+   "total": 3
+  },
+  {
+   "date": "2026-11-23",
+   "highlight": "OpenAIの研究トップが「AIの賢さを各社共通のものさし（パープレキシティ）で測り、超えない上限をみんなで決めよう」と提案する文章を公開。",
+   "total": 1
+  },
+  {
+   "date": "2026-11-22",
+   "highlight": "Claudeのスマホアプリが新しいデザインに。iPhone（iOS 26以降）から順番に切り替わります。",
+   "total": 3
+  },
+  {
+   "date": "2026-11-21",
+   "highlight": "Claudeの「コンピューター操作」が、会社・チーム向けプラン（Team・Enterprise）でもベータ版として使えるように。",
+   "total": 3
+  },
+  {
+   "date": "2026-11-20",
+   "highlight": "Mac版Geminiアプリが、クリックや入力を代わりにやってパソコン作業を進める「コンピューター操作」に対応（まず米国・英語・有料プラン向け）。",
+   "total": 3
+  },
+  {
+   "date": "2026-11-19",
+   "highlight": "Googleが新AI「Gemini 4 Neon」を公開。難しい仕事向けで、最上位のCarbonより1件あたり約3割安く使えます。",
+   "total": 7
+  },
+  {
+   "date": "2026-11-18",
+   "highlight": "OpenAIが新AI「GPT-6.2 Astra」と「GPT-6.2 Sol」を公開。前より安く、仕事向けの「ChatGPT Work」やCodexで使えます。",
+   "total": 4
+  },
+  {
+   "date": "2026-11-17",
+   "highlight": "Geminiの「ノートブック」が、集めた資料から操作できるミニサイト（年表・ダッシュボードなど）を作れるように。",
+   "total": 5
+  },
+  {
    "date": "2026-11-16",
    "highlight": "週末（米国の土曜〜日曜）にあたり、Claude・ChatGPT・Gemini・Manusとも新しい公式発表はありませんでした。",
    "total": 0

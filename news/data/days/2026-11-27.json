@@ -1,0 +1,49 @@
+{
+ "date": "2026-11-27",
+ "period": "11/26朝〜11/27朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "", "text": "米国の感謝祭（11/26）の連休にあたり、Claude・ChatGPT・Gemini・Manusとも新しい公式発表はありませんでした。"},
+  {"svc": "claude", "text": "読みもの：AnthropicがClaudeの力を借りて、Claudeを動かす仕組みを別の言語に書き直し、速く・軽くした話を公開（11/25付）。"}
+ ],
+ "services": {
+  "claude": {"head": "", "items": [], "none": "新しい公式発表なし（11/25付で、ClaudeのAIたちが自社の[[api|API]]を[[rust|Rust]]という言語に書き直し、処理の負担を約7割減らした技術記事が公開されています）"},
+  "gpt": {"head": "", "items": [], "none": "新しい公式発表なし（公式ページで確認できたものはなし。話題は下の「未確認」へ）"},
+  "gem": {"head": "", "items": [], "none": "新しい公式発表なし"},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし"}
+ },
+ "unconfirmed": [
+  {"text": "OpenAIのサム・アルトマンCEOが、会社の大事なデータをより安全にAIで扱える新サービスの「限られた企業向けの試験運用」をXで告知したと報じられています（公式ページでは未確認・投稿日も未確認）。", "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-november-26-2026/"}
+ ],
+ "glossary": [
+  {"group": "🍳 レストランの厨房でたとえると（Claude）", "keys": ["api", "rust"]}
+ ],
+ "terms": {
+  "api": {
+   "name": "API（エーピーアイ）",
+   "mean": "アプリやプログラムが、別のサービスの機能を呼び出して使うための「注文窓口」。",
+   "analogy": "Claudeをレストランだとすると、APIはお客さん（ほかの会社のアプリなど）が注文を出す「注文カウンター」です。お客さんはカウンターに「この質問に答えて」と注文票を出し、奥の厨房（AIの本体）で作られた答えを受け取ります。ClaudeのアプリやClaudeを組み込んだ他社のサービスは、みんなこのカウンターを通っています。",
+   "context": "今回の記事は、この注文カウンターの「中の仕組み」を作り直した話です。見た目や使い方は変えずに、裏側だけを丸ごと入れ替えました。"
+  },
+  "rust": {
+   "name": "Rust（ラスト）",
+   "mean": "速くて安全なプログラムを作りやすい、プログラミング言語のひとつ。",
+   "analogy": "さっきの注文カウンターは、これまで「Python（パイソン）」という、書きやすいけれど少しのんびりした手順書で動いていました。Rustは、書くのは大変だけど、無駄なく素早く動ける手順書です。料理でいえば、レシピを「プロの厨房向けの段取り表」に書き換えて、同じ料理をより少ない手間で早く出せるようにした感じです。その書き換え作業の多くをClaude自身がやり、人間が味見（チェック）をして合格したものだけを使いました。",
+   "context": "書き直しの結果、1件の注文あたりのコンピューターの負担が約7割減り、最初の文字が返ってくるまでの待ち時間も約2割短くなったそうです。サービスは止めずに切り替えたので、使う側は気づかないうちに少し速くなっていた、ということになります。"
+  }
+ },
+ "sources": [
+  "https://www.anthropic.com/research/migrating-api-to-rust",
+  "https://www.anthropic.com/news",
+  "https://support.claude.com/en/articles/12138966-release-notes",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/news/",
+  "https://openai.com/products/release-notes/",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://blog.google/rss/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://gemini.google/release-notes/",
+  "https://ai.google.dev/gemini-api/docs/changelog",
+  "https://deepmind.google/blog/",
+  "https://manus.im/blog"
+ ]
+}

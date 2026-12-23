@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-16",
+ "period": "12/15朝〜12/16朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "claude", "text": "Claude Codeに声で話しかけて作業を頼めるように（Web・デスクトップ、Pro・Max・Ultra・Teamのベータ版）。"},
+  {"svc": "gpt", "text": "OpenAIが会社でのAI利用レポートを公開。AIを使いこなす会社とふつうの会社の差が、半年で約5倍から約8倍に広がったそうです。"},
+  {"svc": "claude", "text": "Anthropicが、Claudeをロシアの戦争へのだまし勧誘に使っていたグループを見つけてアカウントを止めたと報告。"}
+ ],
+ "services": {
+  "claude": {"head": "Claude Codeに声で話しかけられるように", "items": [
+   {
+    "title": "[[claudecode|Claude Code]]で声の会話（[[beta|ベータ版]]）",
+    "body": "Web版とデスクトップ版のClaude Codeで、キーボードを打たずに声でやりとりしながら作業を頼めます。Pro・Max・Ultra・Teamプラン向けです。",
+    "url": "https://claude.com/changelog"
+   },
+   {
+    "title": "離れたパソコンでも動かせる「[[ssh|SSH]]セッション」が正式に",
+    "body": "Claudeのデスクトップアプリの「Code」タブから、自分が管理する別のパソコン（サーバー）の上でClaude Codeを動かせるようになりました。あわせて、外部の道具からの合図に反応する「[[mcp|MCP]]イベント」もベータ版で登場。",
+    "url": "https://claude.com/changelog"
+   },
+   {
+    "title": "[[crm|Salesforce]]とつながるClaudeが正式版に",
+    "body": "Team・Enterpriseプランで、お客さん管理サービスのSalesforceの情報をClaudeから使えます。マーケティングや販売向けの新しいスキルも追加。",
+    "url": "https://claude.com/changelog"
+   },
+   {
+    "title": "Maxプランでもプロフィールが作れる",
+    "body": "これまでUltraだけだったプロフィールとユーザー名が、Maxプランでも使えるように（ベータ版）。",
+    "url": "https://claude.com/changelog"
+   },
+   {
+    "title": "だまし勧誘へのClaude悪用を止めた報告",
+    "body": "モスクワのソフト会社の50人以上のチームが、外国人をロシアの戦争へだまして勧誘する裏方作業にClaudeを使っていたため、アカウントを止め、ほかの会社とも情報を共有したと公表しました。",
+    "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+   },
+   {
+    "title": "「[[evaluator|外部の評価者]]」を会社の中に置くルールの提案",
+    "body": "[[frontier|最先端のAI]]をつくる会社の中に、会社から独立した専門家が入って危険性を調べる法律を作るなら、こうあるべきという7つの原則を公開しました。",
+    "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+   }
+  ], "none": ""},
+  "gpt": {"head": "AIを使いこなす会社とそうでない会社の差が拡大", "items": [
+   {
+    "title": "会社のAI利用レポート",
+    "body": "ふつうの会社でもAIの利用量は2026年に2倍以上になった一方、上位10%の会社との差は5月の4.9倍から11月には8.1倍に。AIの仕事量の76%が[[agentic|エージェント型]]の道具によるものになりました。",
+    "url": "https://openai.com/index/enterprise-ai-in-2027/"
+   },
+   {
+    "title": "AIで「攻めにくいはず」の[[vuln|弱点]]も攻められると研究報告",
+    "body": "AIが相手の反応を見ながら攻撃手順を調整すると、ふつうの[[exploit|攻撃プログラム]]では失敗したWebサーバーの弱点でも毎回成功したそうです。守る側もAIで点検を、と呼びかけています。",
+    "url": "https://openai.com/index/dynamic-weird-machine-programming/"
+   },
+   {
+    "title": "エッセイ「判断のバブル」",
+    "body": "どんなに賢いAIの助言があっても、自分で決めたほうが早い判断は残るので、人が専門性を磨く意味はなくならない、という論考です。",
+    "url": "https://openai.com/index/the-judgement-bubble/"
+   }
+  ], "none": ""},
+  "gem": {"head": "", "items": [], "none": "新しい公式発表なし（12/14のGeminiエージェント・次世代Gemini Liveが最新）"},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（12/8の利用者インタビュー記事が最新）"}
+ },
+ "glossary": [
+  {"group": "🍳 レストランの厨房でたとえると（Claude Code）", "keys": ["claudecode", "beta", "ssh", "mcp"]},
+  {"group": "🏪 バイト先のお客さんノートでたとえると（Claude）", "keys": ["crm"]},
+  {"group": "🏫 学校の抜き打ち点検でたとえると（Anthropicの提案）", "keys": ["frontier", "evaluator"]},
+  {"group": "⚽ 部活のチーム力でたとえると（OpenAIのレポート）", "keys": ["agentic"]},
+  {"group": "🔑 家の鍵と泥棒でたとえると（セキュリティ研究）", "keys": ["vuln", "exploit"]}
+ ],
+ "terms": {
+  "claudecode": {
+   "name": "Claude Code",
+   "mean": "プログラムを書いたり直したりする作業を、Claudeが自分で手を動かして進めてくれる道具。",
+   "analogy": "レストランの厨房で、あなた（料理長）の指示を聞いて、実際に包丁を握って下ごしらえから盛りつけまでやってくれる腕のいいアシスタントです。ふつうのチャットが「レシピを教えてくれる人」なら、Claude Codeは「厨房に立って作ってくれる人」。今回から、メモを書いて渡さなくても「玉ねぎ切っといて」と声で頼めるようになりました。",
+   "context": "Web版とデスクトップ版のClaude Codeで、声で話しながら作業を頼めるようになりました（有料プランのベータ版）。手がふさがっているときや、考えながら話したいときに便利です。"
+  },
+  "beta": {
+   "name": "ベータ版",
+   "mean": "正式に完成する前に、先に使ってもらうお試し版。",
+   "analogy": "さっきの厨房でいうと、「新メニュー（試作中）」の札が付いた料理です。お客さんに出してはいますが、感想をもとに味つけが変わったり、うまくいかない日があったりします。",
+   "context": "Claude Codeの声の会話、MCPイベント、Maxプランのプロフィールはベータ版。便利ですが、動きが変わることがあります。"
+  },
+  "ssh": {
+   "name": "SSH（エスエスエイチ）",
+   "mean": "離れた場所にあるコンピューターに、安全な通り道を通ってつないで操作する方法。",
+   "analogy": "さっきの厨房でいうと、本店にいながら、鍵のかかった専用の通路で2号店の厨房につながり、そこの大きなオーブンを使って料理させるイメージです。自分の店（手元のパソコン）が狭くても、設備の整った別の店（性能の高いサーバー）で作業できます。",
+   "context": "Claudeのデスクトップアプリから、自分が管理する別のコンピューターの上でClaude Codeを動かせる機能が正式版になりました。重い作業を手元のパソコンでやらずに済みます。"
+  },
+  "mcp": {
+   "name": "MCP（エムシーピー）",
+   "mean": "AIが外部のアプリやサービスとつながるための共通の「差し込み口」のルール。",
+   "analogy": "さっきの厨房でいうと、冷蔵庫・発注システム・予約台帳などを、どれも同じ形のコンセントでアシスタントにつなげるようにした規格です。今回の「MCPイベント」は、つないだ機械の側から「卵が切れました」「予約が入りました」と合図が来たら、アシスタントが自分で動き出せる仕組みです。",
+   "context": "Claude Codeが、MCPでつないだ道具から届く合図（イベント）に反応して動けるようになりました（ベータ版）。いちいち人が頼まなくても、何か起きたら作業を始められます。"
+  },
+  "crm": {
+   "name": "Salesforce（セールスフォース）",
+   "mean": "会社がお客さんの情報や商談の進み具合をまとめて管理するためのサービス（こうした仕組みをCRMと呼びます）。",
+   "analogy": "バイト先のお店にある「常連さんノート」の超高性能版です。誰がいつ何を買ったか、次はいつ来そうか、どんなお知らせを送ったかが全部記録されています。Claudeとつながると、「先月よく来てくれたお客さんに合うキャンペーン文を考えて」と頼むだけで、ノートを見ながら考えてくれます。",
+   "context": "Team・Enterpriseプランで、Salesforceの情報をClaudeから使えるようになり（正式版）、マーケティングや販売の仕事向けのスキルも増えました。"
+  },
+  "frontier": {
+   "name": "最先端のAI（フロンティアAI）",
+   "mean": "その時点でいちばん高い能力を持つ、最新・最強クラスのAI。",
+   "analogy": "学校でいえば、いちばん難しい実験をしている理科室です。できることが多いぶん、使い方を間違えたときの危険も大きいので、ふつうの教室よりしっかりした点検が必要になります。",
+   "context": "Anthropicは、こうした最先端のAIをつくる会社には、外からの専門家による点検が必要だと考えています。"
+  },
+  "evaluator": {
+   "name": "独立した外部の評価者",
+   "mean": "AIをつくった会社とは利害関係のない専門家が、そのAIの危険性を調べる役。",
+   "analogy": "さっきの理科室に、学校の先生ではなく教育委員会の点検係が常に入れるようにするイメージです。先生が自分で「安全です」と言うより、外の人がしっかり見て結果を公表したほうが信用できますよね。点検係が中の人と同じくらい自由に調べられ、学校にこびない立場であることが大事です。",
+   "context": "Anthropicは、外部の評価者を会社の中に置く法律を作るなら、社内の安全担当に近い権限を与える、結果を公表する、会社から独立させる、などの7つの原則を守るべきだと提案しました。"
+  },
+  "agentic": {
+   "name": "エージェント型",
+   "mean": "質問に答えるだけでなく、目的に向かって自分で手順を考え、道具を使って作業を進めるタイプのAI。",
+   "analogy": "部活でいうと、ふつうのAIは「聞けば答えてくれるマネージャー」、エージェント型は「練習メニューを考えて、ボールも準備して、記録までつけてくれるマネージャー」です。強いチームほど、そういうマネージャーにどんどん仕事を任せていて、弱いチームとの差が開いている、というのが今回のレポートの話です。",
+   "context": "会社でAIが生み出す文章や作業のうち76%が、こうしたエージェント型の道具によるものになりました（半年前は38%）。"
+  },
+  "vuln": {
+   "name": "脆弱性（ぜいじゃくせい）",
+   "mean": "ソフトウェアにある、悪用されると危ない弱点やミス。",
+   "analogy": "家の鍵でいうと、「ドアの立て付けが少し悪くて、強く押すと開いてしまうことがある」ような欠陥です。たまにしか開かないから大丈夫、と思われがちでした。",
+   "context": "OpenAIの研究では、「攻めにくい」と考えられていたWebサーバーの弱点でも、AIを使うと毎回攻撃が成功しました。弱点の危なさを見直し、早めに更新するよう呼びかけています。"
+  },
+  "exploit": {
+   "name": "エクスプロイト（攻撃プログラム）",
+   "mean": "ソフトの弱点（脆弱性）を突いて、勝手に操作するための手順やプログラム。",
+   "analogy": "さっきの家の鍵でいうと、「このドアはこの角度でこの強さで押せば開く」と書いた泥棒の手順書です。ふつうの手順書は決まった動きしかしないので失敗することも多いのですが、AIはドアの反応を見ながら押し方をその場で変えるので、開けられてしまう確率がぐっと上がります。",
+   "context": "決まった手順の攻撃プログラムは失敗したのに、AIが相手の反応に合わせて調整すると全部の試行で成功しました。守る側もAIを使って点検することが大事になります。"
+  }
+ },
+ "sources": [
+  "https://claude.com/changelog",
+  "https://www.anthropic.com/news",
+  "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+  "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/news/",
+  "https://openai.com/index/enterprise-ai-in-2027/",
+  "https://openai.com/index/dynamic-weird-machine-programming/",
+  "https://openai.com/index/the-judgement-bubble/",
+  "https://developers.openai.com/changelog",
+  "https://gemini.google/release-notes/",
+  "https://blog.google/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://manus.im/blog"
+ ]
+}

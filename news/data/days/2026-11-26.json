@@ -1,0 +1,85 @@
+{
+ "date": "2026-11-26",
+ "period": "11/25朝〜11/26朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "gem", "text": "家のスピーカーやディスプレイで使う「Gemini for Home」が、物語を語る・会話の流れを覚える・答えの出典を見せる、などパワーアップ。"},
+  {"svc": "", "text": "Claude・ChatGPT・Manusは、この期間に新しい公式発表はありませんでした（米国は感謝祭の連休前）。"}
+ ],
+ "services": {
+  "claude": {"head": "", "items": [], "none": "新しい公式発表なし（前日に出た「アプリとしてインストール」などが最新）"},
+  "gpt": {"head": "", "items": [], "none": "新しい公式発表なし（公式ページで確認できたものはなし。話題は下の「未確認」へ）"},
+  "gem": {
+   "head": "家のスピーカーのGeminiがパワーアップ",
+   "items": [
+    {
+     "title": "Gemini for Homeの[[early|先行体験版]]がアップデート",
+     "body": "「OK Google、お話して」で、声に表情のある語り手が物語を聞かせてくれ、途中で話の流れを変えることもできます。「電気を消して」→「やっぱりつけて」のような[[followup|続けての頼みごと]]も、前の話を忘れずに対応するように。",
+     "url": "https://support.google.com/googlehome/answer/15962877?hl=en"
+    },
+    {
+     "title": "[[gemlive|Gemini Live]]と[[display|スマートディスプレイ]]の改善",
+     "body": "「OK Google、話そう」で始まる会話がよりスムーズになり、会話中にタイマーや電気の操作もできるように（数週間かけて順番に配信）。画面つきの機器では、ネットの情報で答えたとき「出典」をタップして元のサイトを確かめられます。",
+     "url": "https://support.google.com/googlehome/answer/15962877?hl=en"
+    }
+   ],
+   "none": ""
+  },
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし"}
+ },
+ "unconfirmed": [
+  {"text": "ChatGPTの「チャット」と「ワーク」がひとつにまとまり、[[limit|利用上限]]も共通になる変更が、まずProプランの一部から始まったと報じられています（OpenAI担当者のXでの投稿とされるが、公式ページでは未確認。12月に広げる予定との報道）。", "url": "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/"},
+  {"text": "新AI「GPT-6.2 Sol」がChatGPTのふだんのチャット画面でも使えるようになったとの報道あり（公式のヘルプページではまだ確認できず）。", "url": "https://dataconomy.com/2026/11/25/openai-brings-gpt-62-sol-to-chatgpt-chat-tab/"}
+ ],
+ "glossary": [
+  {"group": "🏠 家にいる「おしゃべりな家族」でたとえると（Gemini）", "keys": ["early", "followup", "gemlive", "display"]},
+  {"group": "📶 スマホのギガでたとえると（ChatGPT・未確認）", "keys": ["limit"]}
+ ],
+ "terms": {
+  "early": {
+   "name": "先行体験版（アーリーアクセス）",
+   "mean": "正式に全員へ配る前に、希望した人だけが先に使える新しいバージョン。",
+   "analogy": "Gemini for Homeは、家のスピーカーに住んでいる「話しかけると何でも手伝ってくれる家族」のようなものです。先行体験版は、その家族が新しく覚えた特技を、まず「試してみたい」と手を挙げた家にだけ先に見せている段階、というイメージです。新作ゲームの「先行プレイ」に近いです。",
+   "context": "今回の物語や会話の改善は、Gemini for Homeの先行体験に参加している人向けの更新です。使うにはGoogle Homeアプリで参加の申し込みが必要で、地域や機器によってはまだ使えません。"
+  },
+  "followup": {
+   "name": "フォローアップ（続けての頼みごと）",
+   "mean": "前に言ったことを前提にして、続けて頼んだり質問したりすること。",
+   "analogy": "さっきの「おしゃべりな家族」に「リビングの電気消して」と頼んだあと、「やっぱりつけて」とだけ言っても、ふつうの家族なら「リビングの電気のことだな」と分かりますよね。ところが前のGeminiは、ときどき何の話だったか忘れて「何をつけますか？」と聞き返してしまうことがありました。",
+   "context": "今回の更新で、こうした続けての頼みごとで話の流れを見失うことが減りました。いちいち「リビングの電気を」と言い直さなくてよくなります。"
+  },
+  "gemlive": {
+   "name": "Gemini Live",
+   "mean": "Geminiと、電話のように声でそのまま会話を続けられるモード。",
+   "analogy": "さっきの家族のたとえでいうと、ふだんは「用件を1回言って、1回答えてもらう」やりとりですが、Liveは「ちょっと話そうよ」と言って、こたつで雑談を続けるような状態です。途中で話をさえぎったり、話題を変えたりしても大丈夫です。",
+   "context": "家のスピーカーでも「OK Google、話そう」と言うとLiveが始まり、反応が速くなりました。さらに雑談の途中で「タイマー5分」「電気消して」といった用事も頼めるようになります（数週間かけて順番に配信）。"
+  },
+  "display": {
+   "name": "スマートディスプレイ",
+   "mean": "画面がついたスマートスピーカー。声で操作でき、答えや写真を画面にも表示できる機器。",
+   "analogy": "さっきの家族が、声だけでなく「メモ帳を見せながら説明してくれる」ようになったのがスマートディスプレイです。キッチンに置いて、レシピやタイマーを画面で見ながら料理する、といった使い方が多いです。",
+   "context": "画面つきの機器では、Geminiがネットの情報で答えたときに「出典（Sources）」をタップして、どのサイトの情報か確かめられるようになりました。AIの答えが本当か自分でチェックしやすくなります。"
+  },
+  "limit": {
+   "name": "利用上限",
+   "mean": "一定の期間に、AIをどれだけ使えるかの決まった量。使い切ると、しばらく待つか、軽いモデルに切り替わる。",
+   "analogy": "スマホのギガ（データ通信量）と同じです。これまでは「チャット用のギガ」と「仕事用のギガ」が別々の財布だったのが、ひとつの財布にまとめられるイメージです。ふつうに使う人はあまり変わりませんが、たくさん使う人は前より早く使い切ってしまうかもしれません。",
+   "context": "報道によると、軽いモデル（Instant）は上限にカウントされず、上限に達したあとも使い続けられるとのことです。ただし公式ページではまだ確認できていません。"
+  }
+ },
+ "sources": [
+  "https://support.google.com/googlehome/answer/15962877?hl=en",
+  "https://support.claude.com/en/articles/12138966-release-notes",
+  "https://www.anthropic.com/news",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/news/",
+  "https://openai.com/products/release-notes/",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://help.openai.com/en/articles/20001354-gpt-56",
+  "https://blog.google/rss/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://gemini.google/release-notes/",
+  "https://ai.google.dev/gemini-api/docs/changelog",
+  "https://deepmind.google/blog/",
+  "https://manus.im/blog"
+ ]
+}

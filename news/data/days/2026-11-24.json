@@ -1,0 +1,111 @@
+{
+ "date": "2026-11-24",
+ "period": "11/23朝〜11/24朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "gem", "text": "Gemini APIが、PDFや表計算・動画の「必要な部分だけ」をAIに読ませられるように。読ませた分だけの料金で済みます。"},
+  {"svc": "gem", "text": "Google検索のAIモードが、Googleウォレットなどとつながって自分向けの答えを出せるように。今後はGeminiアプリとも話の続きを共有します。"},
+  {"svc": "gpt", "text": "OpenAIとシスコが、修正が届く前のLinuxサーバーを守る無料公開の仕組み「Shirudo」を発表。"}
+ ],
+ "services": {
+  "claude": {"head": "", "items": [], "none": "新しい公式発表なし"},
+  "gpt": {
+   "head": "サーバーを守る仕組み「Shirudo」を公開",
+   "items": [
+    {
+     "title": "シスコと「Shirudo（シールド）」を発表",
+     "body": "セキュリティの[[patch|修正パッチ]]が当たるまでの間、弱点を狙う攻撃を「[[shield|盾]]」でふさいでLinuxサーバーを守る仕組みを、[[oss|オープンソース]]で公開しました。盾づくりにはCodexも使われています。ChatGPTの機能の変更ではありません。",
+     "url": "https://openai.com/index/introducing-shirudo/"
+    }
+   ],
+   "none": ""
+  },
+  "gem": {
+   "head": "ファイルの必要な部分だけ読める機能",
+   "items": [
+    {
+     "title": "Gemini [[api|API]]に「ファイルの[[slicing|切り出し]]」機能",
+     "body": "PDFの特定のページ、表計算の一部のセル、動画の一部の時間だけをAIに読ませられるようになり、料金は読んだ分の[[token|トークン]]だけ。WordやExcelなどのOfficeファイルもそのまま渡せます。開発者向けで、すでに使えます。",
+     "url": "https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/"
+    },
+    {
+     "title": "検索の[[aimode|AIモード]]が自分のアプリとつながる",
+     "body": "[[pi|パーソナルインテリジェンス]]の連携先にGoogleウォレットが加わり（読むだけで、お金は動かせません）、ドライブも数週間以内に対応。今後はGeminiアプリとAIモードで話の続きを共有できます。使うかどうかは自分で選べます。",
+     "url": "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/"
+    }
+   ],
+   "none": ""
+  },
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし"}
+ },
+ "glossary": [
+  {"group": "📚 図書館で調べものをする助手でたとえると（Gemini API）", "keys": ["api", "token", "slicing"]},
+  {"group": "☕ 行きつけのカフェの店員でたとえると（Google検索）", "keys": ["aimode", "pi"]},
+  {"group": "🏠 家のドアの鍵でたとえると（OpenAI）", "keys": ["patch", "shield", "oss"]}
+ ],
+ "terms": {
+  "api": {
+   "name": "API",
+   "mean": "自分の作ったアプリやサービスから、GeminiなどのAIを呼び出して使うための「窓口」。",
+   "analogy": "図書館にいる、とても物知りな調べもの助手を想像してください。ふつうの人はGeminiアプリという「受付カウンター」で話しかけますが、アプリを作る人は、専用の「依頼用紙」を出して助手に仕事を頼みます。この依頼用紙の決まった書き方がAPIです。決まりどおりに書けば、どんなアプリからでも助手に頼めます。",
+   "context": "今回の新機能はこの「依頼用紙」に追加されたもので、Geminiを組み込んだアプリを作る開発者向けです。ふつうのGeminiアプリが直接変わるわけではありません。"
+  },
+  "token": {
+   "name": "トークン",
+   "mean": "AIが文章や画像を読むときの「ひと区切り」の単位。料金はこの数で決まることが多い。",
+   "analogy": "さっきの調べもの助手は、読んだページ数ではなく「読んだ文字のかたまりの数」で手間賃をもらいます。このかたまりがトークンです。分厚い本をまるごと読ませると、関係ないページの分まで手間賃がかかってしまいます。",
+   "context": "これまでは長いPDFや動画をまるごと読ませるとトークンがたくさんかかりましたが、今回から必要な部分の分だけ払えばよくなりました。ある会社の試験では、PDFで使うトークンが約3分の1に減ったそうです。"
+  },
+  "slicing": {
+   "name": "切り出し（スライシング）",
+   "mean": "ファイルの中から必要な部分だけを選んで、AIに渡すこと。",
+   "analogy": "さっきの助手に「この本の30〜35ページだけ読んで」「この表の左上だけ見て」とふせんで指定するイメージです。まず目次や見出しだけざっと読ませて、大事そうなページだけじっくり読ませる、という使い分けもできます。ハムを必要な厚さだけスライスしてもらうのと同じで、ムダがありません。",
+   "context": "PDF・スライドはページ、Excelなどはシートとセルの範囲、動画や音声は時間の範囲で切り出せます。切り出しの作業はGoogle側でやってくれるので、開発者が自分で道具を用意する手間も減ります。"
+  },
+  "aimode": {
+   "name": "AIモード（Google検索）",
+   "mean": "Google検索の中にある、AIと会話しながら調べものができる画面。",
+   "analogy": "ふつうの検索が「お店のメニュー表を自分でながめて選ぶ」ことだとすると、AIモードは「店員さんに『今日はさっぱりしたものが食べたい』と話して、おすすめを聞く」ようなものです。リンクの一覧ではなく、まとめた答えを返してくれます。",
+   "context": "今回、このAIモードが、自分のGoogleウォレットやドライブ、Geminiアプリの会話をもとに、より自分向けの答えを返せるようになります（つなぐかは自分で選びます）。"
+  },
+  "pi": {
+   "name": "パーソナルインテリジェンス",
+   "mean": "メールや予定、写真など自分のGoogleのデータをAIに見せて、自分に合った答えを出してもらう機能。",
+   "analogy": "さっきの店員さんが、あなたの好みや前回の注文を覚えている「行きつけのカフェ」の店員になるイメージです。「いつもの甘さ控えめで」と言わなくても分かってくれます。ただし、どこまで覚えてもらうかは自分で決められ、いつでも「忘れて」とお願いできます。",
+   "context": "これまではGmail・カレンダー・フォトとつなげられましたが、今回Googleウォレット（支出やカードの情報を読むだけ）が加わり、ドライブも数週間以内に対応します。Geminiアプリで話した内容をAIモードでも続きとして使えるようにもなります。"
+  },
+  "patch": {
+   "name": "修正パッチ",
+   "mean": "ソフトの弱点（バグや穴）を直すための更新プログラム。",
+   "analogy": "家のドアの鍵に「こうすると簡単に開いてしまう」という欠陥が見つかったとします。鍵屋さんが新しい鍵に取り替えてくれるのがパッチです。ただし、取り替えの予約が取れるまで数日かかったり、交換中はドアを使えなかったりします。スマホの「アップデートしてください」も、このパッチのことが多いです。",
+   "context": "会社のサーバーは止めるわけにいかないので、パッチを当てるまでに時間がかかりがちです。Shirudoはその「待っている間」に守るための仕組みです。"
+  },
+  "shield": {
+   "name": "シールド（盾）",
+   "mean": "Shirudoで使う、特定の攻撃の手口だけをピンポイントでふさぐ小さな守りのプログラム。",
+   "analogy": "さっきの鍵の例でいえば、鍵屋さんが来るまでの間、「欠陥のある開け方」だけができないように、ドアに補助の留め具をつけておくようなものです。ドアはふだんどおり使えて、取り外しもかんたん。取り付けた記録もきちんと残ります。",
+   "context": "Shirudoでは、このシールドを動いているサーバーに止めずに取り付けられます。発表では、OpenAIのCodexを使ってシールドを作り、実際の弱点をふさぐ例が紹介されました。"
+  },
+  "oss": {
+   "name": "オープンソース",
+   "mean": "プログラムの中身（設計図）を公開して、だれでも無料で見たり使ったり改良したりできるようにすること。",
+   "analogy": "さっきの補助の留め具の「作り方の説明書」を町内の掲示板に貼り出して、だれでも作れるようにするイメージです。ある家が「もっといい留め具」を考えたら、それをみんなが使えます。",
+   "context": "Shirudoはオープンソースとして公開され、ほかの会社やセキュリティの研究者もいっしょに改良していくことを呼びかけています。"
+  }
+ },
+ "sources": [
+  "https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/",
+  "https://blog.google/products-and-platforms/products/search/google-search-personal-intelligence-apps/",
+  "https://openai.com/index/introducing-shirudo/",
+  "https://openai.com/news/",
+  "https://openai.com/products/release-notes/",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://www.anthropic.com/news",
+  "https://support.claude.com/en/articles/12138966-release-notes",
+  "https://gemini.google/release-notes/",
+  "https://blog.google/rss/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://deepmind.google/discover/blog/",
+  "https://aistudio.google.com/docs/changelog",
+  "https://manus.im/blog"
+ ]
+}

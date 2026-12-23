@@ -1,0 +1,128 @@
+{
+ "date": "2026-11-17",
+ "period": "11/16朝〜11/17朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "gem", "text": "Geminiの「ノートブック」が、集めた資料から操作できるミニサイト（年表・ダッシュボードなど）を作れるように。"},
+  {"svc": "gem", "text": "Geminiアプリの「スキル」を友達と共有したり、ドライブや写真のファイルを添えたりできるように。"},
+  {"svc": "claude", "text": "Claudeが書いた文章に、目に見えない「透かし」が入っていることが開発者向けに案内されました。"}
+ ],
+ "services": {
+  "claude": {
+   "head": "Claudeの文章に見えない「透かし」",
+   "items": [
+    {
+     "title": "Claudeが書いた文章に[[watermark|透かし]]",
+     "body": "開発者向けのお知らせで、Claude Opus 4.6などが書いた文章に、目に見えない「AIが書いた」しるし（透かし）が入ると案内されました。文字が増えたり内容が変わったりはせず、あなたの個人情報も入りません。[[api|API]]で「ランダムさ」の設定を変えると、透かしが入らないこともあります。",
+     "url": "https://platform.claude.com/docs/en/release-notes/overview"
+    }
+   ],
+   "none": ""
+  },
+  "gpt": {
+   "head": "子どもを守る画像チェック機能を無料提供",
+   "items": [
+    {
+     "title": "子どもを守るための画像チェック機能を無料で提供",
+     "body": "OpenAIが、子どもを傷つける違法な画像を見つけ出して人の確認に回しやすくする[[classifier|分類器]]を、審査に通った組織向けに無料で出しました。AIで作られた画像かどうかも別に判定します。ChatGPTの使い方は変わりません。",
+     "url": "https://developers.openai.com/api/docs/changelog"
+    }
+   ],
+   "none": ""
+  },
+  "gem": {
+   "head": "ノートブックから操作できるサイトを作成",
+   "items": [
+    {
+     "title": "[[notebook|Gemini Notebook]]が資料からミニサイトを作成",
+     "body": "ノートブックに集めた[[source|ソース]]をもとに、「サイトを作って」と頼むだけで、触って動かせる年表・周期表・進み具合の管理表などを作れるようになりました。作ったサイトは人と共有もできます。まずはWeb版から（18歳以上）。",
+     "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites/"
+    },
+    {
+     "title": "[[skill|スキル]]を共有・ファイルを添付できるように",
+     "body": "Geminiアプリで作った「スキル」を、見るだけ／編集もOKの権限をつけて人と共有できるようになりました。ドライブ・ノートブック・Googleフォトのファイルを添えておけば、スキルを使うたびにGeminiが参照してくれます。共有はWeb版のみ。",
+     "url": "http://workspaceupdates.googleblog.com/2026/11/share-skills-add-files-from-Drive-Notebook-Photos-to-skills-Gemini-app.html"
+    },
+    {
+     "title": "[[apps-script|Apps Script]]のGemini機能が[[ga|正式提供]]に",
+     "body": "スプレッドシートなどを自動で動かす小さなプログラムを、やりたいことを日本語のような普通の言葉で伝えるだけでGeminiが書いてくれる機能が正式版になりました。エラーが出たときの直し方も教えてくれます。Google AI Pro・Ultraなどの有料プラン向け。",
+     "url": "http://workspaceupdates.googleblog.com/2026/11/customize-and-extend-workspace-with-apps-script.html"
+    }
+   ],
+   "none": ""
+  },
+  "manus": {
+   "head": "新しい公式発表なし",
+   "items": [],
+   "none": "新しい公式発表なし（ブログの最新は11/13のゲーム制作ハウツー記事）。"
+  }
+ },
+ "glossary": [
+  {"group": "📚 試験勉強のノートでたとえると（Gemini Notebook・スキル）", "keys": ["notebook", "source", "skill"]},
+  {"group": "🏪 バイト先の仕事でたとえると（Apps Script）", "keys": ["apps-script", "ga"]},
+  {"group": "💴 お札の透かしでたとえると（Claude）", "keys": ["watermark", "api"]},
+  {"group": "🛂 空港の手荷物検査でたとえると（ChatGPT）", "keys": ["classifier"]}
+ ],
+ "terms": {
+  "notebook": {
+   "name": "Gemini Notebook（ノートブック）",
+   "mean": "テーマごとに資料を集めて、その資料をもとにGeminiと会話したり、まとめを作ったりできる場所のこと。",
+   "analogy": "テスト前に作る「教科ごとの勉強ノート」をイメージしてください。日本史のノートには授業プリントや教科書のコピーを全部はさんでおき、わからないことはそのノートを見ながら先生（Gemini）に聞く、という使い方です。",
+   "context": "今回、この勉強ノートの中身から「触って動かせる年表サイト」や「進み具合の管理表」まで作ってもらえるようになりました。ノートを見返すより、ぐっと復習しやすくなります。"
+  },
+  "source": {
+   "name": "ソース",
+   "mean": "AIが答えを考えるときの「元ネタ」として渡す資料のこと（メモ、PDF、記事など）。",
+   "analogy": "さっきの勉強ノートにはさんだ「授業プリント」や「教科書のコピー」がソースです。先生（Gemini）は、はさんであるプリントの内容をもとに説明してくれるので、関係ない話にそれにくくなります。",
+   "context": "ノートに入れたソース（資料）を材料にしてサイトを作るので、自分の授業や調べ物に合った年表や解説ページができあがります。"
+  },
+  "skill": {
+   "name": "スキル（Geminiアプリ）",
+   "mean": "「この作業はいつもこの手順でやってね」という指示をひとまとめに保存しておき、くり返し使えるようにしたもの。",
+   "analogy": "さっきの勉強ノートでいうと、ノートの最初のページに貼る「自分流のまとめ方ルール」のカードです。「年号は赤、人物は青で書く」のように決めておけば毎回説明しなくて済みます。今回はそのカードを友達にコピーして渡したり、参考プリントをカードにクリップで留めておいたりできるようになった、という感じです。",
+   "context": "便利なスキルを友達やサークル仲間に共有でき、ドライブの資料や写真を添えておけば、スキルを使うたびにGeminiがそれを見ながら作業してくれます。"
+  },
+  "apps-script": {
+   "name": "Apps Script",
+   "mean": "Googleのスプレッドシートやドキュメント、Gmailなどを自動で動かすための、小さなプログラムを書ける仕組み。",
+   "analogy": "バイト先で毎日やる「シフト表を見て、明日入る人に連絡する」といった決まった作業を、代わりにやってくれるロボット店員のようなものです。これまではロボットに仕事を教えるのに専用の言葉（プログラム）が必要でしたが、今回はGeminiが通訳になって「明日のシフトの人にメールして」と普通に頼むだけで、ロボットへの指示書を書いてくれます。",
+   "context": "プログラミングを知らなくても、スプレッドシートの集計やメール送信などの面倒な作業を自動化しやすくなります。うまく動かないときは、Geminiが原因と直し方も教えてくれます。"
+  },
+  "ga": {
+   "name": "正式提供（一般提供・GA）",
+   "mean": "お試し期間（ベータ版）が終わり、正式なサービスとしてちゃんと使えるようになったこと。英語の「General Availability」の略でGAとも呼びます。",
+   "analogy": "さっきのバイト先でいうと、新メニューが「一部の店舗で試験販売」から「全店で正式販売」に変わったようなものです。試験販売中は急に変わったりなくなったりするかもしれませんが、正式販売になれば安心して注文できます。",
+   "context": "Apps ScriptでGeminiに手伝ってもらう機能は、今年お試し版として出ていましたが、今回正式版になりました。安定して使える前提になった、ということです。"
+  },
+  "watermark": {
+   "name": "透かし（ウォーターマーク）",
+   "mean": "「これはAIが作ったものです」とあとで確かめられるように、作ったものにこっそり埋め込まれるしるしのこと。",
+   "analogy": "お札を光にかざすと見える「透かし」と同じ発想です。ふだん使う分には見えないし邪魔にもなりませんが、調べる側には「本物かどうか」がわかります。Claudeの透かしも、文字を足したり隠し文字を入れたりはしないので、見た目も読みやすさも変わりません。",
+   "context": "Claude Opus 4.6などが書いた文章には、この透かしが入っていると案内されました。文章の意味や質は変わらず、あなたの名前などの個人情報も入っていません。"
+  },
+  "api": {
+   "name": "API",
+   "mean": "アプリや会社のシステムが、Claudeの頭脳を直接呼び出して使うための「窓口」のこと。",
+   "analogy": "さっきのお札でたとえるなら、ふつうの人がお店で使うのがClaudeのアプリ、銀行や会社がまとめてお金をやり取りする専用の窓口がAPIです。専用窓口では細かい設定ができる分、その設定しだいで透かしの入り方が変わることがある、というイメージです。",
+   "context": "APIで「答えのランダムさ」を調整する設定（temperatureなど）を初期値から変えると、透かしが入らない場合があると説明されています。ふだんClaudeアプリを使っているだけなら気にしなくて大丈夫です。"
+  },
+  "classifier": {
+   "name": "分類器",
+   "mean": "画像や文章を見て「これはAグループ」「これはBグループ」と自動で仕分けるAIのこと。",
+   "analogy": "空港の手荷物検査のX線装置をイメージしてください。何千個ものカバンを機械がざっと調べて、「あやしいかも」というものだけを係員さんに回します。全部を人が開けて調べるより早く、大事なものを見逃しにくくなります。",
+   "context": "今回の分類器は、子どもを傷つける違法な画像を見つけ出し、人が優先して確認できるようにするためのものです。審査に通った組織が無料で使えます。"
+  }
+ },
+ "sources": [
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://platform.claude.com/docs/en/build-with-claude/text-watermark",
+  "https://support.claude.com/en/articles/12138966-release-notes",
+  "https://www.anthropic.com/news",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites/",
+  "http://workspaceupdates.googleblog.com/2026/11/share-skills-add-files-from-Drive-Notebook-Photos-to-skills-Gemini-app.html",
+  "http://workspaceupdates.googleblog.com/2026/11/customize-and-extend-workspace-with-apps-script.html",
+  "https://gemini.google/release-notes/",
+  "https://aistudio.google.com/docs/changelog",
+  "https://manus.im/blog"
+ ]
+}

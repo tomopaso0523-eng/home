@@ -1,0 +1,114 @@
+{
+ "date": "2026-12-23",
+ "period": "12/22朝〜12/23朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "gpt", "text": "OpenAIが、金融の仕事向けChatGPTを強化。決算資料の検索や、Excel・Word・PowerPointとの連携が加わりました（銀行・投資会社など向け）。"},
+  {"svc": "gpt", "text": "OpenAIは、AIの研究を始める前に「安全だと説明できるか」を必ず審査する仕組みの近況を公開。9〜11月に41回、AIの動きを一時停止したそうです。"},
+  {"svc": "claude", "text": "Claudeの「プロジェクト」同士がメッセージをやり取りできるように（有料プランでベータ版）。"}
+ ],
+ "services": {
+  "claude": {
+   "head": "プロジェクト同士がやり取りできるように",
+   "items": [
+    {
+     "title": "[[project|プロジェクト]]同士でメッセージ",
+     "body": "あるプロジェクトから、自分の別のプロジェクトへメッセージを送れるようになりました。Pro・Max・Ultraプランで[[beta|ベータ版]]として使えます。",
+     "url": "https://claude.com/changelog"
+    }
+   ],
+   "none": ""
+  },
+  "gpt": {
+   "head": "金融向けChatGPTを強化",
+   "items": [
+    {
+     "title": "金融の仕事向けChatGPTをアップデート",
+     "body": "最新モデルGPT-6.3 Astraを搭載し、決算資料の細かい注記まで探せる検索や、条件で会社を絞り込む機能、Excel・Word・PowerPointの[[addin|アドイン]]が加わりました。銀行や投資会社などの[[enterprise|法人向け]]です。",
+     "url": "https://openai.com/index/chatgpt-financial-services-updates/"
+    },
+    {
+     "title": "「[[safety-case|セーフティケース]]」の運用状況を公開",
+     "body": "研究や学習を始める前に安全性の説明書を必ず審査する仕組みについて報告。多数の[[agent|AIエージェント]]を同時に動かす研究を一時止めたことや、9〜11月に41回AIの出力を[[pause|一時停止]]したことも明かしました。",
+     "url": "https://openai.com/index/openai-safety-cases-update/"
+    },
+    {
+     "title": "カナダ・トロントにオフィス開設",
+     "body": "カナダでの採用や協力を広げるため、トロントに拠点を開くと発表しました。",
+     "url": "https://openai.com/index/opening-an-openai-office-in-canada/"
+    }
+   ],
+   "none": ""
+  },
+  "gem": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし"
+  },
+  "manus": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし"
+  }
+ },
+ "glossary": [
+  {"group": "📁 部活のグループLINEでたとえると（Claude）", "keys": ["project", "beta"]},
+  {"group": "🏢 会社に置く道具箱でたとえると（OpenAI）", "keys": ["enterprise", "addin"]},
+  {"group": "🧪 理科の実験でたとえると（OpenAI）", "keys": ["safety-case", "agent", "pause"]}
+ ],
+ "terms": {
+  "project": {
+   "name": "プロジェクト（Claude）",
+   "mean": "Claudeで、テーマごとに資料や会話をまとめておける作業スペース。",
+   "analogy": "部活ごとに作るグループLINEのようなものです。「バイト」「ゼミ」「旅行」など話題ごとに部屋を分け、関係する資料もその部屋に置いておけます。今回は、これまで別々だった部屋同士で「サッカー部からバスケ部へ連絡」のようにメッセージを送り合えるようになった、というイメージです。",
+   "context": "たとえば「旅行計画」のプロジェクトから「家計簿」のプロジェクトへ予算の情報を伝える、といった連携ができるようになります。"
+  },
+  "beta": {
+   "name": "ベータ版",
+   "mean": "正式に完成する前の、お試し段階の機能。",
+   "analogy": "さっきのグループLINEでいうと、「部屋同士で連絡できる新機能、まずは一部の部員で試してみて」という試運転の段階です。使えるけれど、まだ不具合があったり、あとで仕様が変わったりすることがあります。",
+   "context": "プロジェクト同士のメッセージは、有料プラン（Pro・Max・Ultra）で試せるお試し機能です。"
+  },
+  "enterprise": {
+   "name": "法人向け（エンタープライズ）",
+   "mean": "個人ではなく、会社や組織がまとめて契約して使うプラン。",
+   "analogy": "会社に置く「備品の道具箱」です。個人で買う文房具と違い、会社がまとめて契約して、社員みんなが安全に使えるよう管理されています。",
+   "context": "今回の金融向けChatGPTは、銀行や投資会社などが会社として契約して使うもので、個人がすぐ使えるものではありません。"
+  },
+  "addin": {
+   "name": "アドイン",
+   "mean": "いつも使うソフトに、あとから機能を付け足す追加パーツ。",
+   "analogy": "さっきの道具箱でいうと、いつものハサミに付け替えられる「専用アタッチメント」です。Excelを開いたまま、その中でChatGPTを呼び出して手伝ってもらえます。",
+   "context": "Excel・Word・PowerPointの中でChatGPTが使え、しかも前の会話や記憶を引き継げるので、アプリを行き来する手間が減ります。"
+  },
+  "safety-case": {
+   "name": "セーフティケース",
+   "mean": "「この作業は安全に進められる」という理由と証拠をまとめた説明書。",
+   "analogy": "理科の実験でたとえると、実験を始める前に先生に出す「安全計画書」です。「ゴーグルをつける」「火を使うときは必ず誰かが見ている」などを書いて、OKが出ないと実験を始められません。",
+   "context": "OpenAIでは、AIを使う研究はこの説明書が承認されないと始められないルールにしていて、その運用の様子を公開しました。"
+  },
+  "agent": {
+   "name": "AIエージェント",
+   "mean": "指示を受けて、自分で手順を考えながら作業を進めるAI。",
+   "analogy": "さっきの実験でいうと、先生の指示をもとに自分たちで手順を決めて実験を進める「生徒の班」です。今回の話では、約1万の班が一斉に協力して数学の問題を解いたので、先生（OpenAI）が見張りきれるよう、いったん班の数を減らしました。",
+   "context": "たくさんのAIエージェントを同時に動かす研究は、目が届く範囲（64→2048）に数を制限して再開したそうです。"
+  },
+  "pause": {
+   "name": "一時停止（ポーズ）",
+   "mean": "安全のために、AIの動きや研究をいったん止めること。",
+   "analogy": "さっきの実験でいうと、先生が「ちょっと待って、手を止めて！」と声をかける場面です。見張り役の確認がうまくいかないときは、大事故になる前にすぐ止めます。",
+   "context": "9〜11月に少なくとも41回止めていて、そのうち33回は見張りの仕組みがうまく働かなかったためでした。安全を優先すると研究が遅くなることも正直に書いています。"
+  }
+ },
+ "sources": [
+  "https://claude.com/changelog",
+  "https://www.anthropic.com/news",
+  "https://openai.com/news/",
+  "https://openai.com/index/chatgpt-financial-services-updates/",
+  "https://openai.com/index/openai-safety-cases-update/",
+  "https://openai.com/index/opening-an-openai-office-in-canada/",
+  "https://gemini.google/release-notes/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://ai.google.dev/gemini-api/docs/changelog",
+  "https://manus.im/blog"
+ ]
+}

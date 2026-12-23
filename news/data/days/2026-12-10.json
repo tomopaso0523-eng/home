@@ -1,0 +1,136 @@
+{
+ "date": "2026-12-10",
+ "period": "12/9朝〜12/10朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "gem", "text": "Googleが仕事用の「Geminiエージェント」を世界中の会社向けに拡大。管理者が許可すればClaudeも中で使えます。"},
+  {"svc": "claude", "text": "同じ会社の人が作ったClaudeのアプリを探して、自分用にコピーして使える「Explore」が登場（ベータ版・Team/Enterprise）。"},
+  {"svc": "gpt", "text": "ChatGPTが、暴力につながりそうな会話に警告を出したり会話を終わらせたりする安全対策を強化。"}
+ ],
+ "services": {
+  "claude": {"head": "社内のアプリを探せる「Explore」が登場", "items": [
+   {
+    "title": "社内の[[artifact|アーティファクト]]を探せる「Explore」",
+    "body": "同じ会社の人が共有したダッシュボードや計算ツールを一覧で探し、そのまま使ったり「自分用に作る」でコピーして直したりできます（[[beta|ベータ版]]・Team/Enterpriseのウェブ版とデスクトップ版）。",
+    "url": "https://claude.com/changelog/explore-is-now-in-beta"
+   },
+   {
+    "title": "道具の結果を待つ間も作業を続けられるように",
+    "body": "開発者向け：Claudeが使う[[tool|ツール]]の処理に時間がかかっても、結果を待たずにほかの作業を進め、届いたら続きをする「[[async|非同期]]ツール」が[[api|API]]で使えるように。",
+    "url": "https://claude.com/changelog/async-tools-keep-claude-working"
+   },
+   {
+    "title": "会社の安全設定をまとめて確認できる画面",
+    "body": "Enterpriseプランの管理者が、チャット・Cowork・Claude Codeの安全設定を1ページで点検できる「Security Center」が正式版に。おすすめの設定も表示されます。",
+    "url": "https://claude.com/changelog/security-center-is-generally-available"
+   }
+  ], "none": ""},
+  "gpt": {"head": "暴力につながる会話への安全対策を強化", "items": [
+   {
+    "title": "暴力につながる会話への対策を強化",
+    "body": "暴力にこだわる様子があると会話中に警告を出し、他人の安全が心配な会話は終わらせて相談先を案内します。続く場合は24時間の利用停止も。保護者とつないだ10代のアカウントでは、保護者に知らせることがあります。",
+    "url": "https://openai.com/index/violence-interventions-in-chatgpt/"
+   }
+  ], "none": ""},
+  "gem": {"head": "仕事用Geminiエージェントを世界へ拡大", "items": [
+   {
+    "title": "仕事用の[[agent|Geminiエージェント]]を世界中の会社へ",
+    "body": "質問・資料づくり・プログラムまで1つの入力欄で頼める会社向けGeminiを世界に拡大。報告書づくりなど決まった仕事を任せる「[[minis|ミニ]]」（試験版）も登場し、管理者が許可すればClaudeの最新モデルも選べます。",
+    "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+   },
+   {
+    "title": "Geminiノートブックの答えが正確・速く",
+    "body": "集めた資料について質問できる「Geminiノートブック」が最新のGemini 4に。もっともらしいウソ（[[hallucination|ハルシネーション]]）が大きく減り、[[citation|出典]]の表示も正確に。複雑な質問は3割以上速くなりました（Google AIの有料会員から）。",
+    "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/"
+   },
+   {
+    "title": "Ultra会員が他社の[[codingagent|コーディングエージェント]]でGeminiを使えるように",
+    "body": "最上位のGoogle AI Ultra（個人）会員は、OpenCodeなど7つのプログラミング用AIツールで、追加料金なしにGemini 4を毎月一定量使えます（2027年1月9日までの試験運用）。",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+   }
+  ], "none": ""},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（12/7のスライドランキング1位の発表が最新）"}
+ },
+ "glossary": [
+  {"group": "📚 サークルの共有ロッカーでたとえると（Claude Explore）", "keys": ["artifact", "beta"]},
+  {"group": "🍳 料理しながら洗濯機を回すでたとえると（Claudeの非同期ツール）", "keys": ["api", "tool", "async"]},
+  {"group": "🏢 バイト先の頼れる先輩チームでたとえると（Gemini）", "keys": ["agent", "minis", "codingagent"]},
+  {"group": "📝 レポートを書く友達でたとえると（Geminiノートブック）", "keys": ["hallucination", "citation"]}
+ ],
+ "terms": {
+  "artifact": {
+   "name": "アーティファクト",
+   "mean": "Claudeとの会話で作った、そのまま使えるアプリやページのこと。",
+   "analogy": "サークルの部室で、誰かが作った「便利な出席表」や「割り勘計算シート」のようなものです。作った人だけでなく、ほかの部員も使える完成品です。",
+   "context": "Exploreでは、同じ会社の人が作ったこうしたアプリを一覧で探せます。気に入ったら「自分用に作る」でコピーして、自分の使いやすいように直せます。"
+  },
+  "beta": {
+   "name": "ベータ版",
+   "mean": "正式に出す前の「お試し版」。使いながら改良していく段階。",
+   "analogy": "さっきの部室でいうと、「共有ロッカーを試しに置いてみた」段階です。使い方や置き場所は、みんなの反応を見ながら変わるかもしれません。",
+   "context": "Exploreはまだお試し版なので、使い勝手や見た目がこれから変わる可能性があります。Teamプランでは最初からオン、Enterpriseでは管理者がオンにすると使えます。"
+  },
+  "api": {
+   "name": "API（エーピーアイ）",
+   "mean": "アプリやプログラムどうしがやりとりするための「窓口」。",
+   "analogy": "レストランの注文口のようなものです。お客さん（ほかのアプリ）は厨房（Claude）に直接入れませんが、注文口に決まった書き方で頼めば料理が出てきます。",
+   "context": "今回の新機能は、開発者がこの窓口を通してClaudeを自分のアプリに組み込むときのものです。ふだんのClaudeアプリの見た目は変わりません。"
+  },
+  "tool": {
+   "name": "ツール（AIの道具）",
+   "mean": "AIが自分の頭だけではできない作業をするために使う、外の機能（検索・計算・データの取得など）。",
+   "analogy": "さっきの厨房でいうと、オーブンや洗濯機のような「家電」です。料理人（Claude）はスイッチを入れて頼みますが、終わるまで少し時間がかかります。",
+   "context": "これまではツールの結果が出るまでClaudeは手を止めて待っていました。今回から、時間のかかるツールを動かしている間も別の作業を進められます。"
+  },
+  "async": {
+   "name": "非同期（ひどうき）",
+   "mean": "ひとつの作業の終わりを待たずに、並行して別のことを進めるやり方。",
+   "analogy": "さっきの家電でいうと、洗濯機を回している間にぼーっと待たず、料理を進めておくことです。洗濯が終わったら「ピー」と鳴るので、そのとき干しに行けばOK。",
+   "context": "Claudeが「調べもの中」のツールを待つ間にほかの作業を進め、結果が届いたら続きをするので、全体の作業が早く終わるようになります。"
+  },
+  "agent": {
+   "name": "エージェント",
+   "mean": "指示を受けて、自分で手順を考えながら作業を最後まで進めてくれるAI。",
+   "analogy": "バイト先の頼れる先輩です。「これやっといて」とひと言頼むと、必要なものを調べて、メールを書いて、表にまとめるところまで自分で段取りしてくれます。",
+   "context": "Googleの会社向けエージェントは、質問・資料づくり・プログラムまで1つの入力欄で頼めます。これが世界中の会社で使えるように広がりました。"
+  },
+  "minis": {
+   "name": "ミニ（Gemini Minis）",
+   "mean": "決まった仕事を専門に担当する、小さなAIの同僚。",
+   "analogy": "さっきの先輩チームでいうと、「毎週の発注担当」「新人さんの教育担当」のように、係を決めて任せた後輩です。毎回説明しなくても、決まった仕事をくり返しやってくれます。",
+   "context": "週ごとの報告書づくりや新しく入った人の案内などを、プログラムを書かずにミニに任せられます。チーム用のミニには専用のアカウントまで用意されます（今は試験版）。"
+  },
+  "codingagent": {
+   "name": "コーディングエージェント",
+   "mean": "プログラムを書いたり直したりする作業を任せられるAIの道具。",
+   "analogy": "さっきの先輩チームの「パソコン担当の先輩」です。OpenCodeなどの道具は先輩が使う作業場で、今回は中に入る頭脳としてGeminiを呼べるようになりました。",
+   "context": "Google AI Ultraの個人会員は、7つのプログラミング用AIツールの中でGemini 4を、追加料金なしで毎月一定量使えます。2027年1月9日までの試験運用です。"
+  },
+  "hallucination": {
+   "name": "ハルシネーション",
+   "mean": "AIが、本当ではないことをもっともらしく答えてしまうこと。",
+   "analogy": "レポートを書く友達が、資料に書いていないことを「たしかこうだった気がする」で書いてしまうようなものです。自信満々なので、読んだ人がだまされやすいのが困るところです。",
+   "context": "Geminiノートブックが新しいGemini 4になり、こうした「もっともらしいウソ」が全体で93%減ったとGoogleは発表しています。"
+  },
+  "citation": {
+   "name": "出典（引用元）",
+   "mean": "答えの根拠になった資料がどこかを示すこと。",
+   "analogy": "さっきのレポートでいうと、文の最後に「（教科書p.32より）」と書いておくことです。こうしておけば、読んだ人が自分で確かめられます。",
+   "context": "Geminiノートブックは、答えのどこがどの資料から来たかを、前より正確に、そして21%多く示すようになりました。答えを自分で確かめやすくなります。"
+  }
+ },
+ "sources": [
+  "https://claude.com/changelog",
+  "https://claude.com/changelog/explore-is-now-in-beta",
+  "https://claude.com/changelog/async-tools-keep-claude-working",
+  "https://claude.com/changelog/security-center-is-generally-available",
+  "https://www.anthropic.com/news",
+  "https://openai.com/news/",
+  "https://openai.com/index/violence-interventions-in-chatgpt/",
+  "https://blog.google/rss/",
+  "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+  "https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/",
+  "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://manus.im/blog"
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "date": "2026-11-19",
+ "period": "11/18朝〜11/19朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "gem", "text": "Googleが新AI「Gemini 4 Neon」を公開。難しい仕事向けで、最上位のCarbonより1件あたり約3割安く使えます。"},
+  {"svc": "claude", "text": "Claudeを作るAnthropicが株式の公開価格を1株83ドルに決定。今日（米国時間11/19）から株式市場で売り買いが始まります。"},
+  {"svc": "gem", "text": "Googleが、文章で頼むと歩き回れる3Dの世界を作る「Genie 4」を最上位プラン向けに公開しました。"}
+ ],
+ "services": {
+  "claude": {
+   "head": "Anthropicの株、今日から売買スタート",
+   "items": [
+    {
+     "title": "Anthropicが[[ipo|新規株式公開（IPO）]]の価格を決定",
+     "body": "1株83ドルで約9億8000万株を売り出し、[[nasdaq|ナスダック]]で「ANT」という名前で米国時間11/19から取引が始まります。Claudeの使い方が変わる話ではありませんが、会社として大きな節目です。",
+     "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering"
+    },
+    {
+     "title": "Claudeデスクトップ版で更新の[[channel|リリースチャンネル]]を選べるように",
+     "body": "あまり変わらず安定した「Stable」（標準）と、ほぼ毎日新機能が届く「Latest」から選べます（11/17付けのリリースノート。前回は未掲載）。",
+     "url": "https://support.claude.com/en/articles/12138966-release-notes"
+    }
+   ],
+   "none": ""
+  },
+  "gpt": {
+   "head": "Codexのターミナル版を更新",
+   "items": [
+    {
+     "title": "Codex CLIが0.170.0に",
+     "body": "パソコンの黒い画面（ターミナル）で使うCodexで、声でのリアルタイム通話の土台が入り、不具合も多数修正されました。ChatGPT本体の大きな発表はなし。",
+     "url": "https://learn.chatgpt.com/docs/changelog"
+    }
+   ],
+   "none": ""
+  },
+  "gem": {
+   "head": "新AI「Gemini 4 Neon」を公開",
+   "items": [
+    {
+     "title": "難しい仕事向けの「Gemini 4 Neon」",
+     "body": "Gemini 4[[family|ファミリー]]の真ん中の存在で、プログラミングや分析が得意。最上位のCarbonより1件あたりのコストが32%低く、一度に100万[[token|トークン]]まで読めます。Geminiアプリでは有料のAI Pro・Ultra会員がモデル選択から使えます。",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+    },
+    {
+     "title": "歩き回れる世界を作る「Genie 4」",
+     "body": "文章で頼むと、中を動き回れる3Dの世界を作る[[world|世界モデル]]の新版。途中で「雨にして」などと指示を足せて、場面に合った音も出ます。まずAI Ultra会員向け（Proは順番待ち登録）。",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/"
+    },
+    {
+     "title": "アプリを改善し続ける「Stitch Loop」",
+     "body": "公開後のアプリの利用データを見ながら改善案を出し、コードを直して[[pr|プルリクエスト]]まで作る長期担当の[[agent|AIエージェント]]。取り込むかは必ず人が決めます。現在は順番待ち登録受付中。",
+     "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-loop/"
+    },
+    {
+     "title": "低価格スマホでもGeminiアプリが使えるように",
+     "body": "メモリが少ない[[go|Android（Goエディション）]]のスマホでも、声での会話（Gemini Live）や画像づくりができるようになりました。",
+     "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/"
+    }
+   ],
+   "none": ""
+  },
+  "manus": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（公式ブログの最新は11/16の記事）。"
+  }
+ },
+ "glossary": [
+  {"group": "🍙 クラスのおにぎり屋さんでたとえると（Anthropic）", "keys": ["ipo", "nasdaq"]},
+  {"group": "📱 スマホのアプリ更新でたとえると（Claude）", "keys": ["channel"]},
+  {"group": "⚽ 部活のチームでたとえると（Gemini 4 Neon）", "keys": ["family", "token"]},
+  {"group": "🎮 ゲームの世界でたとえると（Genie 4）", "keys": ["world"]},
+  {"group": "📝 グループ課題の担当者でたとえると（Stitch Loop）", "keys": ["agent", "pr"]},
+  {"group": "🍱 お弁当箱でたとえると（Android）", "keys": ["go"]}
+ ],
+ "terms": {
+  "ipo": {
+   "name": "新規株式公開（IPO）",
+   "mean": "それまで一部の人だけが持っていた会社の株を、誰でも買えるように株式市場に売り出すこと。",
+   "analogy": "文化祭で大人気のおにぎり屋さんを、これまでは友達数人でお金を出し合って運営していたとします。もっと大きくするために「1口いくらで、誰でもこのお店のオーナーの一員になれます」と学校中に呼びかけるのがIPOです。集まったお金でお店を大きくでき、オーナーになった人はお店がもうかれば得をします。",
+   "context": "Anthropicは1株83ドルで売り出す価格を決め、米国時間11/19から誰でも株を売り買いできるようになります。集めたお金は、Claudeの開発などに使われる見込みです。"
+  },
+  "nasdaq": {
+   "name": "ナスダック",
+   "mean": "アメリカにある大きな株式市場（株を売り買いする場所）のひとつで、IT企業が多く集まっています。",
+   "analogy": "さっきのおにぎり屋さんの「オーナー権」を売り買いする、学校中の人が集まる公式の掲示板のようなものです。ナスダックはその中でも、スマホやネットの会社がたくさん並ぶ有名な掲示板。AppleやGoogleの親会社もここに並んでいます。",
+   "context": "Anthropicの株は、ナスダックで「ANT」という短い名前（ティッカー）で取引されます。"
+  },
+  "channel": {
+   "name": "リリースチャンネル",
+   "mean": "アプリの新しい版を「どのくらいの頻度・安定度で受け取るか」を選ぶためのコースのこと。",
+   "analogy": "スマホのアプリ更新でいうと、「みんなが使って問題がないと分かってから更新する」コースと、「新機能をいち早く試せるけど、たまに不具合もある」コースを選べるイメージです。お弁当なら、定番メニューの日替わりなしコースと、毎日新作が入る試作コースの違いのようなものです。",
+   "context": "Claudeのデスクトップアプリで、ふだんは安定した「Stable」、新機能を早く使いたい人は約1日ごとに更新される「Latest」を選べるようになりました。"
+  },
+  "family": {
+   "name": "モデルファミリー",
+   "mean": "同じ世代のAIを、得意なことや速さ・値段の違いでいくつかの種類に分けたグループのこと。",
+   "analogy": "部活のチームでたとえると、Gemini 4という1つのチームに、試合を決めるエース（Carbon）、試合を組み立てる司令塔（今回のNeon）、走り回って細かい仕事をこなす俊足の選手（Hydrogen）がいるような関係です。全部エースに任せると疲れて（お金がかかって）しまうので、場面に合わせて選手を使い分けます。",
+   "context": "今回のNeonは、エースのCarbonと俊足のHydrogenの間に入る選手です。難しい仕事もこなせるのに、Carbonより1件あたり約3割安く済むのがうれしい点です。"
+  },
+  "token": {
+   "name": "トークン",
+   "mean": "AIが文章を読み書きするときの「文字の小さなかたまり」の単位で、AIの料金や読める量はこの数で決まります。",
+   "analogy": "さっきの部活でいうと、選手が1試合で走れる距離のようなものです。100万トークン読めるというのは、一度にとても長い距離（分厚い資料や大量のプログラム）を走りきれるスタミナがある、ということ。そして料金は走った距離で決まる、というイメージです。",
+   "context": "Gemini 4 Neonは一度に100万トークン（本なら何冊分にもなる量）を読めるので、長い資料や大きなプログラムをまとめて扱えます。"
+  },
+  "world": {
+   "name": "世界モデル",
+   "mean": "文章や画像から、中を動き回ったり変化させたりできる「仮想の世界」をその場で作り出すAIのこと。",
+   "analogy": "ゲームでたとえると、決まったマップを用意するのではなく、「雪の積もった森を歩きたい」と言うと、その場でマップを作り、歩くたびに先の景色をどんどん描き足してくれるゲームのようなものです。途中で「夜にして」と言えば、その瞬間に夜の森に変わります。",
+   "context": "Genie 4では、作った世界の中で文章で指示を足して天気やキャラクターを変えられ、場面に合った音（環境音やセリフ）も自動で付くようになりました。"
+  },
+  "agent": {
+   "name": "AIエージェント",
+   "mean": "質問に答えるだけでなく、自分で手順を考えて作業を実際に進めてくれるAIのこと。",
+   "analogy": "グループ課題でたとえると、提出して終わりではなく、先生からのフィードバックやクラスの反応を毎日チェックして「ここを直すともっと良くなるよ」と提案し、修正案まで作ってくれる、頼れる担当メンバーのような存在です。",
+   "context": "Stitch Loopは、アプリを公開したあとも利用データや不具合の情報を見続け、改善案を出してコードを直すところまでやってくれるAIエージェントです。"
+  },
+  "pr": {
+   "name": "プルリクエスト",
+   "mean": "プログラムの修正を「この変更を取り込んでいいですか？」とチームに確認をお願いする仕組みのこと。",
+   "analogy": "さっきのグループ課題でいうと、担当メンバーが直した原稿を勝手に提出せず、「ここをこう直しました。これで提出していい？」とリーダーに見せて許可をもらう手続きです。リーダーがOKしたときだけ本番の原稿に反映されます。",
+   "context": "Stitch Loopは修正したコードをプルリクエストとして出すだけで、実際に取り込むかどうかは毎回人間が決めるので、勝手に変わってしまう心配がありません。"
+  },
+  "go": {
+   "name": "Android（Goエディション）",
+   "mean": "メモリ（作業用の記憶スペース）が少ない安いスマホでも軽く動くように作られた、Androidの軽量版のこと。",
+   "analogy": "お弁当箱でたとえると、ふつうのスマホが二段の大きなお弁当箱なら、Goエディションのスマホは小さな一段のお弁当箱です。これまでは小さな箱に入りきらなかったGeminiを、詰め方を工夫して（作りを見直して）入るようにした、という話です。",
+   "context": "GoogleがGeminiアプリの作りを見直し、低価格のAndroidスマホでも声での会話や画像づくりができるようにしました。主に新興国などでAIを使える人が増える変更です。"
+  }
+ },
+ "sources": [
+  "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
+  "https://www.anthropic.com/news",
+  "https://support.claude.com/en/articles/12138966-release-notes",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://learn.chatgpt.com/docs/changelog",
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+  "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/",
+  "https://blog.google/innovation-and-ai/models-and-research/google-labs/stitch-loop/",
+  "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
+  "https://blog.google/rss/",
+  "https://gemini.google/release-notes/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://aistudio.google.com/docs/changelog",
+  "https://manus.im/blog"
+ ]
+}

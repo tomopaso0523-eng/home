@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-14",
+ "period": "12/13朝〜12/14朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "", "text": "週末（米国の土曜〜日曜）にあたり、Claude・ChatGPT・Gemini・Manusとも新しい公式発表はありませんでした。"}
+ ],
+ "services": {
+  "claude": {"head": "", "items": [], "none": "新しい公式発表なし（12/12のナスダック100入りの決定が最新）"},
+  "gpt": {"head": "", "items": [], "none": "新しい公式発表なし（12/11のGPT-6.3 Astra公開が最新）"},
+  "gem": {"head": "", "items": [], "none": "新しい公式発表なし（12/10のGeminiと連携できるアプリの追加などが最新）"},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（12/7のスライドランキング1位の発表が最新）"}
+ },
+ "glossary": [],
+ "terms": {},
+ "sources": [
+  "https://www.anthropic.com/news",
+  "https://claude.com/changelog",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/news/",
+  "https://developers.openai.com/changelog",
+  "https://blog.google/rss/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://gemini.google/release-notes/",
+  "https://deepmind.google/blog/",
+  "https://manus.im/blog"
+ ]
+}

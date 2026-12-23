@@ -1,0 +1,108 @@
+{
+ "date": "2026-12-03",
+ "period": "12/2朝〜12/3朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "gpt", "text": "ChatGPTの「dots」（頼む前に先回りして動く助手）が、世界中のPlusプランでも使えるように。"},
+  {"svc": "gem", "text": "Googleが、声の返事がぐっと速い「Gemini 4 Live」と、70以上の言語をその場で通訳する「Gemini 4 Live Translate」を公開。"}
+ ],
+ "services": {
+  "claude": {"head": "", "items": [], "none": "新しい公式発表なし（12/1のApple Watch対応などは前日に掲載済み）"},
+  "gpt": {"head": "先回りする助手「dots」がPlusでも", "items": [
+   {
+    "title": "[[dots|dots]]がPlusプランで世界中に",
+    "body": "頼まれる前に動く[[proactive|先回り型]]の助手「dots」が、世界中のPlus会員（欧州・英国・スイスも）で使えるように。請求額の値上がりチェックや、値下がりしたときの返金申請などを、大事な操作の前にあなたに確認しながら進めます。",
+    "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+   },
+   {
+    "title": "Salesforceとの協力を拡大",
+    "body": "お客さん情報を管理するSalesforceの[[plugin|プラグイン]]がChatGPTで[[beta|ベータ版]]に。会社向けプランで、声で顧客情報を確認したり、見積もりづくりを手伝ってもらったりできます。",
+    "url": "https://openai.com/index/expanding-our-salesforce-partnership/"
+   }
+  ], "none": ""},
+  "gem": {"head": "声の会話が速い「Gemini 4 Live」と同時通訳", "items": [
+   {
+    "title": "声で話すAI「Gemini 4 Live」",
+    "body": "Geminiアプリで声で会話する[[live|Gemini Live]]が新しいAIに。話し終えてから声が返ってくるまでの[[latency|待ち時間]]が約0.39秒と、前の3分の1以下になりました。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+   },
+   {
+    "title": "その場で通訳「Gemini 4 Live Translate」",
+    "body": "Google翻訳アプリ（Android・iOS、世界中）で、70以上の言語を[[realtime|リアルタイム]]に通訳。最初の訳が出るまで2秒未満に縮まりました。Gemini入りの[[glasses|スマートグラス]]（12月10日発売、まず米国・韓国）でも使えます。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+   }
+  ], "none": ""},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（11/20のゲーム作りガイド記事が最新）"}
+ },
+ "glossary": [
+  {"group": "🧑‍🍳 気の利くバイトの先輩でたとえると（ChatGPTのdots）", "keys": ["dots", "proactive"]},
+  {"group": "📱 スマホにアプリを足すことでたとえると（ChatGPT×Salesforce）", "keys": ["plugin", "beta"]},
+  {"group": "📞 通訳つきの通話でたとえると（Gemini 4 Live）", "keys": ["live", "latency", "realtime", "glasses"]}
+ ],
+ "terms": {
+  "dots": {
+   "name": "dots（ドッツ）",
+   "mean": "ChatGPTの中で、あなたの用事を継続して見張り、先回りして手伝ってくれる個人用の助手機能。",
+   "analogy": "バイト先の「気の利く先輩」のようなものです。ふつうのChatGPTは「聞かれたら答える後輩」ですが、dotsは「在庫が減ってきたら言われる前に発注の準備をして、『これ頼んでいい？』と確認してくれる先輩」。一度任せた仕事を、会話が終わったあとも覚えて見張り続けてくれます。",
+   "context": "これまで一部のプランだけだったdotsが、世界中のPlus会員でも使えるようになりました。たとえば毎月の請求額が急に上がっていないかを見張ったり、買った物が値下がりしたら返金申請を準備したりします。お金を払う・メールを送るなど大事な操作の前には必ず確認してくれます。"
+  },
+  "proactive": {
+   "name": "プロアクティブ（先回り型）",
+   "mean": "指示を待たずに、自分から気づいて動くこと。",
+   "analogy": "さっきの先輩でいうと、「店長に言われる前に、雨が降りそうだから傘立てを出しておく」動き方です。反対に、言われてから動くのは「リアクティブ（受け身）」といいます。",
+   "context": "dotsはこの先回り型の助手で、あなたが質問しなくても「この請求、先月より高いよ」のように自分から知らせてくれます。"
+  },
+  "plugin": {
+   "name": "プラグイン",
+   "mean": "あとから付け足して、アプリにできることを増やす追加機能。",
+   "analogy": "スマホに新しいアプリを入れると、カメラで翻訳できたり電子マネーが使えたりと、できることが増えますよね。プラグインはそれと同じで、ChatGPTに「Salesforce用アプリ」を足すと、Salesforceの中のお客さん情報を読んだり書いたりできるようになるイメージです。",
+   "context": "Salesforce（会社が顧客情報や営業の進み具合を管理するサービス）のプラグインが強化され、ChatGPTから声で顧客情報を確認したり、見積もりを作って会社の承認の流れに回したりできるようになりました。"
+  },
+  "beta": {
+   "name": "ベータ版",
+   "mean": "ほぼ完成しているけれど、まだ試験中のバージョン。",
+   "analogy": "さっきのスマホでいうと、「正式リリース前のお試し版アプリ」です。もう使えるけれど、ボタンの位置が変わったり、ちょっとした不具合があったりするかもしれません。",
+   "context": "強化されたSalesforceプラグインはまだこのお試し段階で、会社の管理者が設定でオンにすると使えます。"
+  },
+  "live": {
+   "name": "Gemini Live（ジェミニ ライブ）",
+   "mean": "Geminiアプリで、文字ではなく声で、電話のように会話できる機能。",
+   "analogy": "LINEのトークで文字を打つかわりに、通話ボタンを押して友達としゃべるようなものです。途中で話をさえぎったり、話題を変えたりもできます。今回はその「通話相手」が、より頭の回転の速い新しいAI（Gemini 4 Live）に入れ替わりました。",
+   "context": "Geminiアプリの声の会話や、Google検索の声の機能（Search Live）が、新しいGemini 4 Liveで動くようになりました。声の種類も増えています。"
+  },
+  "latency": {
+   "name": "レイテンシ（待ち時間）",
+   "mean": "こちらが話したり操作したりしてから、相手の反応が返ってくるまでの時間。",
+   "analogy": "さっきの通話でいうと、「もしもし」と言ってから相手の返事が聞こえるまでの、あの一瞬の間です。電波が悪いと間があいて会話がぎこちなくなりますよね。この間が短いほど、ふつうの会話っぽくなります。",
+   "context": "Gemini 4 Liveでは、話し終えてから声の返事が始まるまでが約0.39秒になり、前のモデルの3分の1以下に縮まりました。人と話している感覚に近づきます。"
+  },
+  "realtime": {
+   "name": "リアルタイム",
+   "mean": "あとでまとめてではなく、その場ですぐに処理されること。",
+   "analogy": "さっきの通話でいうと、「録音を聞いてあとで翻訳する」のではなく、「通話しながら横で通訳さんが次々に訳してくれる」状態です。相手がしゃべっている最中から訳が流れてきます。",
+   "context": "Gemini 4 Live Translateは、70以上の言語をその場で通訳します。最初の訳が出るまでが3秒以上から2秒未満に縮まり、イヤホンさえあればGoogle翻訳アプリで使えます。"
+  },
+  "glasses": {
+   "name": "スマートグラス",
+   "mean": "カメラやマイク、スピーカーなどが入った、コンピューター機能つきのメガネ。",
+   "analogy": "さっきの通訳さんを、メガネの中に住まわせるようなものです。スマホを取り出さなくても、メガネが目の前の景色を見て、耳元で通訳や説明をしてくれます。",
+   "context": "Geminiを内蔵したGoogleのスマートグラスが12月10日に発売予定（予約受付中）で、まず米国と韓国で、目の前の人の外国語をその場で訳してもらえます。"
+  }
+ },
+ "sources": [
+  "https://support.claude.com/en/articles/12138966-release-notes",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://www.anthropic.com/news",
+  "https://openai.com/news/",
+  "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+  "https://openai.com/index/expanding-our-salesforce-partnership/",
+  "https://openai.com/products/release-notes/",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://blog.google/rss/",
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://gemini.google/release-notes/",
+  "https://aistudio.google.com/docs/changelog",
+  "https://deepmind.google/discover/blog/",
+  "https://manus.im/blog"
+ ]
+}
