@@ -1,6 +1,11 @@
 {
  "days": [
   {
+   "date": "2026-12-24",
+   "highlight": "OpenAIが、最新AI「GPT-Ada」で作った3Dアニメを公開。できあがった後も、光や動きを人が細かく直せるのが特長です（まだ一般向けではありません）。",
+   "total": 3
+  },
+  {
    "date": "2026-12-23",
    "highlight": "OpenAIが、金融の仕事向けChatGPTを強化。決算資料の検索や、Excel・Word・PowerPointとの連携が加わりました（銀行・投資会社など向け）。",
    "total": 8

@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-24",
+ "period": "12/23朝〜12/24朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {
+   "svc": "gpt",
+   "text": "OpenAIが、最新AI「GPT-Ada」で作った3Dアニメを公開。できあがった後も、光や動きを人が細かく直せるのが特長です（まだ一般向けではありません）。"
+  },
+  {
+   "svc": "gem",
+   "text": "Googleが、日本のクリエイターとの1年の取り組みを紹介。TBSのドラマ「VIVANT」やスクウェア・エニックスとの協力が並びます。"
+  },
+  {
+   "svc": "claude",
+   "text": "Anthropicが、数学者とClaudeで「コンピューターが正しさを確かめられる数学の図書館」を作った記録を公開しました。"
+  }
+ ],
+ "services": {
+  "claude": {
+   "head": "Claudeと数学者が「数学の図書館」づくり",
+   "items": [
+    {
+     "title": "数学の証明を、機械で確かめられる形に",
+     "body": "数学者とAnthropicが、[[topology|量子トポロジー]]という分野の証明を、Claudeを使って[[lean|Lean]]に書き直しました。重要な定理385個を収録。証明の途中の間違いは機械が見つけてくれる一方、「言葉の定義」は人の確認が大事だと述べています。",
+     "url": "https://www.anthropic.com/research/tools-for-a-golden-library"
+    }
+   ],
+   "none": ""
+  },
+  "gpt": {
+   "head": "GPT-Adaで「直せる」3Dアニメ",
+   "items": [
+    {
+     "title": "AIで作る、あとから直せるアニメ",
+     "body": "[[ada|GPT-Ada]]がコードと[[threed|3Dソフト]]を使って、キャラクターや背景、カメラの動きを作った作品を公開。部品ごとに分かれているので、会話で頼んでも、自分の手でも直せます。使えるのは[[voyager|Voyager]]に選ばれた企業や研究機関だけです。",
+     "url": "https://openai.com/index/animating-worlds/"
+    }
+   ],
+   "none": ""
+  },
+  "gem": {
+   "head": "日本のクリエイターとの取り組みを紹介",
+   "items": [
+    {
+     "title": "TBS・東京藝大・スクエニなどとの1年",
+     "body": "動画を作るAI[[veo|Veo]]をTBSの「VIVANT」シリーズの制作に使った例や、福田美術館の名画を動かす企画などを紹介。画像・動画・音声がGoogleのAIで作られたものかを、[[synthid|SynthID]]を使ってGeminiアプリで調べられることも案内しています。",
+     "url": "https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-responsible-2026/"
+    }
+   ],
+   "none": ""
+  },
+  "manus": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし"
+  }
+ },
+ "glossary": [
+  {
+   "group": "📚 テストの答え合わせでたとえると（Claude）",
+   "keys": [
+    "topology",
+    "lean"
+   ]
+  },
+  {
+   "group": "🎭 文化祭の人形劇でたとえると（OpenAI）",
+   "keys": [
+    "ada",
+    "threed",
+    "voyager"
+   ]
+  },
+  {
+   "group": "🎨 美術部の作品づくりでたとえると（Gemini）",
+   "keys": [
+    "veo",
+    "synthid"
+   ]
+  }
+ ],
+ "terms": {
+  "topology": {
+   "name": "量子トポロジー",
+   "mean": "形の「つながり方」を、量子の物理の考え方も使って調べる数学の分野。",
+   "analogy": "テストの科目でいうと、数学の中でもとくに新しくて難しい「上級編」です。ひもの結び目が、引っぱってもほどけない同じ結び方かどうか、といった「つながり方」を考えます。新しい科目なので、答え合わせ用の解答集がまだほとんどありませんでした。",
+   "context": "その「解答集」を、コンピューターが確かめられる形でまとめて作ったのが今回の話です。"
+  },
+  "lean": {
+   "name": "Lean（リーン）",
+   "mean": "数学の証明を書くと、正しいかどうかをコンピューターが1行ずつ確かめてくれる専用の言語。",
+   "analogy": "さっきのテストでいうと、途中の式まで1行ずつ見てくれる「絶対に見落とさない採点機」です。ただし、問題文そのものを書き間違えていると、間違った問題に正しく答えて満点になってしまいます。だから問題文（定義）は、人がしっかり確かめる必要があります。",
+   "context": "AIの書く証明には、もっともらしい間違いが混ざることがあります。採点機を通せばそれを防げるので、AIが作った数学を信用しやすくなります。"
+  },
+  "ada": {
+   "name": "GPT-Ada（ジーピーティー・エイダ）",
+   "mean": "OpenAIの最新AIの1つで、コードを書いたり、プロ用の3Dの道具を使ったりできるモデル。",
+   "analogy": "文化祭の人形劇でたとえると、人形も舞台も照明も自分で作れてしまう「何でも屋の部員」です。監督役の人が「もっと夕方っぽく」と言えば照明を、「主役を恐竜に」と言えば人形を作り直してくれます。",
+   "context": "完成した動画を1本渡すのではなく、人があとから直せる「部品」ごと作るので、作り手のこだわりを残しやすくなります。"
+  },
+  "threed": {
+   "name": "3Dソフト",
+   "mean": "パソコンの中に立体の人や物を作り、光やカメラを決めて映像にするソフト。",
+   "analogy": "さっきの人形劇の「舞台そのもの」です。人形、背景、照明、カメラが別々に置いてあるので、照明だけ変える、人形の表情だけ変える、といった直し方ができます。劇を録画した映像だけを渡されると、こうはいきません。",
+   "context": "GPT-Adaはこの舞台の上で作業するため、できあがった後も1つずつ直せます。"
+  },
+  "voyager": {
+   "name": "OpenAI Voyager（ボイジャー）",
+   "mean": "選ばれた企業や研究機関が、最新のAIを一般公開より先に使える仕組み。",
+   "analogy": "さっきの人形劇でいうと、本番の前に関係者だけを呼ぶ「リハーサル公開」です。招待された人だけが先に見て、使い心地や足りない点を伝えます。",
+   "context": "今回のアニメづくりもこの仕組みの中の話で、ふつうのChatGPTですぐ試せるわけではありません。"
+  },
+  "veo": {
+   "name": "Veo（ヴェオ）",
+   "mean": "文章や画像から動画を作る、GoogleのAI。",
+   "analogy": "美術部でたとえると、「この絵、風が吹いてる感じにして」と頼むと、動く作品にしてくれる部員です。美術館の企画では、昔の名画に動きをつける役をしました。",
+   "context": "ドラマの制作現場や美術館など、プロの作品づくりでどう使われたかが紹介されています。"
+  },
+  "synthid": {
+   "name": "SynthID（シンスアイディー）",
+   "mean": "AIで作った画像や動画、音声に入れておく、人には分からない目印。",
+   "analogy": "さっきの美術部で、AIの部員が手伝った作品の裏に、専用ライトを当てたときだけ光るスタンプを押しておくようなものです。見た目は変わりませんが、ライト（Geminiアプリ）を当てると「AIが手伝った作品だ」と分かります。",
+   "context": "「この動画、AIかな？」と思ったときに、Geminiアプリで確かめる手がかりになります。目印のない作品までは見分けられないので、万能ではありません。"
+  }
+ },
+ "sources": [
+  "https://www.anthropic.com/research/tools-for-a-golden-library",
+  "https://www.anthropic.com/news",
+  "https://claude.com/changelog",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/index/animating-worlds/",
+  "https://openai.com/news/rss.xml",
+  "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-responsible-2026/",
+  "https://blog.google/rss/",
+  "https://gemini.google/release-notes/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://manus.im/blog"
+ ]
+}
