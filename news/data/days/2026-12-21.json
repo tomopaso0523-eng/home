@@ -2,22 +2,52 @@
  "date": "2026-12-21",
  "period": "12/20朝〜12/21朝（日本時間）・公式発表のみ（米国の土曜〜日曜）",
  "highlights": [
-  {"svc": "claude", "text": "週末で大きな発表はなし。Claudeが「今週の小さな改良まとめ」を公開し、プログラミング用のClaude Codeの使い勝手が細かく良くなりました。"}
+  {
+   "svc": "claude",
+   "text": "週末で大きな発表はなし。Claudeが「今週の小さな改良まとめ」を公開し、プログラミング用のClaude Codeの使い勝手が細かく良くなりました。"
+  }
  ],
  "services": {
-  "claude": {"head": "Claude Codeの細かな改良をまとめて公開", "items": [
-   {
-    "title": "今週の小さな改良まとめ（12/14〜18分）",
-    "body": "[[claudecode|Claude Code]]の全画面表示でキーボードだけで文字を選んだりリンクを開けるように。長くなった会話の前半もVS Codeで読み返せます。会社の[[admin|管理者]]向けには、[[gateway|LLMゲートウェイ]]経由でも会社のアカウントでログインさせる設定などが加わりました（12/19付・米国時間）。",
-    "url": "https://claude.com/changelog/also-shipped-december-14-2026"
-   }
-  ], "none": ""},
-  "gpt": {"head": "", "items": [], "none": "新しい公式発表なし（12/18の研究やGPT-Live-1.2は前日までに掲載）"},
-  "gem": {"head": "", "items": [], "none": "新しい公式発表なし（12/18のWorkspace関連は前日までに掲載）"},
-  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（12/8の利用者インタビュー記事が最新）"}
+  "claude": {
+   "head": "Claude Codeの細かな改良をまとめて公開",
+   "items": [
+    {
+     "title": "今週の小さな改良まとめ（12/14〜18分）",
+     "body": "[[claudecode|Claude Code]]の全画面表示でキーボードだけで文字を選んだりリンクを開けるように。長くなった会話の前半もVS Codeで読み返せます。会社の[[admin|管理者]]向けには、[[gateway|LLMゲートウェイ]]経由でも会社のアカウントでログインさせる設定などが加わりました（12/19付・米国時間）。",
+     "url": "https://claude.com/changelog/also-shipped-december-14-2026",
+     "rel": {
+      "level": "use",
+      "text": "Claude Codeでアプリを作る人は、長い会話が見やすくなる"
+     }
+    }
+   ],
+   "none": ""
+  },
+  "gpt": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（12/18の研究やGPT-Live-1.2は前日までに掲載）"
+  },
+  "gem": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（12/18のWorkspace関連は前日までに掲載）"
+  },
+  "manus": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（12/8の利用者インタビュー記事が最新）"
+  }
  },
  "glossary": [
-  {"group": "🏢 会社のオフィスでたとえると（Claude）", "keys": ["claudecode", "admin", "gateway"]}
+  {
+   "group": "🏢 会社のオフィスでたとえると（Claude）",
+   "keys": [
+    "claudecode",
+    "admin",
+    "gateway"
+   ]
+  }
  ],
  "terms": {
   "claudecode": {

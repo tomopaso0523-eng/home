@@ -18,17 +18,29 @@
     {
      "title": "Claude Opus 5.6 と Sonnet 5.6 を公開",
      "body": "[[opus-sonnet|Opus（上位）とSonnet（標準）]]の新版が、値段据え置きで登場。資料を深く読んで自分で答えを確かめる力や、図・グラフを読む力が上がりました。有料プランで使え、無料プランの標準もSonnet 5.6に。どちらも[[thinking|考えてから答えるモード]]が常にオンです。",
-     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "rel": {
+      "level": "use",
+      "text": "無料プランでもSonnet 5.6が使える。アプリ作りにも"
+     }
     },
     {
      "title": "年末年始は利用上限が最大2倍",
      "body": "12/21〜1/3の間、対象の有料プランで[[limit|利用上限]]が最大2倍に。開発者向けには[[api|API]]で[[token|トークン]]あたりの料金も公開されています。",
-     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "rel": {
+      "level": "part",
+      "text": "対象の有料プランだけ。1/3まで多めに使える"
+     }
     },
     {
      "title": "Claudeの「[[constitution|憲法]]」を改訂（第2版）",
      "body": "Claudeの性格や判断の基準をまとめた文書を短く整理し、他のAIと協力して働くときの考え方を新しく書き加えました。",
-     "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+     "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+     "rel": {
+      "level": "read",
+      "text": "Claudeの考え方の土台。知っておくだけでOK"
+     }
     }
    ],
    "none": ""
@@ -39,12 +51,20 @@
     {
      "title": "OpenAI Voyager と GPT-Ada",
      "body": "選ばれた企業や研究機関に新しいAIを[[early|先行利用]]してもらう仕組みを開始。第1弾のGPT-Adaは、宇宙の膨張などの物理学の研究で2本の[[preprint|プレプリント]]に貢献しました（一般向けではありません）。",
-     "url": "https://openai.com/index/voyager/"
+     "url": "https://openai.com/index/voyager/",
+     "rel": {
+      "level": "read",
+      "text": "選ばれた企業と研究機関だけ。まだ試せない"
+     }
     },
     {
      "title": "防御専門家向けの GPT-6.2 Cyber",
      "body": "ソフトの[[vuln|脆弱性]]を見つけて直すための専用モデル。設計図（ソースコード）がなくても完成品を[[reverse|分解して調べる]]ことができ、審査を通った一部の企業だけが使えます。",
-     "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+     "url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+     "rel": {
+      "level": "part",
+      "text": "審査を通った企業だけ"
+     }
     }
    ],
    "none": ""

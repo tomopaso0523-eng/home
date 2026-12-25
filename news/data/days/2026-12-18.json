@@ -2,42 +2,108 @@
  "date": "2026-12-18",
  "period": "12/17朝〜12/18朝（日本時間）・公式発表のみ",
  "highlights": [
-  {"svc": "claude", "text": "Claudeで表計算を作る「Claude Sheets」と、みんなで書き込めるホワイトボード「Claude Whiteboards」が、お試しを終えて正式版に。"},
-  {"svc": "claude", "text": "Anthropicが、Claudeのチームが見つけた生物学の「新発見の候補」を数百件公開する「Claude Conjectures」を発表。確かめる研究者に最大1億ドルを支援します。"},
-  {"svc": "claude", "text": "Mac・Windows・Linuxで、ほかのアプリにもClaudeを使って声で文字入力できる「quick write」がベータ版で登場。"}
+  {
+   "svc": "claude",
+   "text": "Claudeで表計算を作る「Claude Sheets」と、みんなで書き込めるホワイトボード「Claude Whiteboards」が、お試しを終えて正式版に。"
+  },
+  {
+   "svc": "claude",
+   "text": "Anthropicが、Claudeのチームが見つけた生物学の「新発見の候補」を数百件公開する「Claude Conjectures」を発表。確かめる研究者に最大1億ドルを支援します。"
+  },
+  {
+   "svc": "claude",
+   "text": "Mac・Windows・Linuxで、ほかのアプリにもClaudeを使って声で文字入力できる「quick write」がベータ版で登場。"
+  }
  ],
  "services": {
-  "claude": {"head": "表計算とホワイトボードが正式版に", "items": [
-   {
-    "title": "Claude SheetsとWhiteboardsが[[ga|正式版]]に",
-    "body": "「家計簿を作って」と頼むと、自分・友達・Claudeが一緒に書き込める表計算ができる「Sheets」と、みんなで書き込めるホワイトボード「Whiteboards」が正式版に。どちらもClaudeの[[artifact|アーティファクト]]の一種です。動くグラフや文字を作る「Motion」もTeam・Enterpriseプランで正式版になりました。",
-    "url": "https://claude.com/changelog"
-   },
-   {
-    "title": "ほかのアプリでも声で入力できる「quick write」（[[beta|ベータ版]]）",
-    "body": "Mac・Windows・Linuxで、メモやメールなどどのアプリでも、Claudeに話しかけるとカーソルの位置に文字が打ち込まれる[[dictate|音声入力]]ができます。",
-    "url": "https://claude.com/changelog"
-   },
-   {
-    "title": "生物学の新発見の候補を公開「Claude Conjectures」",
-    "body": "Claudeのチームが公開データを調べて見つけた、まだ実験で確かめられていない[[conjecture|発見の候補（予想）]]を数百件、誰でも見られる形で公開。[[genome|ゲノム]]やたんぱく質の研究が中心で、確かめる研究者には最大1億ドルの[[grant|研究助成]]を用意しています。",
-    "url": "https://www.anthropic.com/conjectures"
-   },
-   {
-    "title": "会社向けの管理・安全機能",
-    "body": "管理者が「うちの会社はClaudeをどう使っている？」とチャットで聞ける「Smart Reports [[mcp|MCP]]」と、Claudeを使ったサービスを作る会社が、お客さんのデータを残さない[[zdr|ゼロデータ保持]]を提供できる仕組みが、どちらもベータ版で始まりました。",
-    "url": "https://claude.com/changelog"
-   }
-  ], "none": ""},
-  "gpt": {"head": "", "items": [], "none": "新しい公式発表なし（12/15の会社のAI利用レポートなどが最新）"},
-  "gem": {"head": "", "items": [], "none": "新しい公式発表なし（12/16の声のAI「Gemini Live Duplex 1」などが最新）"},
-  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（12/8の利用者インタビュー記事が最新）"}
+  "claude": {
+   "head": "表計算とホワイトボードが正式版に",
+   "items": [
+    {
+     "title": "Claude SheetsとWhiteboardsが[[ga|正式版]]に",
+     "body": "「家計簿を作って」と頼むと、自分・友達・Claudeが一緒に書き込める表計算ができる「Sheets」と、みんなで書き込めるホワイトボード「Whiteboards」が正式版に。どちらもClaudeの[[artifact|アーティファクト]]の一種です。動くグラフや文字を作る「Motion」もTeam・Enterpriseプランで正式版になりました。",
+     "url": "https://claude.com/changelog",
+     "rel": {
+      "level": "use",
+      "text": "サークルの会計や予定の表を、友達と一緒に作れる"
+     }
+    },
+    {
+     "title": "ほかのアプリでも声で入力できる「quick write」（[[beta|ベータ版]]）",
+     "body": "Mac・Windows・Linuxで、メモやメールなどどのアプリでも、Claudeに話しかけるとカーソルの位置に文字が打ち込まれる[[dictate|音声入力]]ができます。",
+     "url": "https://claude.com/changelog",
+     "rel": {
+      "level": "use",
+      "text": "パソコン向け。レポートの下書きを声で書ける"
+     }
+    },
+    {
+     "title": "生物学の新発見の候補を公開「Claude Conjectures」",
+     "body": "Claudeのチームが公開データを調べて見つけた、まだ実験で確かめられていない[[conjecture|発見の候補（予想）]]を数百件、誰でも見られる形で公開。[[genome|ゲノム]]やたんぱく質の研究が中心で、確かめる研究者には最大1億ドルの[[grant|研究助成]]を用意しています。",
+     "url": "https://www.anthropic.com/conjectures",
+     "rel": {
+      "level": "read",
+      "text": "研究者向け。知っておくだけでOK"
+     }
+    },
+    {
+     "title": "会社向けの管理・安全機能",
+     "body": "管理者が「うちの会社はClaudeをどう使っている？」とチャットで聞ける「Smart Reports [[mcp|MCP]]」と、Claudeを使ったサービスを作る会社が、お客さんのデータを残さない[[zdr|ゼロデータ保持]]を提供できる仕組みが、どちらもベータ版で始まりました。",
+     "url": "https://claude.com/changelog",
+     "rel": {
+      "level": "part",
+      "text": "会社の管理者とサービスを作る会社向け"
+     }
+    }
+   ],
+   "none": ""
+  },
+  "gpt": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（12/15の会社のAI利用レポートなどが最新）"
+  },
+  "gem": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（12/16の声のAI「Gemini Live Duplex 1」などが最新）"
+  },
+  "manus": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（12/8の利用者インタビュー記事が最新）"
+  }
  },
  "glossary": [
-  {"group": "📓 文化祭の準備でたとえると（Claude Sheets・Whiteboards）", "keys": ["artifact", "ga", "beta"]},
-  {"group": "📱 スマホのキーボードでたとえると（quick write）", "keys": ["dictate"]},
-  {"group": "🔍 自由研究でたとえると（Claude Conjectures）", "keys": ["conjecture", "genome", "grant"]},
-  {"group": "🏢 バイト先の本部でたとえると（会社向け機能）", "keys": ["mcp", "zdr"]}
+  {
+   "group": "📓 文化祭の準備でたとえると（Claude Sheets・Whiteboards）",
+   "keys": [
+    "artifact",
+    "ga",
+    "beta"
+   ]
+  },
+  {
+   "group": "📱 スマホのキーボードでたとえると（quick write）",
+   "keys": [
+    "dictate"
+   ]
+  },
+  {
+   "group": "🔍 自由研究でたとえると（Claude Conjectures）",
+   "keys": [
+    "conjecture",
+    "genome",
+    "grant"
+   ]
+  },
+  {
+   "group": "🏢 バイト先の本部でたとえると（会社向け機能）",
+   "keys": [
+    "mcp",
+    "zdr"
+   ]
+  }
  ],
  "terms": {
   "artifact": {

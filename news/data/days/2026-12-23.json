@@ -22,12 +22,20 @@
     {
      "title": "[[project|プロジェクト]]同士でメッセージ",
      "body": "あるプロジェクトから、自分の別のプロジェクトへメッセージを送れるようになりました。Pro・Max・Ultraプランで[[beta|ベータ版]]として使えます。",
-     "url": "https://claude.com/changelog"
+     "url": "https://claude.com/changelog",
+     "rel": {
+      "level": "part",
+      "text": "有料プラン（Pro・Max・Ultra）なら使える"
+     }
     },
     {
      "title": "途中で止まった長い回答を「続きから」（開発者向け）",
      "body": "[[api|API]]に「[[resume|Resumable Messages]]」がベータ版で登場。長い回答が長さの上限などで止まっても、最初からやり直さず、止まった所から続けられます。",
-     "url": "https://platform.claude.com/docs/en/release-notes/overview"
+     "url": "https://platform.claude.com/docs/en/release-notes/overview",
+     "rel": {
+      "level": "part",
+      "text": "APIでアプリを作る人向け"
+     }
     }
    ],
    "none": ""
@@ -38,22 +46,38 @@
     {
      "title": "金融の仕事向けChatGPTをアップデート",
      "body": "最新モデルGPT-6.3 Astraを搭載し、決算資料の細かい注記まで探せる検索や、条件で会社を絞り込む機能、Excel・Word・PowerPointの[[addin|アドイン]]が加わりました。銀行や投資会社などの[[enterprise|法人向け]]です。",
-     "url": "https://openai.com/index/chatgpt-financial-services-updates/"
+     "url": "https://openai.com/index/chatgpt-financial-services-updates/",
+     "rel": {
+      "level": "part",
+      "text": "銀行・投資会社向け"
+     }
     },
     {
      "title": "[[dots|dots]]が会議のメモ係に",
      "body": "参加者全員の許可があれば、dotsがパソコンの音声から会議を文字に起こし、終わるとメモと「やることリスト」をくれます。会社向けのBusiness・Enterpriseプランで、まずMacアプリから順次始まります。",
-     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+     "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+     "rel": {
+      "level": "part",
+      "text": "会社向けプランだけ。個人プランは対象外"
+     }
     },
     {
      "title": "「[[safety-case|セーフティケース]]」の運用状況を公開",
      "body": "研究や学習を始める前に安全性の説明書を必ず審査する仕組みについて報告。多数の[[agent|AIエージェント]]を同時に動かす研究を一時止めたことや、9〜11月に41回AIの出力を[[pause|一時停止]]したことも明かしました。",
-     "url": "https://openai.com/index/openai-safety-cases-update/"
+     "url": "https://openai.com/index/openai-safety-cases-update/",
+     "rel": {
+      "level": "read",
+      "text": "AIの安全性の話。知っておくだけでOK"
+     }
     },
     {
      "title": "カナダ・トロントにオフィス開設",
      "body": "カナダでの採用や協力を広げるため、トロントに拠点を開くと発表しました。",
-     "url": "https://openai.com/index/opening-an-openai-office-in-canada/"
+     "url": "https://openai.com/index/opening-an-openai-office-in-canada/",
+     "rel": {
+      "level": "read",
+      "text": "会社のニュース。使い方は変わらない"
+     }
     }
    ],
    "none": ""
@@ -64,12 +88,20 @@
     {
      "title": "GMの新しい[[incar|車内アシスタント]]にGemini",
      "body": "自動車大手GMが、Geminiを使った「OnStar AI Assistant」を開発中。話しかけてエアコンの操作や行き先探しができ、[[hybrid|ハイブリッド構成]]なので電波が届かない場所でも会話が続きます。最初の搭載車は2027年型キャデラックLYRIQです。",
-     "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/"
+     "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/",
+     "rel": {
+      "level": "read",
+      "text": "2027年の新車の話。まだ使えない"
+     }
     },
     {
      "title": "AIエージェントを見張る「監視役AI」の評価を公開",
      "body": "Google DeepMindが、AIの行動を実行前にチェックする仕組みの初期評価を発表。[[injection|プロンプトインジェクション]]の成功を、今ある対策と合わせて約3分の1に減らし、社内での作業の約99%は止めずに通せたそうです。",
-     "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/"
+     "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+     "rel": {
+      "level": "read",
+      "text": "AIの安全対策の話。知っておくだけでOK"
+     }
     }
    ],
    "none": ""

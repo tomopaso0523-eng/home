@@ -11,6 +11,9 @@ import json, re, sys
 
 SVCS = ["claude", "gpt", "gem", "manus"]
 ALL = SVCS + ["other"]
+# "俺に関係ある？" label on each item: use=すぐ使える / part=条件つき / read=知っておくだけ
+REL = ["use", "part", "read"]
+REL_FROM = "2026-12-24"  # required from this day on; older days may omit it
 TERM = re.compile(r"\[\[([A-Za-z0-9_-]+)\|([^\]]+?)\]\]")
 
 
@@ -45,6 +48,14 @@ def check(day):
         for i, it in enumerate(items):
             need(it.get("body"), f"services.{k}.items[{i}].body is missing")
             need(str(it.get("url", "")).startswith("http"), f"services.{k}.items[{i}].url must be the official page URL")
+            rel = it.get("rel")
+            if rel is None:
+                need(str(day.get("date", "")) < REL_FROM, f"services.{k}.items[{i}].rel (俺に関係ある？) is missing")
+            else:
+                ok = isinstance(rel, dict)
+                need(ok and rel.get("level") in REL, f"services.{k}.items[{i}].rel.level must be one of {REL}")
+                need(ok and rel.get("text"), f"services.{k}.items[{i}].rel.text is missing")
+                need(not ok or len(str(rel.get("text", ""))) <= 40, f"services.{k}.items[{i}].rel.text must be 40 characters or less")
             for f in ("title", "body"):
                 for key, _ in TERM.findall(it.get(f, "") or ""):
                     used.add(key)

@@ -2,30 +2,73 @@
  "date": "2026-12-20",
  "period": "12/19朝〜12/20朝（日本時間）・公式発表のみ（米国の金曜夜〜土曜）",
  "highlights": [
-  {"svc": "claude", "text": "Anthropicが、次のOpusモデルでは「AIの基礎の作り方（事前学習）」の研究をClaudeに手伝わせないと発表。AIの進歩が速くなりすぎるのを防ぐためです。"},
-  {"svc": "gpt", "text": "OpenAIが、Codexが研究で下した判断を人間の研究者がどれだけ把握できているかを測った研究を公開。"}
+  {
+   "svc": "claude",
+   "text": "Anthropicが、次のOpusモデルでは「AIの基礎の作り方（事前学習）」の研究をClaudeに手伝わせないと発表。AIの進歩が速くなりすぎるのを防ぐためです。"
+  },
+  {
+   "svc": "gpt",
+   "text": "OpenAIが、Codexが研究で下した判断を人間の研究者がどれだけ把握できているかを測った研究を公開。"
+  }
  ],
  "services": {
-  "claude": {"head": "次のOpusでAI作りの研究の一部をブロック", "items": [
-   {
-    "title": "AI研究への安全策を拡大",
-    "body": "次の[[opus|Opus]]モデルから、AIの土台を作る[[pretrain|事前学習]]の研究（学習データ・モデルの設計など）を手伝う依頼は断るように。アプリでは止められた作業が自動で前の世代のClaudeに切り替わります。AIの性能を一気に上げる[[multiplier|計算の倍率]]が広まりすぎるのを防ぐのがねらいで、金融や不正対策などAI作り以外の作業は対象外です（12/18付・米国時間の発表）。",
-    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
-   }
-  ], "none": ""},
-  "gpt": {"head": "AIに任せた研究を人がどこまで把握できるかを調査", "items": [
-   {
-    "title": "研究「人間がAIの判断を見守れているか」",
-    "body": "社内で[[agent|エージェント]]のCodexが研究の進め方を決める回数は4月から11月で16倍に。一方で研究者が重要な判断を正しく把握できていたのは約半分で、AIを[[oversight|人が見守る仕組み]]にはまだ研究が必要だとしています（12/18付・米国時間）。",
-    "url": "https://openai.com/index/human-oversight-of-ai-research/"
-   }
-  ], "none": ""},
-  "gem": {"head": "", "items": [], "none": "新しい公式発表なし（12/18のHeliumなどは前日分に掲載）"},
-  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（12/8の利用者インタビュー記事が最新）"}
+  "claude": {
+   "head": "次のOpusでAI作りの研究の一部をブロック",
+   "items": [
+    {
+     "title": "AI研究への安全策を拡大",
+     "body": "次の[[opus|Opus]]モデルから、AIの土台を作る[[pretrain|事前学習]]の研究（学習データ・モデルの設計など）を手伝う依頼は断るように。アプリでは止められた作業が自動で前の世代のClaudeに切り替わります。AIの性能を一気に上げる[[multiplier|計算の倍率]]が広まりすぎるのを防ぐのがねらいで、金融や不正対策などAI作り以外の作業は対象外です（12/18付・米国時間の発表）。",
+     "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+     "rel": {
+      "level": "read",
+      "text": "AIそのものを作る研究の話。普段の使い方は変わらない"
+     }
+    }
+   ],
+   "none": ""
+  },
+  "gpt": {
+   "head": "AIに任せた研究を人がどこまで把握できるかを調査",
+   "items": [
+    {
+     "title": "研究「人間がAIの判断を見守れているか」",
+     "body": "社内で[[agent|エージェント]]のCodexが研究の進め方を決める回数は4月から11月で16倍に。一方で研究者が重要な判断を正しく把握できていたのは約半分で、AIを[[oversight|人が見守る仕組み]]にはまだ研究が必要だとしています（12/18付・米国時間）。",
+     "url": "https://openai.com/index/human-oversight-of-ai-research/",
+     "rel": {
+      "level": "read",
+      "text": "AIに任せきりにしない、という話のネタに"
+     }
+    }
+   ],
+   "none": ""
+  },
+  "gem": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（12/18のHeliumなどは前日分に掲載）"
+  },
+  "manus": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（12/8の利用者インタビュー記事が最新）"
+  }
  },
  "glossary": [
-  {"group": "🍳 料理人の修行でたとえると（Claude）", "keys": ["opus", "pretrain", "multiplier"]},
-  {"group": "🧪 部活の後輩に実験を任せるでたとえると（ChatGPT）", "keys": ["agent", "oversight"]}
+  {
+   "group": "🍳 料理人の修行でたとえると（Claude）",
+   "keys": [
+    "opus",
+    "pretrain",
+    "multiplier"
+   ]
+  },
+  {
+   "group": "🧪 部活の後輩に実験を任せるでたとえると（ChatGPT）",
+   "keys": [
+    "agent",
+    "oversight"
+   ]
+  }
  ],
  "terms": {
   "opus": {

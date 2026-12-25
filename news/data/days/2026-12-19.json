@@ -2,48 +2,117 @@
  "date": "2026-12-19",
  "period": "12/18朝〜12/19朝（日本時間）・公式発表のみ",
  "highlights": [
-  {"svc": "gpt", "text": "OpenAIが新しい声のAI「GPT-Live-1.2」を公開。ChatGPTが話を聞きながら、カメラやスマホ画面も同時に見て会話できるように（有料プランのiPhone・Android）。"},
-  {"svc": "gem", "text": "Googleが速くて効率のいい新AI「Gemini Helium」を公開。1か月前のHydrogenと同じ賢さを、出力の量を4割以上減らして出せます。"},
-  {"svc": "claude", "text": "Claudeにブラウザ作業を頼むとき、一度保存したログインで次から自動でサインインできるように（ベータ版）。"}
+  {
+   "svc": "gpt",
+   "text": "OpenAIが新しい声のAI「GPT-Live-1.2」を公開。ChatGPTが話を聞きながら、カメラやスマホ画面も同時に見て会話できるように（有料プランのiPhone・Android）。"
+  },
+  {
+   "svc": "gem",
+   "text": "Googleが速くて効率のいい新AI「Gemini Helium」を公開。1か月前のHydrogenと同じ賢さを、出力の量を4割以上減らして出せます。"
+  },
+  {
+   "svc": "claude",
+   "text": "Claudeにブラウザ作業を頼むとき、一度保存したログインで次から自動でサインインできるように（ベータ版）。"
+  }
  ],
  "services": {
-  "claude": {"head": "ブラウザ作業でログインを保存できるように", "items": [
-   {
-    "title": "ブラウザ作業のログイン保存と、安全な入力欄",
-    "body": "Claudeの[[cbrowser|クラウドブラウザ]]に一度ログインを保存すると、次からはそのサイトに自分でサインインできるように（[[beta|ベータ版]]）。作業中のPINやAPIキーは、チャットではなく専用の安全な入力欄で渡せます。Teamプランでは、許可すればClaudeが[[2fa|2段階認証]]のコードを探して入力してくれます。",
-    "url": "https://claude.com/changelog"
-   },
-   {
-    "title": "会社向け：社内のつなぎ役とお金の見える化",
-    "body": "会社のパソコンでClaude Codeを動かすとき、社内サービスの合言葉を渡さずに使える「Agent [[proxy|Proxy]]」がベータ版に。対象の大企業プランでは、プロジェクトやチャットに部署コードなどのタグを付けて費用を集計できる機能が[[ga|正式版]]になりました。",
-    "url": "https://claude.com/changelog"
-   }
-  ], "none": ""},
-  "gpt": {"head": "見ながら話せる声のAI「GPT-Live-1.2」", "items": [
-   {
-    "title": "声のAI「GPT-Live-1.2」",
-    "body": "新しい[[voicemodel|音声モデル]]が、聞く・話す・見るを同時にこなす[[duplex|全二重]]のビデオに対応。有料プラン（Plus・Pro・Business・Enterprise）のiPhone・Android版で、カメラや画面を見せながら話せます。無料・Goプランは軽量版「Quip」が標準に。開発者向け[[api|API]]でも使えます。",
-    "url": "https://openai.com/index/introducing-gpt-live-1-2/"
-   },
-   {
-    "title": "マーケティング向け「ChatGPT for Marketing」",
-    "body": "ブランドの決まりや過去の広告を覚えさせ、調査・企画・メールや広告作りまで手伝う[[plugin|プラグイン]]が登場。Canva・Figma・Notionなどともつながります（使えるかはプランや地域による）。",
-    "url": "https://openai.com/index/market-beyond-your-means/"
-   }
-  ], "none": ""},
-  "gem": {"head": "速くて効率的な新AI「Gemini Helium」", "items": [
-   {
-    "title": "新AI「Gemini Helium」が正式公開",
-    "body": "前のHydrogenと同じ賢さを、出力する[[token|トークン]]を4割以上減らして出せる新モデル。[[ctx|コンテキストウィンドウ]]は約100万トークンで、答える前にどれだけ考えるかを決める[[thinking|思考レベル]]に「最小」が加わりました。AI Studio・APIで正式版として使え、Google公式Xでは「今日から世界中に順次」としています。",
-    "url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium"
-   }
-  ], "none": ""},
-  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（12/8の利用者インタビュー記事が最新）"}
+  "claude": {
+   "head": "ブラウザ作業でログインを保存できるように",
+   "items": [
+    {
+     "title": "ブラウザ作業のログイン保存と、安全な入力欄",
+     "body": "Claudeの[[cbrowser|クラウドブラウザ]]に一度ログインを保存すると、次からはそのサイトに自分でサインインできるように（[[beta|ベータ版]]）。作業中のPINやAPIキーは、チャットではなく専用の安全な入力欄で渡せます。Teamプランでは、許可すればClaudeが[[2fa|2段階認証]]のコードを探して入力してくれます。",
+     "url": "https://claude.com/changelog",
+     "rel": {
+      "level": "use",
+      "text": "Claudeにブラウザ作業を任せる人は、毎回のログインが減る"
+     }
+    },
+    {
+     "title": "会社向け：社内のつなぎ役とお金の見える化",
+     "body": "会社のパソコンでClaude Codeを動かすとき、社内サービスの合言葉を渡さずに使える「Agent [[proxy|Proxy]]」がベータ版に。対象の大企業プランでは、プロジェクトやチャットに部署コードなどのタグを付けて費用を集計できる機能が[[ga|正式版]]になりました。",
+     "url": "https://claude.com/changelog",
+     "rel": {
+      "level": "part",
+      "text": "会社・大企業プラン向け"
+     }
+    }
+   ],
+   "none": ""
+  },
+  "gpt": {
+   "head": "見ながら話せる声のAI「GPT-Live-1.2」",
+   "items": [
+    {
+     "title": "声のAI「GPT-Live-1.2」",
+     "body": "新しい[[voicemodel|音声モデル]]が、聞く・話す・見るを同時にこなす[[duplex|全二重]]のビデオに対応。有料プラン（Plus・Pro・Business・Enterprise）のiPhone・Android版で、カメラや画面を見せながら話せます。無料・Goプランは軽量版「Quip」が標準に。開発者向け[[api|API]]でも使えます。",
+     "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+     "rel": {
+      "level": "part",
+      "text": "カメラや画面を見せて話せるのは有料プランだけ"
+     }
+    },
+    {
+     "title": "マーケティング向け「ChatGPT for Marketing」",
+     "body": "ブランドの決まりや過去の広告を覚えさせ、調査・企画・メールや広告作りまで手伝う[[plugin|プラグイン]]が登場。Canva・Figma・Notionなどともつながります（使えるかはプランや地域による）。",
+     "url": "https://openai.com/index/market-beyond-your-means/",
+     "rel": {
+      "level": "part",
+      "text": "広告やブランドの仕事向け。プランと地域による"
+     }
+    }
+   ],
+   "none": ""
+  },
+  "gem": {
+   "head": "速くて効率的な新AI「Gemini Helium」",
+   "items": [
+    {
+     "title": "新AI「Gemini Helium」が正式公開",
+     "body": "前のHydrogenと同じ賢さを、出力する[[token|トークン]]を4割以上減らして出せる新モデル。[[ctx|コンテキストウィンドウ]]は約100万トークンで、答える前にどれだけ考えるかを決める[[thinking|思考レベル]]に「最小」が加わりました。AI Studio・APIで正式版として使え、Google公式Xでは「今日から世界中に順次」としています。",
+     "url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium",
+     "rel": {
+      "level": "use",
+      "text": "アプリ作りに。AI StudioとAPIで使える"
+     }
+    }
+   ],
+   "none": ""
+  },
+  "manus": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（12/8の利用者インタビュー記事が最新）"
+  }
  },
  "glossary": [
-  {"group": "🛍 お使いを代わりに頼むでたとえると（Claude）", "keys": ["cbrowser", "2fa", "proxy", "beta", "ga"]},
-  {"group": "📞 ビデオ通話でたとえると（ChatGPT）", "keys": ["voicemodel", "duplex", "api", "plugin"]},
-  {"group": "📝 テストの答案でたとえると（Gemini Helium）", "keys": ["token", "ctx", "thinking"]}
+  {
+   "group": "🛍 お使いを代わりに頼むでたとえると（Claude）",
+   "keys": [
+    "cbrowser",
+    "2fa",
+    "proxy",
+    "beta",
+    "ga"
+   ]
+  },
+  {
+   "group": "📞 ビデオ通話でたとえると（ChatGPT）",
+   "keys": [
+    "voicemodel",
+    "duplex",
+    "api",
+    "plugin"
+   ]
+  },
+  {
+   "group": "📝 テストの答案でたとえると（Gemini Helium）",
+   "keys": [
+    "token",
+    "ctx",
+    "thinking"
+   ]
+  }
  ],
  "terms": {
   "cbrowser": {

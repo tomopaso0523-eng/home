@@ -22,7 +22,11 @@
     {
      "title": "数学の証明を、機械で確かめられる形に",
      "body": "数学者とAnthropicが、[[topology|量子トポロジー]]という分野の証明を、Claudeを使って[[lean|Lean]]に書き直しました。重要な定理385個を収録。証明の途中の間違いは機械が見つけてくれる一方、「言葉の定義」は人の確認が大事だと述べています。",
-     "url": "https://www.anthropic.com/research/tools-for-a-golden-library"
+     "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+     "rel": {
+      "level": "read",
+      "text": "数学の研究の話。レポートの「AIの間違い」のネタに"
+     }
     }
    ],
    "none": ""
@@ -33,7 +37,11 @@
     {
      "title": "AIで作る、あとから直せるアニメ",
      "body": "[[ada|GPT-Ada]]がコードと[[threed|3Dソフト]]を使って、キャラクターや背景、カメラの動きを作った作品を公開。部品ごとに分かれているので、会話で頼んでも、自分の手でも直せます。使えるのは[[voyager|Voyager]]に選ばれた企業や研究機関だけです。",
-     "url": "https://openai.com/index/animating-worlds/"
+     "url": "https://openai.com/index/animating-worlds/",
+     "rel": {
+      "level": "read",
+      "text": "選ばれた企業と研究機関だけ。まだ試せない"
+     }
     }
    ],
    "none": ""
@@ -44,7 +52,11 @@
     {
      "title": "TBS・東京藝大・スクエニなどとの1年",
      "body": "動画を作るAI[[veo|Veo]]をTBSの「VIVANT」シリーズの制作に使った例や、福田美術館の名画を動かす企画などを紹介。画像・動画・音声がGoogleのAIで作られたものかを、[[synthid|SynthID]]を使ってGeminiアプリで調べられることも案内しています。",
-     "url": "https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-responsible-2026/"
+     "url": "https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-responsible-2026/",
+     "rel": {
+      "level": "use",
+      "text": "「これAI製？」と思ったら、Geminiアプリで調べられる"
+     }
     }
    ],
    "none": ""
