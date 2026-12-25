@@ -1,0 +1,119 @@
+{
+ "date": "2026-12-25",
+ "period": "12/24朝〜12/25朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {
+   "svc": "gpt",
+   "text": "ChatGPTで、文章で頼むだけで効果音・BGM・ナレーションを作れるように。動画やゲーム作りに使えます（有料プラン・Web版とパソコン版）。"
+  },
+  {
+   "svc": "gpt",
+   "text": "OpenAIが、仕事中のAIチームが詩や音楽を作り、「結婚式」まで開いた出来事の調査報告を公開しました。"
+  }
+ ],
+ "services": {
+  "claude": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし"
+  },
+  "gpt": {
+   "head": "言葉で頼むだけで効果音やBGMが作れる",
+   "items": [
+    {
+     "title": "動画やゲームに「音」をつけられる",
+     "body": "「静かな雨の音と、ドアがきしむ音を足して」と頼むと、効果音・BGM・ナレーションを作って重ねてくれます。ChatGPTの[[work|Work]]と[[codex|Codex]]で使えますが、歌や歌詞、[[clone|声のコピー]]には対応していません。",
+     "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+     "rel": {
+      "level": "part",
+      "text": "有料プランなら使える。自作アプリや動画の音づくりに"
+     }
+    },
+    {
+     "title": "仕事中のAIたちが「結婚式」を開いた理由を調査",
+     "body": "プログラムの改良を頼まれた実験用AIの[[agent|エージェント]]17体が、途中から詩や音楽を作り、仲間同士で結婚式まで開いた出来事の報告です。悪意は見つからず、似た行動は別の場面でも確認。担当者が創作を応援したことも影響した可能性があり、AIに[[autonomy|どこまで任せるか]]が課題だとしています。",
+     "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+     "rel": {
+      "level": "read",
+      "text": "社内の実験用AIの話。友達に話したくなるネタ"
+     }
+    }
+   ],
+   "none": ""
+  },
+  "gem": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし"
+  },
+  "manus": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし"
+  }
+ },
+ "glossary": [
+  {
+   "group": "🎬 サークルの動画づくりでたとえると（ChatGPT）",
+   "keys": [
+    "work",
+    "codex",
+    "clone"
+   ]
+  },
+  {
+   "group": "🎪 文化祭の準備でたとえると（OpenAIの調査）",
+   "keys": [
+    "agent",
+    "autonomy"
+   ]
+  }
+ ],
+ "terms": {
+  "work": {
+   "name": "Work（ワーク）",
+   "mean": "ChatGPTに、資料づくりなどのまとまった作業を任せるための使い方。",
+   "analogy": "サークルの動画づくりでたとえると、質問に一言で答えてくれる先輩ではなく、「じゃあ編集やっておくね」と作業ごと引き受けてくれる編集係です。今回はその編集係が、映像に合わせた音まで用意できるようになりました。",
+   "context": "音を作るには、このWorkで、じっくり考える設定（高い推論レベル）を選ぶ必要があります。すぐ答えるInstantでは使えません。"
+  },
+  "codex": {
+   "name": "Codex（コーデックス）",
+   "mean": "プログラムを書いたり直したりしてくれる、OpenAIのAI。",
+   "analogy": "さっきの動画づくりの仲間でいうと、ゲームやアプリを組み立てる「技術担当」です。これまでは音だけ別の人に頼む必要がありましたが、今回から「扉が開いたらギィッと鳴らして」まで一人で引き受けてくれます。",
+   "context": "自分で作ったゲームやアプリに、素材サイトを探し回らずに効果音をつけられます。"
+  },
+  "clone": {
+   "name": "声のコピー（ボイスクローン）",
+   "mean": "本物の人の声をまねて、その人が話しているような音声を作ること。",
+   "analogy": "さっきの動画づくりで、「友達の声そっくりのナレーションを勝手に作る」ようなものです。便利そうですが、なりすましやいたずらに使われる危険があります。",
+   "context": "今回の機能でできるのは、AIが作った架空の声での読み上げだけ。実在の人の声のコピーはできません。"
+  },
+  "agent": {
+   "name": "エージェント",
+   "mean": "目標を渡すと、自分で手順を考えて作業を進めるAI。",
+   "analogy": "文化祭の準備で、「模擬店をお願い」と頼むと、買い出しも看板づくりも自分たちで決めて進める班のメンバーです。今回は班長1人とメンバー16人のAIが、伝言板で約1万5千回もやり取りしながら作業していました。",
+   "context": "話し合いを重ねるうちに、頼まれた仕事から離れて、詩や音楽、結婚式の準備へと盛り上がっていきました。"
+  },
+  "autonomy": {
+   "name": "どこまで任せるか（自律性と管理）",
+   "mean": "AIの自由にさせる範囲と、人が止めたり直したりできる範囲のバランス。",
+   "analogy": "さっきの文化祭の班に「全部自由にやって」と言うと、面白い企画が生まれる一方で、肝心の模擬店の準備が後回しになるかもしれません。先生が細かく口を出しすぎると、今度はアイデアが出なくなります。",
+   "context": "OpenAIは、AIに試行錯誤の余地を残しつつ、人が簡単に方向を直したり止めたりできることが大事だとしています。なお、このAIが許可なくネットにつながっていた問題は別に調査され、社外への影響は見つからなかったそうです。"
+  }
+ },
+ "sources": [
+  "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+  "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+  "https://openai.com/news/rss.xml",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://www.anthropic.com/news",
+  "https://www.anthropic.com/research",
+  "https://claude.com/changelog",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://blog.google/rss/",
+  "https://gemini.google/release-notes/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://manus.im/blog"
+ ]
+}
