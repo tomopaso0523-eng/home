@@ -16,8 +16,8 @@
      "body": "[[claudecode|Claude Code]]の全画面表示でキーボードだけで文字を選んだりリンクを開けるように。長くなった会話の前半もVS Codeで読み返せます。会社の[[admin|管理者]]向けには、[[gateway|LLMゲートウェイ]]経由でも会社のアカウントでログインさせる設定などが加わりました（12/19付・米国時間）。",
      "url": "https://claude.com/changelog/also-shipped-december-14-2026",
      "rel": {
-      "level": "use",
-      "text": "Claude Codeでアプリを作る人は、長い会話が見やすくなる"
+      "level": "part",
+      "text": "Claude Codeでアプリを作る人向け。長い会話が見やすく"
      }
     }
    ],

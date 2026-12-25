@@ -24,8 +24,8 @@
      "body": "Claudeの[[cbrowser|クラウドブラウザ]]に一度ログインを保存すると、次からはそのサイトに自分でサインインできるように（[[beta|ベータ版]]）。作業中のPINやAPIキーは、チャットではなく専用の安全な入力欄で渡せます。Teamプランでは、許可すればClaudeが[[2fa|2段階認証]]のコードを探して入力してくれます。",
      "url": "https://claude.com/changelog",
      "rel": {
-      "level": "use",
-      "text": "Claudeにブラウザ作業を任せる人は、毎回のログインが減る"
+      "level": "part",
+      "text": "ログイン保存はアメリカの有料プランだけ。日本はまだ"
      }
     },
     {
@@ -72,8 +72,8 @@
      "body": "前のHydrogenと同じ賢さを、出力する[[token|トークン]]を4割以上減らして出せる新モデル。[[ctx|コンテキストウィンドウ]]は約100万トークンで、答える前にどれだけ考えるかを決める[[thinking|思考レベル]]に「最小」が加わりました。AI Studio・APIで正式版として使え、Google公式Xでは「今日から世界中に順次」としています。",
      "url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium",
      "rel": {
-      "level": "use",
-      "text": "アプリ作りに。AI StudioとAPIで使える"
+      "level": "part",
+      "text": "AI StudioやAPIでアプリを作る人向け"
      }
     }
    ],
