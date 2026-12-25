@@ -1,6 +1,11 @@
 {
  "days": [
   {
+   "date": "2026-12-26",
+   "highlight": "クリスマスにあたり、Claude・ChatGPT・Gemini・Manusとも新しい公式発表はありませんでした。",
+   "total": 0
+  },
+  {
    "date": "2026-12-25",
    "highlight": "ChatGPTで、文章で頼むだけで効果音・BGM・ナレーションを作れるように。動画やゲーム作りに使えます（有料プラン・Web版とパソコン版）。",
    "total": 2

@@ -1,0 +1,48 @@
+{
+ "date": "2026-12-26",
+ "period": "12/25朝〜12/26朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {
+   "svc": "",
+   "text": "クリスマスにあたり、Claude・ChatGPT・Gemini・Manusとも新しい公式発表はありませんでした。"
+  }
+ ],
+ "services": {
+  "claude": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（更新履歴の最新は12/22）"
+  },
+  "gpt": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（リリースノートの最新は12/23）"
+  },
+  "gem": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（Google公式ブログの最新は12/23）"
+  },
+  "manus": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（ブログの最新は12/8）"
+  }
+ },
+ "glossary": [],
+ "terms": {},
+ "sources": [
+  "https://claude.com/changelog",
+  "https://www.anthropic.com/news",
+  "https://www.anthropic.com/research",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/news/rss.xml",
+  "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://blog.google/rss/",
+  "https://gemini.google/release-notes/",
+  "https://aistudio.google.com/docs/changelog",
+  "https://workspaceupdates.googleblog.com/",
+  "https://manus.im/blog"
+ ]
+}
