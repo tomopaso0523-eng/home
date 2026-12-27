@@ -1,0 +1,174 @@
+{
+ "date": "2026-12-04",
+ "period": "12/3朝〜12/4朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "gem", "text": "Google Labsが、話しかけるだけで2D・3Dゲームを作れる実験ツール「Pillowfort」を公開。日本でも先行して使えます（18歳以上）。"},
+  {"svc": "claude", "text": "研究向けの「Claude Science」が、別アプリではなくいつものClaude（Web・デスクトップ）の中で使えるように（ベータ版）。"}
+ ],
+ "services": {
+  "claude": {"head": "Claude ScienceがClaudeの中へ", "items": [
+   {
+    "title": "[[csci|Claude Science]]がClaudeの中へ",
+    "body": "研究向けの機能「Claude Science」の[[beta|ベータ版]]が、WebとデスクトップのClaudeの中で順番に使えるように。これまでの単独アプリからは使えなくなります。",
+    "url": "https://claude.com/changelog"
+   },
+   {
+    "title": "会社がスマホアプリの利用を管理できるように",
+    "body": "[[teament|Team・Enterprise]]プランの管理者が、メンバーのClaudeスマホアプリ利用を制限したり、止めたりできるようになりました。",
+    "url": "https://claude.com/changelog"
+   },
+   {
+    "title": "開発者向け：[[terraform|Terraform]]に対応",
+    "body": "Claudeの開発者向けサービスの設定（作業スペースやエージェントなど）を、[[iac|コードで管理]]できるTerraform用の部品が[[beta|ベータ版]]で登場しました。",
+    "url": "https://platform.claude.com/docs/en/release-notes/overview"
+   }
+  ], "none": ""},
+  "gpt": {"head": "AIの「ちゃんとしてるか」の測り方を公開", "items": [
+   {
+    "title": "[[alignment|アライメント]]の測り方を公開",
+    "body": "OpenAIが、AIが人の意図どおりに安全に動くかを確かめる3つの方法（決まった[[eval|評価テスト]]、学習中や社内利用の見張り、わざと弱点を探す監査）を説明する記事を公開しました。",
+    "url": "https://openai.com/index/how-we-measure-alignment/"
+   },
+   {
+    "title": "開発者向け：異常を知らせる「Health alerts」",
+    "body": "OpenAIの[[api|API]]を使う開発者が、エラーの増加などが決めた基準を超えたときに通知を受け取れるようになりました。",
+    "url": "https://developers.openai.com/api/docs/changelog"
+   }
+  ], "none": ""},
+  "gem": {"head": "ゲームを作れる「Pillowfort」が日本でも", "items": [
+   {
+    "title": "ゲーム作りツール「Pillowfort」",
+    "body": "Google Labsが、アイデアや手描きのスケッチから2D・3Dのゲームを作り、遊びながら直せる実験ツールを公開。Gemini 4で動き、日本・米国・インドなどで先行公開（18歳以上）。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/"
+   },
+   {
+    "title": "Google Meetで「動画のまとめ」",
+    "body": "録画とAIメモをオンにした会議で、要点と場面の切り抜きをAIのナレーション付きで短い動画にまとめてくれるように。まず英語の会議、AI Pro・Ultraや一部の会社向けプランで順次。",
+    "url": "http://workspaceupdates.googleblog.com/2026/12/catch-up-on-missed-meetings-with-video-recaps-in-Google-Meet.html"
+   },
+   {
+    "title": "開発者向け：会話の途中でルール変更",
+    "body": "Gemini APIで、会話の途中から[[sysinst|システム指示]]や使える道具を変えられるように。それまでの[[cache|キャッシュ]]が無駄にならないので、安く速く済みます（プレビュー版）。",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+   },
+   {
+    "title": "医療向けAI「MedGemma 2」",
+    "body": "医療アプリを作る開発者向けの[[openmodel|オープンモデル]]。小さい版はスマホやノートPCで[[ondevice|ネットなしでも動く]]ので、通信が弱い場所の診療にも使えます（医師の確認が前提）。",
+    "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+   }
+  ], "none": ""},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（11/20のゲーム作りガイド記事が最新）"},
+  "other": {"head": "", "items": [
+   {
+    "title": "大手8社が[[pqc|耐量子暗号]]への移行を支持",
+    "body": "Anthropic・OpenAI・Google・Apple・Microsoftなど8社が、未来の量子コンピューターでも破られにくい暗号へ早めに切り替えようという米政府の方針を支持する共同声明を出しました。",
+    "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/"
+   }
+  ], "none": ""}
+ },
+ "glossary": [
+  {"group": "🏫 学校の図書室でたとえると（Claude）", "keys": ["csci", "beta", "teament"]},
+  {"group": "🍳 料理のレシピでたとえると（Claudeの開発者向け）", "keys": ["terraform", "iac"]},
+  {"group": "🚗 運転免許の試験でたとえると（OpenAI）", "keys": ["alignment", "eval", "api"]},
+  {"group": "🏪 バイトのマニュアルでたとえると（Gemini API）", "keys": ["sysinst", "cache"]},
+  {"group": "🩺 往診のお医者さんでたとえると（MedGemma 2）", "keys": ["openmodel", "ondevice"]},
+  {"group": "🔐 家のカギでたとえると（その他）", "keys": ["pqc"]}
+ ],
+ "terms": {
+  "csci": {
+   "name": "Claude Science（クロード サイエンス）",
+   "mean": "論文を調べたりデータを分析したりと、科学の研究を手伝うためのClaudeの機能。",
+   "analogy": "学校でいうと、ふだんの教室（いつものClaude）とは別の建物にあった「理科の実験室」のようなものです。今回、その実験室が教室の中に引っ越してきて、わざわざ別の建物まで行かなくても、いつもの席から実験道具が使えるようになりました。",
+   "context": "これまでは別アプリでしたが、WebとデスクトップのいつものClaudeの中で使えるように順番に切り替わっています。別アプリのほうは使えなくなります。"
+  },
+  "beta": {
+   "name": "ベータ版",
+   "mean": "ほぼ完成しているけれど、まだ試験中のバージョン。",
+   "analogy": "さっきの実験室でいうと、「引っ越したばかりで、まだ棚の配置を調整中」の状態です。もう使えるけれど、置き場所が変わったり、ちょっとした不具合があったりするかもしれません。",
+   "context": "Claudeの中に入ったClaude Scienceも、開発者向けのTerraform対応も、まだこのお試し段階です。"
+  },
+  "teament": {
+   "name": "Team・Enterpriseプラン",
+   "mean": "会社やチームでまとめてClaudeを契約するための、組織向けの料金プラン。",
+   "analogy": "学校でいうと、生徒が個人で買う参考書ではなく、「学校が全員分まとめて契約しているタブレット」のようなものです。学校（管理者）が「授業中はこのアプリ禁止」と決められるのと同じで、会社がメンバーの使い方にルールを設定できます。",
+   "context": "このプランの管理者が、メンバーのスマホでのClaude利用を制限したり止めたりできるようになりました。会社の情報を守りたい職場で役立ちます。"
+  },
+  "terraform": {
+   "name": "Terraform（テラフォーム）",
+   "mean": "サーバーやサービスの設定を、文章（コード）で書いて自動でそろえてくれる、開発者に人気の道具。",
+   "analogy": "料理でたとえると、毎回その場の勘で味付けするのではなく、「レシピ通りに作ってくれる自動調理器」です。レシピ（設定ファイル）を渡せば、何度作っても同じ味（同じ設定）になります。",
+   "context": "Claudeの開発者向けサービスの作業スペースやエージェントなどの設定を、Terraformで管理できるようになりました（ベータ版）。"
+  },
+  "iac": {
+   "name": "コードで管理（Infrastructure as Code）",
+   "mean": "画面で1つずつクリックして設定する代わりに、設定内容を文章にして保存・管理するやり方。",
+   "analogy": "さっきの料理でいうと、「おばあちゃんの味」を頭の中だけでなく、レシピノートに書き残しておくことです。書いてあれば誰でも同じ料理を作れるし、「先月から砂糖を減らした」のような変更の記録も残ります。",
+   "context": "チームで開発するとき、Claude関係の設定をレシピのように書き残せるので、ミスや作業の手間が減ります。"
+  },
+  "alignment": {
+   "name": "アライメント",
+   "mean": "AIが、人の意図や守るべきルールに沿って、安全に正しくふるまうようにすること。",
+   "analogy": "運転免許でたとえると、「車を上手に動かせるか」ではなく「交通ルールを守って、人を危険な目にあわせない運転ができるか」です。どんなに運転がうまくても、信号無視をするなら免許はあげられませんよね。",
+   "context": "OpenAIは「アライメントは測れないと進歩したと言えない」として、AIがルールを守っているかを確かめる方法を説明しました。"
+  },
+  "eval": {
+   "name": "評価テスト（eval）",
+   "mean": "AIの能力やふるまいを確かめるために、決まった問題を解かせて点数をつけるテスト。",
+   "analogy": "さっきの運転免許でいうと「教習所の検定」です。ただ、検定中だけ慎重に運転して、ふだんは雑になる人もいますよね。AIにも「これはテストだ」と気づくとふるまいが変わる場合があり、テストだけでは足りないことがあります。",
+   "context": "OpenAIは、こうしたテストに加えて、実際の利用での見張りや、わざと弱点を探す監査も組み合わせて確かめていると説明しています。"
+  },
+  "api": {
+   "name": "API（エーピーアイ）",
+   "mean": "ほかのアプリやサービスが、AIの機能を呼び出して使うための窓口。",
+   "analogy": "さっきの運転でたとえるなら、AIは「エンジン」、APIは「エンジンにつなぐ配線」です。いろんな会社がこの配線を使って、自分たちの車（アプリ）にOpenAIのエンジンを積んでいます。",
+   "context": "新しい「Health alerts」で、APIを使う開発者は、エラーが急に増えたなどの異常をすぐ通知で知れるようになりました。"
+  },
+  "sysinst": {
+   "name": "システム指示",
+   "mean": "AIに最初に渡しておく「あなたはこういう役で、このルールを守ってね」という基本の指示。",
+   "analogy": "バイトでいうと、シフトに入る前に渡される「店のマニュアル」です。お客さん（ユーザー）に何を言われても、マニュアルのルールが優先されます。",
+   "context": "これまでは会話の途中でマニュアルを書き換えにくかったのですが、今回から途中で「ここからは見るだけで、変更はしないで」のようにルールや使える道具を差し替えられるようになりました。"
+  },
+  "cache": {
+   "name": "キャッシュ",
+   "mean": "一度読んだり計算したりした内容を一時的に覚えておき、次から使い回す仕組み。",
+   "analogy": "さっきのバイトでいうと、一度読んだマニュアルの中身を覚えておくことです。マニュアルが1ページ変わるたびに最初から全部読み直していたら時間がかかりますよね。変わったページだけ読めば、すぐ仕事に戻れます。",
+   "context": "会話の途中で指示を変えても、それまでの会話のキャッシュは無駄にならないので、AIが全部を読み直さずに済み、料金も待ち時間も節約できます。"
+  },
+  "openmodel": {
+   "name": "オープンモデル",
+   "mean": "中身（AIの本体データ）が公開されていて、誰でもダウンロードして自分の機械で動かせるAI。",
+   "analogy": "お医者さんでたとえると、病院の中でしか使えない検査機械ではなく、「持ち運べる診察かばん」を配るようなものです。受け取った人が、自分の現場に合わせて中身を使いこなせます。",
+   "context": "MedGemma 2は医療アプリを作る開発者向けに公開され、病院や研究機関が自分たちの環境で使ったり、合わせて調整したりできます。"
+  },
+  "ondevice": {
+   "name": "オフラインで動く（オンデバイス）",
+   "mean": "インターネット上のサーバーにつながず、スマホやパソコンの中だけでAIを動かすこと。",
+   "analogy": "さっきの診察かばんでいうと、病院に電話して聞かなくても、かばんの中の道具だけで往診先で診察できる状態です。電波が届かない山奥の村でも使えます。",
+   "context": "MedGemma 2の小さい版はスマホやノートPCで動くので、通信が弱い地域の診療所などでも、データを外に送らずに使えます（最終判断は医師）。"
+  },
+  "pqc": {
+   "name": "耐量子暗号（ポスト量子暗号）",
+   "mean": "将来の超高性能な「量子コンピューター」でも破られにくいように作られた、新しい暗号のしくみ。",
+   "analogy": "家のカギでたとえると、今のカギは普通の泥棒には開けられませんが、将来「どんなカギでもすぐ開ける道具（量子コンピューター）」が出てくるかもしれません。だから今のうちに、その道具でも開かない新しいカギに付け替えておこう、という話です。",
+   "context": "AI各社やAppleなど8社が、この新しいカギへの付け替えを早めるべきだという米政府の方針を支持しました。ネットの買い物やメッセージの安全を将来も守るためです。"
+  }
+ },
+ "sources": [
+  "https://www.anthropic.com/news",
+  "https://claude.com/changelog",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/news/",
+  "https://openai.com/index/how-we-measure-alignment/",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+  "https://blog.google/rss/",
+  "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/",
+  "http://workspaceupdates.googleblog.com/2026/12/catch-up-on-missed-meetings-with-video-recaps-in-Google-Meet.html",
+  "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+  "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://gemini.google/release-notes/",
+  "https://manus.im/blog"
+ ]
+}

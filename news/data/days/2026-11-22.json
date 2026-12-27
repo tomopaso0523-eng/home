@@ -1,0 +1,83 @@
+{
+ "date": "2026-11-22",
+ "period": "11/21朝〜11/22朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "claude", "text": "Claudeのスマホアプリが新しいデザインに。iPhone（iOS 26以降）から順番に切り替わります。"},
+  {"svc": "gem", "text": "GoogleのApps Scriptで、やりたいことを言葉で伝えるとGeminiが自動化の仕組みを作ってくれる機能が正式公開。"},
+  {"svc": "gem", "text": "Geminiアプリの「スキル」が人と共有でき、Driveなどのファイルも添付できるように。"}
+ ],
+ "services": {
+  "claude": {
+   "head": "スマホアプリが新デザインに",
+   "items": [
+    {
+     "title": "Claudeスマホアプリの見た目を一新",
+     "body": "新しいデザインがiOSから順番に届きます。チャットやプロジェクト、契約プランはそのままで、設定の切り替えも不要です（iOS 26以降が必要）。",
+     "url": "https://support.claude.com/en/articles/12138966-release-notes"
+    }
+   ],
+   "none": ""
+  },
+  "gpt": {"head": "", "items": [], "none": "新しい公式発表なし"},
+  "gem": {
+   "head": "言葉で頼むだけで自動化を作れる",
+   "items": [
+    {
+     "title": "Apps Scriptに[[sidepanel|サイドパネル]]のGeminiが[[ga|正式公開]]",
+     "body": "Googleの[[appsscript|Apps Script]]で、作りたい仕組みをふつうの言葉で伝えると、Geminiがプログラムを作ったり直したりしてくれます。プログラミング経験がなくても使えます（会社・学校向け）。",
+     "url": "http://workspaceupdates.googleblog.com/2026/11/weekly-recap-11-20-2026.html"
+    },
+    {
+     "title": "Geminiの[[skills|スキル]]が共有できるように",
+     "body": "よく使う指示をまとめた「スキル」を他の人に渡せるようになり、Drive・ノートブック・Googleフォトのファイルも添付できます。",
+     "url": "http://workspaceupdates.googleblog.com/2026/11/weekly-recap-11-20-2026.html"
+    }
+   ],
+   "none": ""
+  },
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし"}
+ },
+ "glossary": [
+  {"group": "🧑‍🍳 料理のレシピと手伝いでたとえると（Gemini）", "keys": ["appsscript", "sidepanel", "ga", "skills"]}
+ ],
+ "terms": {
+  "appsscript": {
+   "name": "Apps Script（アップス・スクリプト）",
+   "mean": "GmailやスプレッドシートなどGoogleのアプリに「決まった作業を自動でやらせる」ための小さなプログラムを書ける仕組み。",
+   "analogy": "料理でいうと「毎朝、炊飯器のスイッチを入れて、卵を焼いて、お弁当箱に詰める」という手順を書いたレシピのようなものです。レシピを一度書いておけば、毎回自分で考えなくても同じ手順で動いてくれます。たとえば「シフト表が更新されたら、みんなにメールを送る」といった作業を自動にできます。",
+   "context": "これまでは、このレシピ（プログラム）を自分で書く必要があり、プログラミングを知らない人には難しいものでした。"
+  },
+  "sidepanel": {
+   "name": "サイドパネル",
+   "mean": "画面の横（右側など）に出てくる、補助のための細長い窓。",
+   "analogy": "さっきのレシピの話でいうと、台所で料理しながら、横に料理上手な友達が立っていてくれる状態です。「卵焼きを甘めにしたい」と言うと、レシピをその場で書き直してくれます。作業の画面を離れずに相談できるのがポイントです。",
+   "context": "Apps Scriptの画面の横にGeminiが出てきて、「こういう自動化を作りたい」と言うだけで、プログラムを作ったり、うまく動かないところを直したりしてくれます。"
+  },
+  "ga": {
+   "name": "正式公開（GA）",
+   "mean": "「お試し」の段階を終えて、だれでも安心して普通に使える正式な版として出すこと。GAは General Availability の略。",
+   "analogy": "さっきの横に立つ友達でいうと、「見習い期間（ベータ版）」が終わって、正式にお店の厨房スタッフになったようなものです。もう試験的ではなく、毎日の仕事として頼ってよい状態です。",
+   "context": "Apps ScriptのGemini機能が正式版になったので、会社や学校のGoogleアカウントの人が、普段の仕事で使いやすくなりました。"
+  },
+  "skills": {
+   "name": "スキル（Geminiのスキル）",
+   "mean": "「こういうときは、こういう手順・ルールでやって」という指示を保存して、何度も使い回せるようにしたもの。",
+   "analogy": "さっきの料理の世界でいうと、自分だけの「秘伝のレシピカード」です。今回の変更で、このカードを友達にコピーして渡せるようになり、カードに参考の写真や資料（Driveのファイルなど）もクリップで留められるようになりました。",
+   "context": "Geminiアプリのスキルを他の人と共有でき、ファイルも添付できるようになりました。サークルやバイト先で「この書き方で報告書を作って」というスキルをみんなで使い回せます。"
+  }
+ },
+ "sources": [
+  "https://support.claude.com/en/articles/12138966-release-notes",
+  "https://www.anthropic.com/news",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/news/",
+  "https://openai.com/products/release-notes/",
+  "https://developers.openai.com/api/docs/changelog",
+  "http://workspaceupdates.googleblog.com/2026/11/weekly-recap-11-20-2026.html",
+  "https://workspaceupdates.googleblog.com/",
+  "https://gemini.google/release-notes/",
+  "https://blog.google/rss/",
+  "https://aistudio.google.com/docs/changelog",
+  "https://manus.im/blog"
+ ]
+}

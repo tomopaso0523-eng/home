@@ -1,0 +1,91 @@
+{
+ "date": "2026-11-21",
+ "period": "11/20朝〜11/21朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "claude", "text": "Claudeの「コンピューター操作」が、会社・チーム向けプラン（Team・Enterprise）でもベータ版として使えるように。"},
+  {"svc": "claude", "text": "Anthropicの株式公開（IPO）の手続きが完了。1株83ドルで約11億株を売り出しました。"},
+  {"svc": "gem", "text": "Google Vidsで、AI動画づくりに使った画像・動画・音声が「アセット」にたまり、同じ作品の中で使い回せるように。"}
+ ],
+ "services": {
+  "claude": {
+   "head": "チーム向けでもパソコン操作OKに",
+   "items": [
+    {
+     "title": "[[cu|コンピューター操作]]がTeam・Enterpriseプランで[[beta|ベータ版]]に",
+     "body": "Claudeが画面を見て、許可したデスクトップアプリを代わりに操作する機能が、会社・チーム向けプランでも使えるようになりました。組織ごとに順番に届きます。",
+     "url": "https://support.claude.com/en/articles/12138966-release-notes"
+    },
+    {
+     "title": "[[ipo|株式公開（IPO）]]の手続きが完了",
+     "body": "1株83ドルで合計約11億2700万株を売り出し、証券会社が[[overallot|追加分の株]]もすべて買い取りました。研究や開発に使えるお金が大きく増えます。",
+     "url": "https://www.anthropic.com/news/ipo-close"
+    }
+   ],
+   "none": ""
+  },
+  "gpt": {"head": "", "items": [], "none": "新しい公式発表なし（研究記事の公開のみ）"},
+  "gem": {
+   "head": "Vidsで素材を使い回せる",
+   "items": [
+    {
+     "title": "Google Vidsに「[[assets|アセット]]」欄",
+     "body": "Gemini OmniでAI動画を作るときに使った画像・動画・音声が自動で保存され、同じプロジェクト内の次の動画づくりで選び直せます。会社・学校向け版と、個人のAI Pro・Ultra会員向けに順次配信。",
+     "url": "http://workspaceupdates.googleblog.com/2026/11/google-vids-now-lets-you-reuse-your-media-in-video-generation.html"
+    }
+   ],
+   "none": ""
+  },
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（ゲーム作りの使い方記事のみ）"}
+ },
+ "glossary": [
+  {"group": "🧑‍🤝‍🧑 代わりにパソコンを触ってくれる先輩でたとえると（Claude）", "keys": ["cu", "beta"]},
+  {"group": "🏪 お店の仲間を集める話でたとえると（AnthropicのIPO）", "keys": ["ipo", "overallot"]},
+  {"group": "🎬 動画づくりの素材箱でたとえると（Gemini）", "keys": ["assets"]}
+ ],
+ "terms": {
+  "cu": {
+   "name": "コンピューター操作（computer use）",
+   "mean": "AIが画面を見ながら、人の代わりにクリックや文字入力をしてパソコンを操作する機能。",
+   "analogy": "バイト先で、パソコンに詳しい先輩に「このシフト表を表計算に写して、店長にメールしといて」と頼むと、横に座ってマウスとキーボードを動かして実際にやってくれる、というイメージです。やり方を教えるだけでなく、手を動かしてくれるのがポイントです。",
+   "context": "Claudeのコンピューター操作が、会社・チームで契約するプラン（Team・Enterprise）で使えるようになりました。会社の人が、表計算やメールなどアプリをまたぐ面倒な作業をClaudeに任せやすくなります。"
+  },
+  "beta": {
+   "name": "ベータ版",
+   "mean": "正式版の前に「試しに使ってみてください」と公開される、まだ改良中の版。",
+   "analogy": "さっきの先輩でいうと、まだ仕事を覚えたての時期で「だいたいできるけど、たまにミスするかも。気づいたら教えてね」という状態です。任せられるけれど、大事なところは自分でも確認したほうが安心です。",
+   "context": "Team・Enterprise向けのコンピューター操作はベータ版なので、動きが変わったり不具合があったりする可能性があります。組織ごとに少しずつ使えるようになります。"
+  },
+  "ipo": {
+   "name": "株式公開（IPO）",
+   "mean": "会社が自分の株を、だれでも株式市場で売り買いできるようにすること。",
+   "analogy": "仲間うちだけでお金を出し合って始めた人気のお店が、「お店の持ち分（株）を一般の人にも売ります」と広く呼びかけるようなものです。たくさんの人からお金が集まり、お店を大きくできますが、その代わり大勢の持ち主に成績を報告する必要が出てきます。",
+   "context": "Anthropicは11/18に値段（1株83ドル）を決め、11/20にお金の受け渡しなどの手続きが完了しました。集めたお金はClaudeの研究や開発、計算設備などに使われます。"
+  },
+  "overallot": {
+   "name": "追加分の株（オーバーアロットメント）",
+   "mean": "人気が高いときに備えて、最初の予定より多めに株を売り出せるようにしておく仕組み。",
+   "analogy": "さっきのお店の話でいうと、持ち分を売り出したら予想以上に「欲しい」という人が集まったので、あらかじめ用意しておいた「予備の持ち分」も全部売った、という状態です。予備まで売れたのは、人気が高かった証拠です。",
+   "context": "Anthropicの株を売る手伝いをした証券会社が、予備として用意されていた1億4700万株をすべて買い取りました。そのぶんAnthropicに入るお金が増えました。"
+  },
+  "assets": {
+   "name": "アセット",
+   "mean": "作品づくりに使う素材（画像・動画・音声など）をまとめて置いておく場所、またはその素材。",
+   "analogy": "部活で文化祭の動画を作るとき、撮った写真や効果音をその場かぎりで捨てずに「素材箱」に入れておけば、次のシーンを作るときにすぐ取り出せます。この素材箱がアセットです。",
+   "context": "Google VidsでGemini Omniに動画を作らせるとき、使った素材が自動でアセット欄に保存されるようになりました。同じプロジェクトで何本も作るときに、毎回アップロードし直す手間が省けます。"
+  }
+ },
+ "sources": [
+  "https://support.claude.com/en/articles/12138966-release-notes",
+  "https://www.anthropic.com/news/ipo-close",
+  "https://www.anthropic.com/news",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/news/",
+  "https://developers.openai.com/api/docs/changelog",
+  "http://workspaceupdates.googleblog.com/2026/11/google-vids-now-lets-you-reuse-your-media-in-video-generation.html",
+  "https://workspaceupdates.googleblog.com/",
+  "https://gemini.google/release-notes/",
+  "https://blog.google/rss/",
+  "https://aistudio.google.com/docs/changelog",
+  "https://manus.im/blog"
+ ]
+}

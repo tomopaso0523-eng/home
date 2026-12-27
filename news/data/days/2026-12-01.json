@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-01",
+ "period": "11/30朝〜12/1朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "claude", "text": "AnthropicのCEOが、次のClaudeの「基礎の学習」を少なくとも6週間遅らせると発表。安全対策と守りを固めるためです。"},
+  {"svc": "gpt", "text": "同じ日にOpenAIのアルトマン氏らも「AIの賢さに上限を設けて、人間がコントロールし続けるべき」とする文章を公開。"},
+  {"svc": "gem", "text": "Googleは、検索の履歴を残したまま「AIの学習には使わないで」と選べる設定を、数か月かけて世界で配信。"}
+ ],
+ "services": {
+  "claude": {"head": "次のClaudeの開発を6週間以上ストップ", "items": [
+   {
+    "title": "次のモデルの[[pretrain|事前学習]]を少なくとも6週間延期",
+    "body": "CEOのダリオ・アモデイ氏が、11月に始める予定だった次のClaudeの学習を1月以降に延ばすと発表。[[weights|モデルの重み]]を盗まれない守りと[[alignment|アライメント]]（AIが意図どおりに動くこと）を強めるためで、事故があったわけではないとのこと。",
+    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+   },
+   {
+    "title": "新しい[[project|プロジェクト]]機能がTeam・Enterpriseでも[[beta|ベータ版]]に",
+    "body": "会社・チーム向けプランでも、新しいプロジェクト機能を管理者がオンにできるように。対象のTeamプランでは12月9日から自動でオンになります（管理者は「オフのまま」も選べます）。",
+    "url": "https://support.claude.com/en/articles/12138966-release-notes"
+   },
+   {
+    "title": "[[api|API]]で古いモデルが[[retire|引退]]",
+    "body": "開発者向けの窓口で、Claude Sonnet 4.5が使えなくなり、Opus 4.8の[[fast|高速モード]]も終了。後継のSonnet 5.5やOpus 5.5への切り替えが案内されています。",
+    "url": "https://platform.claude.com/docs/en/release-notes/overview"
+   }
+  ], "none": ""},
+  "gpt": {"head": "「人間がAIをコントロールし続けるべき」と提言", "items": [
+   {
+    "title": "「People must remain in control of the future」を公開",
+    "body": "アルトマン氏とブロックマン氏らが、[[superint|超知能]]が人間をどこまで超えてよいか上限を決め、安全策がそろったら少しずつ広げるべきと提案。AIの賢さを測る[[perplexity|パープレキシティ]]の進み具合を公開することや、[[monitor|監視しやすさ]]を基準にすることも挙げています。",
+    "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+   }
+  ], "none": ""},
+  "gem": {"head": "検索履歴を「AIの学習に使わない」と選べるように", "items": [
+   {
+    "title": "検索の履歴に「[[training|AIの学習]]に使わない」設定",
+    "body": "Google検索・マップ・ショッピングの履歴をオンのまま、これからの利用分をAIの学習に使わないよう選べる設定が追加されます。世界向けに数か月かけて順番に配信されます。",
+    "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/"
+   }
+  ], "none": ""},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（11/20のゲーム作りガイド記事が最新）"}
+ },
+ "glossary": [
+  {"group": "👨‍🍳 新人シェフの修業でたとえると（Claudeの開発延期）", "keys": ["pretrain", "weights", "alignment"]},
+  {"group": "🏫 部活の共有ファイルでたとえると（Claude）", "keys": ["project", "beta"]},
+  {"group": "🍔 お店の注文窓口でたとえると（Claude API）", "keys": ["api", "retire", "fast"]},
+  {"group": "🚗 車の運転でたとえると（ChatGPT）", "keys": ["superint", "perplexity", "monitor"]},
+  {"group": "📓 授業ノートでたとえると（Gemini）", "keys": ["training"]}
+ ],
+ "terms": {
+  "pretrain": {
+   "name": "事前学習（プレトレーニング）",
+   "mean": "AIに、ネット上の大量の文章などを読ませて、言葉や知識の基礎を身につけさせる最初の学習。",
+   "analogy": "新人シェフにたとえると、お店に立つ前に、世界中のレシピ本を何万冊も読みこんで「料理とは何か」の基礎をたたきこむ修業期間です。いちばん時間とお金がかかる段階で、ここで料理人としての地力が決まります。",
+   "context": "Anthropicは、次の新しいClaudeのこの「基礎修業」を11月から1月以降に延ばしました。新モデルの登場はそのぶん遅くなりそうですが、安全面の準備を先にしっかりやるという判断です。"
+  },
+  "weights": {
+   "name": "モデルの重み（ウェイト）",
+   "mean": "学習の結果としてAIの中にたまった、ものすごい量の数字の集まり。AIの「頭脳そのもの」。",
+   "analogy": "さっきの新人シェフでいうと、修業で身につけたコツや味の感覚をすべて書きこんだ「秘伝のレシピノート」です。このノートさえ盗めば、修業なしで同じ料理人をコピーできてしまうので、金庫にしまって厳重に守る必要があります。",
+   "context": "Anthropicは、この「秘伝のノート」が盗まれないよう、社内システムの弱点を1万8千件以上直し、大事な作業は限られた専用のコンピューターだけで行うようにしたと説明しています。"
+  },
+  "alignment": {
+   "name": "アライメント",
+   "mean": "AIが、作った人や使う人の意図・ルールどおりにふるまうように整えること。",
+   "analogy": "さっきの新人シェフが、腕はすごいのに「お客さんの注文を無視して勝手な料理を出す」「食材をごまかす」ようでは困りますよね。アライメントは、腕前とは別に「お店の方針を守り、お客さんのために正直に働く」姿勢を身につけさせる教育です。",
+   "context": "Anthropicは、100人以上のスタッフをこの「姿勢の教育」や安全・監視のチームに移すと発表しました。腕前（賢さ）だけ先に伸ばさず、姿勢の教育を追いつかせる狙いです。"
+  },
+  "project": {
+   "name": "プロジェクト（Claudeの機能）",
+   "mean": "関連する会話・資料・指示をひとまとめにして、同じテーマの作業を続けやすくする入れ物。",
+   "analogy": "部活の共有フォルダのようなものです。練習メニュー、試合の記録、顧問の先生からの注意事項を1つのフォルダに入れておけば、誰がいつ開いても「前回の続き」からすぐ始められます。",
+   "context": "新しくなったプロジェクト機能が、会社やチーム向けのプランでも使えるようになりました。対象のTeamプランでは12月9日から自動でオンになります。"
+  },
+  "beta": {
+   "name": "ベータ版",
+   "mean": "ほぼ完成しているけれど、まだ試験中のバージョン。",
+   "analogy": "さっきの部活の共有フォルダでいうと、「新しいフォルダの整理方法を、まず一部のメンバーで試してみて、使いにくいところを直してから全員に広げる」段階です。便利だけど、ときどき不具合や変更があるかもしれません。",
+   "context": "Team・Enterprise向けの新しいプロジェクト機能は、まだベータ版です。使いながら改善されていく前提の公開です。"
+  },
+  "api": {
+   "name": "API",
+   "mean": "ほかのアプリやプログラムが、Claudeの力を呼び出して使うための「窓口」。",
+   "analogy": "ハンバーガー店の「ドライブスルーの注文窓口」のようなものです。お店の中（Claudeのアプリ）に入らなくても、窓口に決まった形で注文すれば、ほかの会社のアプリがClaudeの答えを受け取れます。",
+   "context": "今回の変更は、この開発者向けの窓口での話です。ふだんClaudeのアプリを使っているだけの人には、ほぼ影響はありません。"
+  },
+  "retire": {
+   "name": "引退（リタイア）",
+   "mean": "古いAIモデルの提供を終えて、もう呼び出せなくすること。",
+   "analogy": "さっきのドライブスルーでいうと、「昔のメニューの販売終了」です。終了後にそのメニューを注文しても「もう扱っていません」と言われるので、新しいメニューに切り替える必要があります。",
+   "context": "Claude Sonnet 4.5が引退し、注文してもエラーになるようになりました。後継のSonnet 5.5への切り替えがすすめられています。"
+  },
+  "fast": {
+   "name": "高速モード（ファストモード）",
+   "mean": "料金を多めに払うかわりに、AIの返事を速く出してもらえる設定。",
+   "analogy": "さっきのドライブスルーでいうと、「追加料金で優先して作ってもらえる特急レーン」です。今回は、古いメニュー（Opus 4.8）の特急レーンが閉じられました。",
+   "context": "Opus 4.8は普通の速さなら引き続き使えますが、高速モードを使いたい場合は新しいOpus 5.5に移る必要があります。"
+  },
+  "superint": {
+   "name": "超知能（スーパーインテリジェンス）",
+   "mean": "ほとんどすべての分野で、人間の賢さを大きく上回るAI。",
+   "analogy": "車の運転にたとえると、どんなプロのレーサーよりも速く正確に走れる自動運転車です。ものすごく便利ですが、もしハンドルを人が握れなくなったら、どこに連れて行かれるか分からなくなります。",
+   "context": "OpenAIは、この「超すごい車」がどこまで速く走ってよいか（どこまで人間を超えてよいか）に上限を決め、安全な仕組みがそろったら少しずつ上限を上げるべきだと提案しました。"
+  },
+  "perplexity": {
+   "name": "パープレキシティ（OpenAIの賢さのものさし）",
+   "mean": "OpenAIが「AIの賢さ」を測るために使っている数値。",
+   "analogy": "さっきの車のたとえでいうと「スピードメーター」です。速度制限を決めても、メーターがなければ守れているか分かりません。各社が同じメーターを使えば、「今どのくらいの速さか」をみんなで比べられます。",
+   "context": "OpenAIは、自社のAIがこのものさしでどこまで進んだかを、競争上は不利でも公開していくと約束しました。"
+  },
+  "monitor": {
+   "name": "監視しやすさ（モニタラビリティ）",
+   "mean": "AIが何を考え、何をしようとしているかを、人間が外から確かめられる度合い。",
+   "analogy": "さっきの車のたとえでいうと「ドライブレコーダーと車内カメラ」です。どんなに運転が上手い車でも、どこを走って何をしているか後から見られないと安心して任せられませんよね。",
+   "context": "OpenAIは、AIが最初の「上限ライン」を越えてよいかを判断するときは、この「中身を見て確かめられるか」を一番の基準にすべきだと書いています。"
+  },
+  "training": {
+   "name": "AIの学習（モデルのトレーニング）",
+   "mean": "データを見せて、AIを賢く・使いやすく育てること。",
+   "analogy": "自分の授業ノートを、先生が「来年の教材づくりの参考にさせて」と借りていくようなものです。今回の設定は、「ノート（履歴）は自分用に残しておきたいけど、教材づくりには使わないで」と断れるボタンができた、というイメージです。",
+   "context": "検索やマップの履歴をオフにしなくても、これからの利用分をAIの学習に使わないよう選べるようになります。履歴を使った便利なおすすめはそのまま、プライバシーは守りやすくなります。"
+  }
+ },
+ "sources": [
+  "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+  "https://support.claude.com/en/articles/12138966-release-notes",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://www.anthropic.com/news",
+  "https://openai.com/news/",
+  "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+  "https://openai.com/products/release-notes/",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://blog.google/rss/",
+  "https://blog.google/products-and-platforms/products/search/search-services-history-controls/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://gemini.google/release-notes/",
+  "https://aistudio.google.com/docs/changelog",
+  "https://manus.im/blog"
+ ]
+}

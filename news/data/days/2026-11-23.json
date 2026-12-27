@@ -1,0 +1,62 @@
+{
+ "date": "2026-11-23",
+ "period": "11/22朝〜11/23朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "gpt", "text": "OpenAIの研究トップが「AIの賢さを各社共通のものさし（パープレキシティ）で測り、超えない上限をみんなで決めよう」と提案する文章を公開。"},
+  {"svc": "", "text": "週末（米国の土曜〜日曜）にあたり、Claude・Gemini・Manusは新しい公式発表なし。ChatGPTの機能の変更もありません。"}
+ ],
+ "services": {
+  "claude": {"head": "", "items": [], "none": "新しい公式発表なし"},
+  "gpt": {
+   "head": "AIの賢さを測る共通のものさしを提案",
+   "items": [
+    {
+     "title": "「[[perplexity|パープレキシティ]]を各社共通のものさしに」と提案",
+     "body": "OpenAIのチーフサイエンティストが、AIの[[pretrain|事前学習]]がどこまで進んだかを各社同じ方法で測り、安全の準備が整うまでは超えない[[limits|共通の上限]]を業界で決めようと呼びかけました。ChatGPTの機能に変更はありません。",
+     "url": "https://openai.com/index/perplexity-and-intelligence/"
+    }
+   ],
+   "none": ""
+  },
+  "gem": {"head": "", "items": [], "none": "新しい公式発表なし"},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし"}
+ },
+ "glossary": [
+  {"group": "📝 次の言葉当てクイズでたとえると（ChatGPT）", "keys": ["pretrain", "perplexity", "limits"]}
+ ],
+ "terms": {
+  "pretrain": {
+   "name": "事前学習（プレトレーニング）",
+   "mean": "AIに、ネット上の文章などをものすごい量読ませて、言葉の使い方や世の中の知識を身につけさせる最初の訓練。",
+   "analogy": "「文章の続きを当てるクイズ」をひたすら解き続ける特訓だと思ってください。「今日はとても暑いので、冷たい〇〇が飲みたい」の〇〇を当てる問題を、何十億問も解きます。たくさん解くほど、言葉のつながりや常識が自然と身につきます。チャットで答えるのが上手になるのは、この特訓のあとの「仕上げ」の段階です。",
+   "context": "今回の提案は、この特訓がどこまで進んだか（AIがどれくらい賢くなったか）を、会社ごとにバラバラではなく同じ方法で測ろう、という話です。"
+  },
+  "perplexity": {
+   "name": "パープレキシティ（Perplexity）",
+   "mean": "AIが「次に来る言葉」をどれくらい迷わずに当てられるかを表す数字。小さいほど優秀。",
+   "analogy": "さっきの「続きを当てるクイズ」でいうと、AIがどれくらい迷ったかの点数です。「冷たい〇〇」で「ジュース？お茶？ビール？…」と10個で迷うより、2〜3個に絞れるほうが賢いですよね。迷いが少ない＝数字が小さい＝成績が良い、という逆向きの点数です。なお、同じ名前のAI検索サービス（Perplexity社）とは別物です。",
+   "context": "記事では、この数字（の対数）がGPT-3.5の約0.99からGPT-4の約0.91、その後のモデルでは0.8未満へ下がり、そのたびに会話力や推論などの新しい力が現れたと説明しています。約0.68〜0.7で、さらに大きく変わる力が出てくると見込んでいます。"
+  },
+  "limits": {
+   "name": "共通の上限（コモン・リミット）",
+   "mean": "AI開発の会社どうしで「安全の準備ができるまでは、ここより先には進まない」と決めておく線。",
+   "analogy": "さっきのクイズの点数でいえば、「この点数より上の特訓は、見張り役や安全ルールがそろってから」と部活の全チームで約束するようなものです。1チームだけが守っても他のチームが先に進んだら意味がないので、全員で同じものさしを使うことが大事になります。",
+   "context": "OpenAIは、パープレキシティなどの数字にこの線をひもづけ、AIの動きを見張る仕組みが整うまで各社が超えないようにしよう、と提案しました。まだ提案の段階で、決まったルールではありません。"
+  }
+ },
+ "sources": [
+  "https://openai.com/index/perplexity-and-intelligence/",
+  "https://openai.com/news/",
+  "https://openai.com/products/release-notes/",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://support.claude.com/en/articles/12138966-release-notes",
+  "https://www.anthropic.com/news",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://gemini.google/release-notes/",
+  "https://blog.google/rss/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://deepmind.google/discover/blog/",
+  "https://aistudio.google.com/docs/changelog",
+  "https://manus.im/blog"
+ ]
+}

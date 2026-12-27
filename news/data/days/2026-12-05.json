@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-05",
+ "period": "12/4朝〜12/5朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "claude", "text": "会社向けClaudeで、社員がアップロードするファイルを、保存する前に会社のルールでチェックして止められるように（ベータ版）。"},
+  {"svc": "", "text": "米国の金曜日にあたり、ChatGPT・Gemini・Manusは新しい公式発表なしの静かな1日でした。"}
+ ],
+ "services": {
+  "claude": {"head": "アップロード前にファイルをチェック", "items": [
+   {
+    "title": "[[hook|インファレンス・フック]]がファイルもチェック",
+    "body": "[[ent|Enterprise]]プランで、社員がClaudeに上げたファイルを、保存される前に会社のシステムが中身や[[label|秘密度ラベル]]を見て「OK／NG」を決められるように（[[beta|ベータ版]]・初期設定はオフ）。",
+    "url": "https://claude.com/changelog/inference-hooks-check-uploaded-files"
+   }
+  ], "none": ""},
+  "gpt": {"head": "", "items": [], "none": "新しい公式発表なし（12/3の「アライメントの測り方」記事が最新）"},
+  "gem": {"head": "", "items": [], "none": "新しい公式発表なし（12/3のPillowfort・MedGemma 2などが最新）"},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（11/20のゲーム作りガイド記事が最新）"}
+ },
+ "unconfirmed": [
+  {"text": "Claudeのサイドバー（左側の一覧）のデザインを変える[[beta|ベータ版]]が始まったと一部メディアが報道。公式の変更履歴にはまだ載っていません。", "url": "https://cryptobriefing.com/anthropic-claude-beta-sidebar-redesign/"}
+ ],
+ "glossary": [
+  {"group": "✈️ 空港の手荷物検査でたとえると（Claude）", "keys": ["hook", "label", "ent", "beta"]}
+ ],
+ "terms": {
+  "hook": {
+   "name": "インファレンス・フック（Inference hooks）",
+   "mean": "Claudeに何かが送られるたびに、会社が用意した「チェック係のシステム」に自動で問い合わせて、通してよいか決めてもらう仕組み。",
+   "analogy": "空港でたとえると、飛行機（Claude）に乗る前に必ず通る「手荷物検査のゲート」です。これまではメッセージ（乗客の話す内容）だけを検査していましたが、今回からカバンの中身（アップロードするファイル）もX線にかけられるようになった、というイメージです。",
+   "context": "社員がClaudeにファイルを上げると、Claudeが保存する前に会社のチェック係のシステムが中身を確認し、ダメなものはその場で止められます。うっかり社外秘の資料を上げてしまう事故を防げます。"
+  },
+  "label": {
+   "name": "秘密度ラベル（Microsoftの機密ラベル）",
+   "mean": "WordやExcelなどのファイルに付けておく「社外秘」「関係者のみ」といった秘密レベルの目印。",
+   "analogy": "さっきの手荷物検査でいうと、カバンに付いている「割れ物注意」「持ち込み禁止品あり」のようなタグです。検査係（インファレンス・フック）はタグを見るだけで、「このカバンは機内に持ち込めません」と素早く判断できます。",
+   "context": "ファイルに付いたこの目印を見て、「社外秘のファイルはClaudeに上げさせない」といったルールを自動で守らせることができます。"
+  },
+  "ent": {
+   "name": "Enterpriseプラン",
+   "mean": "大きな会社が社員みんなでClaudeを使うための、管理機能が充実した組織向けプラン。",
+   "analogy": "さっきの空港でいうと、個人旅行ではなく「会社の団体旅行」の契約です。団体だからこそ、会社が「この荷物は持っていかないで」と全員分のルールを決められます。",
+   "context": "今回のファイルチェックはこのプラン向けで、最初はオフ。会社の管理者（Owner）が設定画面でオンにして使います。"
+  },
+  "beta": {
+   "name": "ベータ版",
+   "mean": "ほぼ完成しているけれど、まだ試験中のバージョン。",
+   "analogy": "さっきの手荷物検査でいうと、「新しいX線の機械を試しに導入したばかり」の状態です。もう使えるけれど、細かい調整や動きの変更がこれからあるかもしれません。",
+   "context": "ファイルチェック機能はまだお試し段階なので、使い方や対応するファイルが今後変わる可能性があります。"
+  }
+ },
+ "sources": [
+  "https://claude.com/changelog",
+  "https://claude.com/changelog/inference-hooks-check-uploaded-files",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://www.anthropic.com/news",
+  "https://openai.com/news/",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://blog.google/rss/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://gemini.google/release-notes/",
+  "https://deepmind.google/blog/",
+  "https://manus.im/blog"
+ ]
+}

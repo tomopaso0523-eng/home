@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-08",
+ "period": "12/7朝〜12/8朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "manus", "text": "Manusが「Manus 2.0のスライド作りが、作った道具を隠して見比べる人気投票ランキングで1位になった」と発表。"},
+  {"svc": "gpt", "text": "OpenAIが開発者向けの道具セット「Java SDK」の新しい版（5.0）を公開（12/6付）。"}
+ ],
+ "services": {
+  "claude": {"head": "", "items": [], "none": "新しい公式発表なし（12/5のOpenAIとの暗号についての共同声明が最新）"},
+  "gpt": {"head": "開発者向けJava SDK 5.0", "items": [
+   {
+    "title": "Java版の[[sdk|SDK]] 5.0を公開（12/6付）",
+    "body": "プログラミング言語Javaで作るアプリからOpenAIのAIを呼び出すための道具セットが新しい版に。古くなって使えなくなった[[api|API]]の部分を取り除き、整理されました。ふだんChatGPTを使うだけの人には変化はありません。",
+    "url": "https://developers.openai.com/api/docs/changelog"
+   }
+  ], "none": ""},
+  "gem": {"head": "", "items": [], "none": "新しい公式発表なし（12/3のGemini APIの新機能・MedGemma 2などが最新）"},
+  "manus": {"head": "スライド作りのランキングで1位", "items": [
+   {
+    "title": "Manus 2.0がスライドの[[arena|人気投票ランキング]]で1位",
+    "body": "どの道具で作ったか隠したまま2つのスライドを見比べて投票する[[arena|ランキング]]で、Manus 2.0が[[elo|Eloレーティング]]1315点で1位（2位はClaude Opus 5.5との僅差）。発表はManus自身によるものです。PowerPointのファイル（[[pptx|.pptx]]）を直接作れて、日本語にも対応しています。",
+    "url": "https://manus.im/blog/manus-design-arena-slides"
+   }
+  ], "none": ""}
+ },
+ "glossary": [
+  {"group": "🍳 料理コンテストでたとえると（Manus）", "keys": ["arena", "elo", "pptx"]},
+  {"group": "🧰 工具箱でたとえると（OpenAI）", "keys": ["sdk", "api"]}
+ ],
+ "terms": {
+  "arena": {
+   "name": "人気投票ランキング（DesignArena）",
+   "mean": "作った道具（AI）の名前を隠したまま、2つの作品を見比べて「こっちがいい」と投票してもらい、その結果で順位をつける仕組み。",
+   "analogy": "料理コンテストの「ブラインド審査」です。どの店が作ったか知らされずに、2皿を食べ比べて「おいしいほう」に票を入れます。お店の名前や評判に左右されず、味（見た目の出来）だけで比べられるのがポイントです。",
+   "context": "今回は「スライドの出来」を2,400回以上見比べた結果、Manus 2.0がいちばん多く選ばれた、という発表です。ただし、まとめた文章はManus向けに用意されたもので、会社自身の発表である点は頭に入れておくとよいです。"
+  },
+  "elo": {
+   "name": "Eloレーティング（イロレーティング）",
+   "mean": "1対1の勝ち負けの結果から、それぞれの「強さ」を点数で表す計算方法。チェスや将棋アプリなどでも使われています。",
+   "analogy": "さっきの料理コンテストでいうと、食べ比べで勝つたびに点数が上がり、負けると下がる「店の実力ポイント」です。強い店に勝つと大きく上がり、格下に負けると大きく下がります。点数が近いほど実力も近い、という意味になります。",
+   "context": "Manus 2.0は1315点、2位のClaude Opus 5.5（Claude Codeで作ったもの）は1311点で、差はわずか4点。ほぼ互角の接戦だったといえます。"
+  },
+  "pptx": {
+   "name": ".pptx（PowerPointのファイル）",
+   "mean": "マイクロソフトのPowerPointで開いたり直したりできる、スライドのファイル形式。",
+   "analogy": "さっきの料理コンテストでいうと、完成した料理を「写真」で渡すのではなく、「お弁当箱に詰めて」渡すイメージです。写真だと眺めるだけですが、お弁当なら中身を入れ替えたり足したりできます。",
+   "context": "Manus 2.0は最初から.pptxで作れて、中のグラフや表もあとから自分で直せます。PowerPointやGoogleスライドで手直しできるので、ゼミや授業の発表資料にも使いやすいです。"
+  },
+  "sdk": {
+   "name": "SDK（ソフトウェア開発キット）",
+   "mean": "アプリを作る人が、あるサービス（ここではOpenAIのAI）を自分のアプリに組み込みやすくするための「道具セット」。",
+   "analogy": "家具を組み立てるときの「専用の工具箱」です。ネジに合うドライバーや説明書が一式そろっているので、ゼロから工具を作らなくてもすぐ組み立てられます。今回は、その工具箱の新しい版（5.0）が出た、という話です。",
+   "context": "Javaというプログラミング言語でアプリを作る人向けの工具箱が新しくなり、古い部品を取り除いて整理されました。アプリ開発者向けの話なので、ChatGPTの使い方は変わりません。"
+  },
+  "api": {
+   "name": "API（エーピーアイ）",
+   "mean": "アプリ同士がやりとりするための「決まった窓口」。アプリからAIに仕事を頼むときに使う。",
+   "analogy": "さっきの工具箱でいうと、工具をはめる「ネジ穴」のようなものです。ネジ穴の形が決まっているから、工具（SDK）をはめて回せます。古くなって使われなくなったネジ穴に合う工具は、もう要らないので工具箱から外した、というのが今回の整理です。",
+   "context": "OpenAIがすでに終了した古い窓口（API）に対応する部分を道具セットから取り除いたので、開発者は今の窓口だけを使えばよくなり、迷いにくくなりました。"
+  }
+ },
+ "sources": [
+  "https://manus.im/blog/manus-design-arena-slides",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://www.anthropic.com/news",
+  "https://claude.com/changelog",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/news/",
+  "https://blog.google/rss/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://gemini.google/release-notes/",
+  "https://ai.google.dev/gemini-api/docs/changelog",
+  "https://deepmind.google/blog/",
+  "https://manus.im/blog"
+ ]
+}

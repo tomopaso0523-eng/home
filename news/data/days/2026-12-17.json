@@ -1,0 +1,136 @@
+{
+ "date": "2026-12-17",
+ "period": "12/16朝〜12/17朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "gem", "text": "Googleが、見る・聞く・話すを同時にこなす声のAI「Gemini Live Duplex 1」を発表。相手の話を待たずに自然に会話できます。"},
+  {"svc": "gem", "text": "Googleがサイバー防御専用の強力なAI「Gemini Titanium」を公開。審査に通った企業や政府だけが使えます。"},
+  {"svc": "claude", "text": "Claudeのアカウントで対応プラグインにログインできるように（ベータ版）。PowerPoint版Claudeはスライドを同時に何枚も作って速くなりました。"}
+ ],
+ "services": {
+  "claude": {"head": "Claudeのアカウントでプラグインにログイン", "items": [
+   {
+    "title": "Claudeのアカウントで[[plugin|プラグイン]]にログイン（[[beta|ベータ版]]）",
+    "body": "対応するプラグインの登録やログインを、Claudeのアカウントでそのまま済ませられます。覚えるパスワードが1つ減ります。",
+    "url": "https://claude.com/changelog"
+   },
+   {
+    "title": "PowerPoint版・Word版Claudeが便利に",
+    "body": "PowerPoint版は何枚ものスライドを同時に作るので、資料が早く仕上がります。Word版は、相手の[[redline|修正履歴]]に対するClaudeの直しを一か所にまとめ、1つずつ採用・却下できるようになりました。",
+    "url": "https://claude.com/changelog"
+   },
+   {
+    "title": "開発者・会社向けの道具が充実",
+    "body": "プログラミング言語Rust用の[[sdk|SDK]]が公開ベータに、Claudeの動きを記録・追跡できる[[otel|OpenTelemetry]]対応が正式版に。Enterpriseプランでは社内ネットワークの[[mcp|MCP]]サーバーにつなぐ「MCPトンネル」も正式版になりました。",
+    "url": "https://claude.com/changelog"
+   },
+   {
+    "title": "AIがロボットや機械を安全に動かすための共通ルール「[[mhs|MHS]]」が前進",
+    "body": "AnthropicがArmなどと、[[agent|AIエージェント]]がセンサーやロボットをメーカーの違いに関係なく安全に操作できる仕組みを広げたと発表。今後オープンソースにする予定です。",
+    "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+   }
+  ], "none": ""},
+  "gpt": {"head": "", "items": [], "none": "新しい公式発表なし（12/15の会社のAI利用レポートが最新）"},
+  "gem": {"head": "見る・聞く・話すを同時にできる声のAI", "items": [
+   {
+    "title": "声のAI「Gemini Live 1」と「Live [[duplex|Duplex]] 1」",
+    "body": "Duplex 1は、カメラや画面を見ながら、聞くのと話すのを同時にこなし、交代を待たずに自然に会話できます。Live 1は70以上の言語に対応し、スマホのGeminiアプリにも順次登場。どちらもAI Studioで試せます。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+   },
+   {
+    "title": "サイバー防御専用AI「Gemini Titanium」",
+    "body": "ソフトの[[vuln|弱点]]探しや修正、攻撃役になって守りを試す[[redteam|レッドチーム]]などに特化したAI。Chromeで未知の弱点を140件見つけたそうです。危険なので、審査に通った企業・政府などだけが使えます。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+   }
+  ], "none": ""},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（12/8の利用者インタビュー記事が最新）"}
+ },
+ "glossary": [
+  {"group": "🏪 バイト先のお店でたとえると（Claude）", "keys": ["plugin", "beta", "redline"]},
+  {"group": "🧰 料理の道具箱でたとえると（開発者向けClaude）", "keys": ["sdk", "otel", "mcp"]},
+  {"group": "🎮 ゲームのコントローラーでたとえると（Anthropic×Arm）", "keys": ["agent", "mhs"]},
+  {"group": "📞 友達との通話でたとえると（Gemini Live）", "keys": ["duplex"]},
+  {"group": "🔑 家の鍵と防犯でたとえると（Gemini Titanium）", "keys": ["vuln", "redteam"]}
+ ],
+ "terms": {
+  "plugin": {
+   "name": "プラグイン",
+   "mean": "アプリにあとから付け足して、できることを増やす追加パーツ。",
+   "analogy": "バイト先のお店でいうと、レジに「ポイントカード読み取り機」や「QR決済の端末」を後から付け足すようなものです。レジ本体（Claude）はそのままで、つないだ分だけできることが増えます。今までは付け足すたびに別の会員登録が必要でしたが、今回から「お店の社員証（Claudeのアカウント）」1枚で使えるようになったイメージです。",
+   "context": "対応するプラグインに、Claudeのアカウントで登録・ログインできるようになりました（ベータ版）。新しいパスワードを作ったり覚えたりする手間が減ります。"
+  },
+  "beta": {
+   "name": "ベータ版",
+   "mean": "正式に完成する前に、先に使ってもらうお試し版。",
+   "analogy": "さっきのお店でいうと、「試験導入中」の札が貼られた新しい機械です。もう使えるけれど、使った人の感想をもとに動きが変わったり、たまにうまくいかなかったりします。",
+   "context": "Claudeのアカウントでプラグインにログインする機能はベータ版です。便利ですが、対応しているプラグインはまだ一部で、今後変わることがあります。"
+  },
+  "redline": {
+   "name": "修正履歴（レッドライン）",
+   "mean": "文書のどこをどう書き直したかを、赤い線などで残しておく記録。",
+   "analogy": "バイトのシフト表を店長と回し読みするとき、消しゴムで消さずに「赤ペンで線を引いて横に書き直す」やり方です。誰がどこを変えたか一目で分かり、「この直しはOK、これはやめよう」と1つずつ決められます。",
+   "context": "契約書などで相手が入れた修正に対して、Claudeが加えた直しが一か所に一覧で出るようになり、1つずつ採用・却下を選べます。"
+  },
+  "sdk": {
+   "name": "SDK（エスディーケー）",
+   "mean": "あるサービスを自分のプログラムから使うための、道具と説明書のセット。",
+   "analogy": "料理でいえば、「このお店の味を家で再現できる調理キット」です。専用の調味料や計量スプーン、手順書が入っているので、一から材料をそろえなくてもすぐ作り始められます。今回は「Rust」という種類の台所（プログラミング言語）向けのキットが新しく出ました。",
+   "context": "Rustでアプリを作る人が、ClaudeのAPI（Claudeを呼び出す窓口）を手軽に使えるようになりました（公開ベータ版）。"
+  },
+  "otel": {
+   "name": "OpenTelemetry（オープンテレメトリー）",
+   "mean": "システムの中で何がいつどう動いたかを記録・追跡するための、共通のやり方。",
+   "analogy": "さっきの道具箱でいうと、キッチンタイマーと調理記録ノートのセットです。「何時に火をつけて、何分煮て、どこで時間がかかったか」が全部記録されるので、料理が遅れたときに原因がすぐ分かります。しかも世界共通の書き方なので、いつも使っているノートにそのまま書き込めます。",
+   "context": "Claudeへの問い合わせの流れを、会社がすでに使っている監視ツールでそのまま追跡できる機能が正式版になりました。"
+  },
+  "mcp": {
+   "name": "MCP（エムシーピー）",
+   "mean": "AIが外部のアプリやサービスとつながるための共通の「差し込み口」のルール。",
+   "analogy": "さっきの道具箱でいうと、ミキサーもトースターもどれも同じ形のプラグで差せる「共通コンセント」です。今回の「MCPトンネル」は、会社の奥の鍵のかかった倉庫にある機械にも、外から安全な専用通路を通して差し込めるようにする仕組みです。",
+   "context": "Enterpriseプランで、社内ネットワークの中にある道具（MCPサーバー）にClaudeを安全につなげる機能が正式版になりました。"
+  },
+  "agent": {
+   "name": "AIエージェント",
+   "mean": "質問に答えるだけでなく、目的に向かって自分で手順を考え、道具を使って作業を進めるAI。",
+   "analogy": "ゲームでいうと、横で見ているだけのアドバイザーではなく、コントローラーを握って実際にキャラを動かしてくれるプレイヤーです。今回の話は、そのプレイヤーにパソコンの中だけでなく、本物のロボットやセンサーも操作させよう、というものです。",
+   "context": "AIエージェントが工場のロボットやカメラ、温度センサーなどを、メーカーの違いを気にせず安全に操作できるようにする取り組みです。"
+  },
+  "mhs": {
+   "name": "MHS（モデル・ハードウェア・スタンダード）",
+   "mean": "AIエージェントが現実の機械を安全に動かすための、共通の取り決め（規格）。",
+   "analogy": "さっきのゲームでいうと、どのメーカーのゲーム機にも差せる「共通コントローラー」です。しかも機械ごとに「このロボットはこれ以上速く動かさない」といった安全ロックを設定できます。今回、何台もの機械をまとめて操作できるようになり、温度計のような小さな部品にも直接つなげるようになりました。",
+   "context": "AnthropicとArmなどが共同で広げてきた規格で、まだ研究段階のお試し版です。今後オープンソース（誰でも使える形）で公開する予定です。"
+  },
+  "duplex": {
+   "name": "全二重（デュプレックス）",
+   "mean": "聞くことと話すことを同時にできる通信や会話のしかた。",
+   "analogy": "トランシーバーは「どうぞ」と言って交代しないと話せませんが、友達との電話は相手が話している途中でも「うんうん」「え、マジ？」と口をはさめますよね。後者が全二重です。これまでのAIはトランシーバー型で、こちらが話し終わるのを待ってから答えていました。",
+   "context": "Gemini Live Duplex 1は、カメラや画面を見ながら、聞くのと話すのを同時にこなせます。相づちを打ったり、途中で割り込んだりして、人どうしの会話に近いやりとりができます。"
+  },
+  "vuln": {
+   "name": "脆弱性（ぜいじゃくせい）",
+   "mean": "ソフトウェアにある、悪用されると危ない弱点やミス。",
+   "analogy": "家でいうと、「裏口の鍵が少し甘くて、コツを知っていれば開いてしまう」ような欠陥です。持ち主が気づかないうちに泥棒に見つかると大変なので、先に見つけて直すことが大事です。",
+   "context": "Gemini Titaniumは、こうした弱点を見つけて直すのが得意で、ブラウザのChromeで今まで知られていなかった弱点を140件見つけたとGoogleは発表しています。"
+  },
+  "redteam": {
+   "name": "レッドチーム",
+   "mean": "わざと攻撃する側になって、守りが本当に効いているかを試すチーム。",
+   "analogy": "さっきの家でいうと、防犯会社の人が「泥棒役」になって、実際に忍び込めるか試してくれるサービスです。本物の泥棒に入られる前に、「この窓から入れました」と教えてもらえれば、先に鍵を付け替えられます。",
+   "context": "Gemini Titaniumはこの「泥棒役」もこなせるほど強力です。そのぶん悪用されると危ないので、Googleは審査に通った企業や政府などだけに使わせています。"
+  }
+ },
+ "sources": [
+  "https://claude.com/changelog",
+  "https://www.anthropic.com/news",
+  "https://www.anthropic.com/news/model-hardware-standard-arm",
+  "https://openai.com/news/",
+  "https://developers.openai.com/changelog",
+  "https://gemini.google/release-notes/",
+  "https://blog.google/",
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://deepmind.google/discover/blog/",
+  "https://manus.im/blog"
+ ]
+}

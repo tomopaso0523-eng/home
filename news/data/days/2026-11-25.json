@@ -1,0 +1,155 @@
+{
+ "date": "2026-11-25",
+ "period": "11/24朝〜11/25朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "claude", "text": "Claudeが作ったアプリ（アーティファクト）を、Mac・Windowsに普通のアプリのようにインストールできるように（ベータ版）。"},
+  {"svc": "gem", "text": "Geminiのノートブックの単語カードに、画像・ストップウォッチ・スマホの復習リマインダーが追加。"},
+  {"svc": "gpt", "text": "OpenAIが、GPT-6がタンパク質（体をつくる部品）の設計までできたという研究結果を発表。"}
+ ],
+ "services": {
+  "claude": {
+   "head": "作ったアプリをPCにインストールできるように",
+   "items": [
+    {
+     "title": "[[artifact|アーティファクト]]をアプリとしてインストール（[[beta|ベータ版]]）",
+     "body": "Claudeが作ってくれたアプリを、MacやWindowsに自分専用のアイコン・ウィンドウつきのアプリとして入れられるように。元のアーティファクトを直すとアプリも更新されます。通知などパソコンの機能を使うときは、毎回あなたの許可が必要です。",
+     "url": "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app"
+    },
+    {
+     "title": "[[connector|つないだアプリ]]とファイルをやりとり（ベータ版）",
+     "body": "Claudeが、つないだアプリにファイルを送ったり、そのアプリのファイルを保存したりできるように。Pro・Max・Ultraから順番に使えるようになります。",
+     "url": "https://support.claude.com/en/articles/12138966-release-notes"
+    },
+    {
+     "title": "月ごとの振り返りが正式版に",
+     "body": "設定の「Reflect」で見られる1か月のまとめが正式版になり、無料プランでも使えます。Claude Codeでの作業なども含まれ、保存されたまとめは消すこともできます。",
+     "url": "https://support.claude.com/en/articles/15672559-see-your-monthly-recap"
+    }
+   ],
+   "none": ""
+  },
+  "gpt": {
+   "head": "GPT-6がタンパク質の設計に挑戦",
+   "items": [
+    {
+     "title": "GPT-6で[[protein|タンパク質]]を設計する研究",
+     "body": "生物学専用の道具を使わずに、GPT-6が考えるだけで、狙った相手にくっつく小さなタンパク質（[[binder|バインダー]]）を設計。実験では約1割が実際にくっつきました。研究段階で、ChatGPTの新機能ではありません。",
+     "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/"
+    },
+    {
+     "title": "CodexとAstraで遠くの惑星さがし",
+     "body": "趣味の天文家2人が、CodexとAstraを使ってNASAの望遠鏡の公開データから[[exoplanet|太陽系の外の惑星]]の候補を見つけた事例を紹介。まだ惑星だと確定したものはありません。",
+     "url": "https://openai.com/index/searching-for-distant-planets-with-astra/"
+    }
+   ],
+   "none": ""
+  },
+  "gem": {
+   "head": "ノートブックの単語カードがパワーアップ",
+   "items": [
+    {
+     "title": "Geminiノートブックの[[flashcard|単語カード]]に新機能",
+     "body": "アップロードした資料の画像がカードに自動で入るように。時間を計るストップウォッチと、スマホアプリでの復習リマインダーも付きました。個人のGoogleアカウントでも使えます。",
+     "url": "http://workspaceupdates.googleblog.com/2026/11/new-study-enhancements-for-flashcards-in-Gemini-Notebook.html"
+    },
+    {
+     "title": "Google Workspaceに[[agent|AIエージェント]]用の正式な入り口",
+     "body": "AIエージェントがGmail・ドライブ・カレンダーに安全につながるための「[[mcp|MCPサーバー]]」と「[[cli|CLI]]」が正式版に。会社の管理者は、エージェントが何をしたかの記録を見たり、大事な操作の前に確認を求めたりできます。",
+     "url": "http://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html"
+    }
+   ],
+   "none": ""
+  },
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし"}
+ },
+ "unconfirmed": [
+  {"text": "Google DeepMindが、AIの信頼性を試す「Humanity's First Exam」とKaggleでのハッカソンを始めると公式ブログの一覧に載りました（記事本文を開けず、中身は未確認）。", "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/"}
+ ],
+ "glossary": [
+  {"group": "📱 スマホのホーム画面でたとえると（Claude）", "keys": ["artifact", "beta", "connector"]},
+  {"group": "🔑 鍵と鍵穴でたとえると（OpenAI）", "keys": ["protein", "binder"]},
+  {"group": "🔭 単独のたとえ（OpenAI）", "keys": ["exoplanet"]},
+  {"group": "📝 テスト勉強でたとえると（Gemini）", "keys": ["flashcard"]},
+  {"group": "🏢 会社の受付でたとえると（Google Workspace）", "keys": ["agent", "mcp", "cli"]}
+ ],
+ "terms": {
+  "artifact": {
+   "name": "アーティファクト",
+   "mean": "Claudeとの会話の中で作ってもらった、アプリや文書などの「完成品」。",
+   "analogy": "Claudeに「家計簿アプリ作って」と頼むと、会話の横に動くアプリができあがります。これがアーティファクトです。今まではブラウザのタブで開く「Webページ」でしたが、今回からスマホでアプリをホーム画面に置くのと同じように、パソコンにアイコンつきで置けるようになりました。",
+   "context": "インストールしたアプリは元のアーティファクトとつながっていて、Claudeに直してもらうとアプリも自動で新しくなります。Mac・Windows版のClaudeアプリが必要で、スマホやWeb版ではまだ使えません。"
+  },
+  "beta": {
+   "name": "ベータ版",
+   "mean": "正式に完成する前の「お試し版」。使えるけれど、まだ変わったり不具合があったりするかもしれない状態。",
+   "analogy": "新しいお店の「プレオープン」のようなものです。お店（さっきのホーム画面に置くアプリの機能）は開いていて利用できますが、メニューや営業時間はお客さんの声を聞きながらまだ調整中、という段階です。",
+   "context": "アプリとしてのインストールも、つないだアプリとのファイルのやりとりも、今はベータ版。使えますが、今後やり方が変わる可能性があります。"
+  },
+  "connector": {
+   "name": "コネクタ（つないだアプリ）",
+   "mean": "ClaudeをGoogleドライブなどほかのサービスとつなぐための連携の仕組み。",
+   "analogy": "スマホで、写真アプリからLINEへ「共有」ボタンで写真を送るのと似ています。さっきのホーム画面のたとえでいうと、Claudeと他のアプリの間に「受け渡し用の通路」を作るのがコネクタです。",
+   "context": "今回から、この通路を通してClaudeがファイルを相手のアプリに送ったり、相手のアプリにあるファイルを受け取って保存したりできるようになりました。"
+  },
+  "protein": {
+   "name": "タンパク質",
+   "mean": "体の中で働く「小さな部品」。筋肉をつくったり、体の中で起きる反応を進めたりする。",
+   "analogy": "タンパク質は、それぞれ決まった形をした「鍵」のようなものです。体の中には「鍵穴」がたくさんあり、形がぴったり合う鍵だけがはまって、何かのスイッチを入れたり切ったりします。薬づくりでは「病気に関係する鍵穴にはまる鍵」を作ることが大事です。",
+   "context": "今回の研究では、GPT-6が、生物学専用のAIを使わずに、文章で考えたりふつうのプログラムを書いたりするだけで、この「鍵」の形や材料の並び方を設計できたと報告されています。"
+  },
+  "binder": {
+   "name": "バインダー（結合タンパク質）",
+   "mean": "狙った相手（別のタンパク質）にピタッとくっつくように作られた、小さなタンパク質。",
+   "analogy": "さっきの「鍵と鍵穴」でいうと、特定の鍵穴にだけはまる「合鍵」を新しく作るイメージです。うまくはまれば、悪さをする鍵穴をふさいだり、目印をつけたりできます。",
+   "context": "GPT-6が設計した322個の合鍵を実験で試したところ、35個（約1割）が狙った鍵穴に実際にはまりました。ただし薬として使えるまでには、まだたくさんの段階があります。"
+  },
+  "exoplanet": {
+   "name": "系外惑星（太陽系の外の惑星）",
+   "mean": "太陽以外の星のまわりを回っている惑星。",
+   "analogy": "夜、遠くの街灯の前を虫が横切ると、一瞬だけ光が少し暗くなりますよね。遠くの星の前を惑星が通るときも、星の光がほんの少しだけ暗くなります。その「規則正しい小さな暗くなり」を、たくさんのデータから探し出すのが惑星さがしです。",
+   "context": "今回は、AIに手伝ってもらって数万〜数千万個の星のデータから「暗くなり」を探し、プロの研究者に見てもらう候補を見つけました。本物の惑星か確かめるには、数か月〜数年かかることもあります。"
+  },
+  "flashcard": {
+   "name": "フラッシュカード（単語カード）",
+   "mean": "表に問題、裏に答えを書いて、めくりながら覚える学習カード。",
+   "analogy": "英単語を覚えるときに使う、リングでとめた単語カードそのものです。Geminiのノートブックでは、授業のスライドやノートを入れると、AIがこのカードを自動で作ってくれます。",
+   "context": "今回からカードに資料の図や写真が自動で入り、時間を計る機能や「そろそろ復習しよう」というスマホへのお知らせも使えるようになりました。テスト前の暗記に便利です。"
+  },
+  "agent": {
+   "name": "AIエージェント",
+   "mean": "指示を受けて、自分で手順を考えながら作業を進めてくれるAI。",
+   "analogy": "会社に来た「代理で仕事をする人」を想像してください。あなたの代わりにメールを探したり、予定を入れたりしてくれます。ただの質問に答えるAIと違って、実際に手を動かすのがエージェントです。",
+   "context": "今回、こうしたAIエージェントがGmailやドライブ、カレンダーの情報を使うときの、Google公式の「正しい入り方」が正式に用意されました。"
+  },
+  "mcp": {
+   "name": "MCP（MCPサーバー）",
+   "mean": "AIがほかのアプリやデータにつながるための、共通のルール（つなぎ方の決まり）。",
+   "analogy": "さっきの代理の人（エージェント）が会社に入るときの「受付」のようなものです。勝手に裏口から入るのではなく、受付で名前を書き、入館証をもらってから入ります。受付があるので、会社側は「だれが・いつ・何をしたか」を記録できます。",
+   "context": "Googleは、2027年2月1日からAIエージェントはこの受付（MCP）を通ってWorkspaceのデータを使うよう求めると発表しました。会社の管理者は記録を見たり、大事な操作の前に本人の確認を入れたりできます。"
+  },
+  "cli": {
+   "name": "CLI（コマンドライン）",
+   "mean": "ボタンをクリックする代わりに、文字の命令を打ちこんでパソコンを操作する方法。",
+   "analogy": "さっきの会社でいうと、受付（MCP）が来客用の窓口なら、CLIは社員が使う「内線電話」です。決まった言葉で話しかけるだけで、すばやく用事を頼めます。プログラムを書く人や、そうした画面で動くAIがよく使います。",
+   "context": "Google Workspace公式のCLIが正式版になり、文字で命令を打つタイプのAIエージェントもGmailやドライブを扱いやすくなりました。"
+  }
+ },
+ "sources": [
+  "https://support.claude.com/en/articles/12138966-release-notes",
+  "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app",
+  "https://support.claude.com/en/articles/15672559-see-your-monthly-recap",
+  "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+  "https://openai.com/index/searching-for-distant-planets-with-astra/",
+  "http://workspaceupdates.googleblog.com/2026/11/new-study-enhancements-for-flashcards-in-Gemini-Notebook.html",
+  "http://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html",
+  "https://blog.google/rss/",
+  "https://www.anthropic.com/news",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/news/",
+  "https://openai.com/products/release-notes/",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://gemini.google/release-notes/",
+  "https://ai.google.dev/gemini-api/docs/changelog",
+  "https://manus.im/blog"
+ ]
+}

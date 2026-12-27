@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-13",
+ "period": "12/12朝〜12/13朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "claude", "text": "Anthropicが、アメリカの代表的な株の指標「ナスダック100」に12月21日から入ることが正式に決まりました。"},
+  {"svc": "other", "text": "米国の金曜夜〜土曜にあたり、ChatGPT・Gemini・Manusの新しい公式発表はありませんでした。"}
+ ],
+ "services": {
+  "claude": {"head": "Anthropicが「ナスダック100」入り", "items": [
+   {
+    "title": "Anthropicが[[nasdaq100|ナスダック100]]に追加",
+    "body": "ナスダックが毎年の入れ替えを発表し、11月に[[ipo|上場]]したAnthropicが12月21日の取引開始前から仲間入りすることが正式に決まりました。Claudeの使い方が変わるわけではありませんが、会社として「アメリカを代表する企業」の一つに数えられる形です。",
+    "url": "https://ir.nasdaq.com/news-releases/news-release-details/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr"
+   }
+  ], "none": ""},
+  "gpt": {"head": "", "items": [], "none": "新しい公式発表なし（12/11のGPT-6.3 Astra公開が最新）"},
+  "gem": {"head": "", "items": [], "none": "新しい公式発表なし"},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（12/7のスライドランキング1位の発表が最新）"},
+  "other": {"head": "", "items": [
+   {
+    "title": "GitHub Copilotに「[[decision|判定専用のAI]]」",
+    "body": "GitHub（Microsoft）が、「はい／いいえ」や選択肢から選ぶ問いだけに速く答えるAIを、Copilotの[[preview|プレビュー版]]として公開。OpenAIの「gpt-6-luna-decisions」などが、プログラムから呼び出す形で使えます。",
+    "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk"
+   }
+  ], "none": ""}
+ },
+ "unconfirmed": [
+  {"text": "OpenAIの企業向けの売上が目標を大きく下回ったと米メディアが報道（OpenAIの公式発表ではありません）。", "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"}
+ ],
+ "glossary": [
+  {"group": "🏫 学校の選抜メンバーでたとえると（Anthropic）", "keys": ["ipo", "nasdaq100"]},
+  {"group": "🍔 ファストフードの注文係でたとえると（GitHub Copilot）", "keys": ["decision", "preview"]}
+ ],
+ "terms": {
+  "ipo": {
+   "name": "上場（IPO）",
+   "mean": "会社の株を、だれでも株式市場で売り買いできるようにすること。",
+   "analogy": "学校でいうと、これまで仲間うちだけでやっていた同好会が、正式な部活として学校に登録され、だれでも入部（応援）できるようになるイメージです。登録すると、活動内容をきちんと報告する決まりもできます。",
+   "context": "Anthropicは11月に上場したばかり。上場したからこそ、今回のナスダック100のような「株の指標」の仲間に入れるようになりました。"
+  },
+  "nasdaq100": {
+   "name": "ナスダック100",
+   "mean": "アメリカの株式市場「ナスダック」に上場している大きな会社100社をまとめた、代表的な株の指標。",
+   "analogy": "さっきの部活でいうと、学校中の部活から選ばれた「選抜チーム100」のようなものです。毎年メンバーの入れ替えがあり、選ばれると「今いちばん勢いのある部」の仲間として注目されます。この選抜チームまるごとに投資する商品（投資信託など）もたくさんあるので、選ばれると自動的にその会社の株を買う人が増えます。",
+   "context": "Anthropicは12月21日から、この選抜100社の一員に。新NISAなどでナスダック100の投資信託を持っている人は、間接的にAnthropicの株も少し持つことになります。"
+  },
+  "decision": {
+   "name": "判定専用のAI（デシジョンモデル）",
+   "mean": "文章を書くのではなく、「はい／いいえ」や「AとBとCのどれか」を選ぶことだけに特化した、速くて安いAI。",
+   "analogy": "ファストフード店でたとえると、ふつうのAIはお客さんと世間話もできる店長。判定専用のAIは「店内ですか、お持ち帰りですか？」だけを一瞬で振り分ける受付係です。話はできませんが、そのぶん速くて人件費（料金）も安く済みます。",
+   "context": "GitHub Copilotで、この受付係タイプのAIが使えるように。プログラムの中で「この問い合わせはどの担当に回す？」のような振り分けを、素早く安く自動化できます。"
+  },
+  "preview": {
+   "name": "プレビュー版",
+   "mean": "正式に完成する前に、先にみんなに試してもらうお試し版。",
+   "analogy": "さっきのお店でいうと、新メニューを全国で売り出す前に、一部のお店だけで「試験販売」するようなものです。感想を聞いて、味や値段が変わることもあります。",
+   "context": "判定専用のAIは、まだお試し段階。Copilotのどのプランでも使えますが、画面のメニューには出ず、プログラムから呼び出す使い方に限られます。"
+  }
+ },
+ "sources": [
+  "https://www.anthropic.com/news",
+  "https://claude.com/changelog",
+  "https://ir.nasdaq.com/news-releases/news-release-details/nasdaq-announces-annual-reconstitution-nasdaq-100-indexr",
+  "https://openai.com/news/",
+  "https://developers.openai.com/changelog",
+  "https://blog.google/rss/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://gemini.google/release-notes/",
+  "https://manus.im/blog",
+  "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk"
+ ]
+}

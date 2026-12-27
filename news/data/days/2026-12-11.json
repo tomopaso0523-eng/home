@@ -1,0 +1,100 @@
+{
+ "date": "2026-12-11",
+ "period": "12/10朝〜12/11朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "claude", "text": "先回りしてメールや予定を見て仕事を進めるClaudeの助手「Claude Duet」が、お試し期間を終えて順番待ちなしで使えるように（Pro・Max・Ultra・Team）。"},
+  {"svc": "gem", "text": "Geminiアプリから70以上のアプリにまとめて用事を頼めるように。Calmや予定管理アプリなどが新たに仲間入り。"},
+  {"svc": "gem", "text": "Chromeの中のGeminiで、よく頼む作業を「スキル」として会話だけで作れるように。合う場面では自動で使ってくれます。"}
+ ],
+ "services": {
+  "claude": {"head": "先回りする助手「Claude Duet」が正式に", "items": [
+   {
+    "title": "「Claude Duet」が[[preview|リサーチプレビュー]]を卒業",
+    "body": "つないだメールやカレンダーを自分から確認し、頼まれる前に用事を進める[[proactive|先回り型]]の[[agent|エージェント]]が、順番待ちなしで使えるように。メール送信や買い物など大事な操作の前には確認してくれます（Pro・Max・Ultra・Team、スマホ・Mac・ウェブ。日本も対象）。",
+    "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+   }
+  ], "none": ""},
+  "gpt": {"head": "", "items": [], "none": "新しい公式発表なし（研究ブログでAIを使った分子の形の復元研究を公開）"},
+  "gem": {"head": "Geminiから70以上のアプリに用事を頼める", "items": [
+   {
+    "title": "Geminiの[[connectedapps|連携アプリ]]が70以上に",
+    "body": "予定・やることリスト（any.do）、会議のまとめ（Read AI）、寝る前のリラックス（Calm）などが加わり、アプリを行き来せずGeminiにまとめて頼めます。チャットで「@アプリ名」と打てば呼び出せます。",
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/"
+   },
+   {
+    "title": "Chromeの中のGeminiの「[[skills|スキル]]」が便利に",
+    "body": "やってほしいことを会話で伝えるだけでスキルを作れ、参考ファイルも添えられるように。見ているページに合えばGeminiが自動でスキルを使います（パソコン版Chrome）。",
+    "url": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/"
+   },
+   {
+    "title": "声を文字にする新AI「Gemini Transcribe 1」",
+    "body": "最大8時間の録音を文字にでき、話している人を見分けたり、専門用語を最大1,000語まで登録して聞き取り精度を上げたりできます。Geminiアプリや[[api|API]]で使えます。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+   },
+   {
+    "title": "Googleアプリの「Search Live」が画面でも答えるように",
+    "body": "声で質問すると、手順や比較、近くのお店の一覧などを画面にも表示してくれるように。世界中で順次使えるようになります。",
+    "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/"
+   }
+  ], "none": ""},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（12/7のスライドランキング1位の発表が最新）"}
+ },
+ "unconfirmed": [
+  {"text": "ChatGPTの「dots」が代わりにお店へ電話をかける機能を一部の人でテスト中と、OpenAIの担当者がXで発言（公式ブログ・ヘルプでの発表はまだなし）。", "url": "https://betanews.com/article/chatgpt-dots-phone-calls-test/"}
+ ],
+ "glossary": [
+  {"group": "🧑‍💼 気が利くマネージャーでたとえると（Claude Duet）", "keys": ["agent", "proactive", "preview"]},
+  {"group": "📱 スマホのホーム画面でたとえると（Gemini）", "keys": ["connectedapps", "skills", "api"]}
+ ],
+ "terms": {
+  "agent": {
+   "name": "エージェント",
+   "mean": "指示を受けて、自分で手順を考えながら作業を最後まで進めてくれるAI。",
+   "analogy": "芸能人についているマネージャーのような存在です。「来週の予定、調整しといて」と言えば、相手に連絡して、空いている日を探して、スケジュール帳に書き込むところまで自分で動いてくれます。",
+   "context": "Claude Duetはこのマネージャー役。メールやカレンダーとつないでおくと、Claudeがそこを見ながら用事を片付けてくれます。"
+  },
+  "proactive": {
+   "name": "先回り型（プロアクティブ）",
+   "mean": "言われるのを待たずに、自分から気づいて動くこと。",
+   "analogy": "さっきのマネージャーでいうと、「明日の打ち合わせ、資料まだ届いてないので催促しておきました」と、頼む前に動いてくれるタイプです。普通のAIは「言われたらやる」アルバイトの新人、先回り型は「言われる前にやる」ベテランです。",
+   "context": "Duetは頼まれる前にメールや予定を確認して仕事を進めます。ただし、メールを送る・買い物をするなど大事なことは、勝手にやらずにあなたに確認します。"
+  },
+  "preview": {
+   "name": "リサーチプレビュー",
+   "mean": "正式に出す前に、一部の人だけに試してもらう「研究用のお試し公開」。",
+   "analogy": "さっきのマネージャーでいうと、「試用期間中の新人マネージャー」です。順番待ちの人から少しずつ担当してもらい、様子を見ていました。今回その試用期間が終わり、正式に担当を持てるようになったイメージです。",
+   "context": "Duetは今まで順番待ち（ウェイトリスト）が必要でしたが、それがなくなり、対象の有料プランなら誰でもすぐ使えます。"
+  },
+  "connectedapps": {
+   "name": "連携アプリ",
+   "mean": "Geminiとつないで、Geminiの中から使えるようにした別のアプリ。",
+   "analogy": "スマホのホーム画面でアプリを1つずつ開く代わりに、「何でも頼める受付係」に「明日の予定入れて、あと寝る前の音楽かけて」と言うと、受付係が裏で各アプリを動かしてくれるようなものです。",
+   "context": "Geminiから操作できるアプリが70以上に増えました。アプリを行ったり来たりせず、Geminiとの会話だけで用事が片付きます。"
+  },
+  "skills": {
+   "name": "スキル",
+   "mean": "よく頼む作業のやり方を、AIに覚えさせておく「手順書」。",
+   "analogy": "さっきの受付係でいうと、「レポートを見せたら、この書き方ルールでチェックして」という決まった頼みごとを、メモにして渡しておくことです。毎回説明しなくても、メモを見て同じようにやってくれます。",
+   "context": "ChromeのGeminiで、このメモ（スキル）を会話しながら作れるように。参考ファイルも付けられ、合う場面ではGeminiが自分でメモを取り出して使ってくれます。"
+  },
+  "api": {
+   "name": "API（エーピーアイ）",
+   "mean": "アプリやプログラムどうしがやりとりするための「窓口」。",
+   "analogy": "さっきの受付係でいうと、ほかの会社のアプリが受付係に仕事を頼むための専用の注文口です。決まった書き方で頼めば、結果が返ってきます。",
+   "context": "Gemini Transcribe 1は、開発者がこの窓口を通して自分のアプリに組み込めます。たとえば会議アプリに「自動で文字起こし」機能を付けられます。"
+  }
+ },
+ "sources": [
+  "https://claude.com/changelog",
+  "https://claude.com/changelog/claude-duet-out-of-research-preview",
+  "https://www.anthropic.com/news",
+  "https://openai.com/news/",
+  "https://openai.com/index/reconstructing-molecular-structures-with-ai/",
+  "https://blog.google/rss/",
+  "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/",
+  "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
+  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+  "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+  "https://manus.im/blog"
+ ]
+}

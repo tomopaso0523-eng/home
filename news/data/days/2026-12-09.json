@@ -1,0 +1,126 @@
+{
+ "date": "2026-12-09",
+ "period": "12/8朝〜12/9朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "claude", "text": "Slackで「@Claude」と呼びかけて仕事を頼める「Claude Tag」が、試験運用を終えて正式に使えるように（会社・チーム向けプラン）。"},
+  {"svc": "claude", "text": "Anthropicが利用ルールを更新。ネットで使われている暗号を破る新しい方法づくりにClaudeを使うことを禁止しました。"},
+  {"svc": "gem", "text": "Googleの画像作りツール「Google Pics」が新しい画像AI「Nano Banana 3」に。写真の中の物を切り離して動かせるように。"}
+ ],
+ "services": {
+  "claude": {"head": "Slackで頼めるClaude Tagが正式版に", "items": [
+   {
+    "title": "SlackのClaude Tagが[[ga|正式版]]に",
+    "body": "仕事用チャットの[[slack|Slack]]で「@Claude」と呼びかけると、Claudeがやることリストをスレッドに出しながら作業し、結果を同じ場所に返します（Team・Enterpriseプラン）。前日にはGitHub（プログラムの保管庫）を「見るだけ」で質問できる設定も追加されました。",
+    "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
+   },
+   {
+    "title": "[[crypt|暗号]]を破る研究への利用を禁止",
+    "body": "Anthropicが[[policy|利用ルール]]を更新し、広く使われている暗号を破る新しい方法づくりにClaudeを使うことを禁止。止める仕組み（[[safeguard|セーフガード]]）も強化しました。アプリに暗号を組み込む・バグを直すといった普通の使い方は対象外です。",
+    "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+   },
+   {
+    "title": "会計ソフトQuickBooksの[[plugin|プラグイン]]",
+    "body": "米国の会計ソフト「QuickBooks」とつなぎ、お金の出入りの仕分けや請求書の管理をClaudeに手伝ってもらえるように（米国のみ・全プラン）。",
+    "url": "https://claude.com/changelog/intuit-quickbooks-in-claude"
+   }
+  ], "none": ""},
+  "gpt": {"head": "投資会社MillenniumがChatGPT導入を拡大", "items": [
+   {
+    "title": "投資会社MillenniumとOpenAIが協力を拡大",
+    "body": "世界的な投資会社Millenniumが複数年の契約を結び、社員がChatGPTやCodexをより幅広く使えるように。企業向けの話で、ふだんの使い方に変化はありません。",
+    "url": "https://openai.com/index/millennium-expands-openai-access/"
+   }
+  ], "none": ""},
+  "gem": {"head": "Google PicsがNano Banana 3に", "items": [
+   {
+    "title": "Google Picsが[[nanobanana|Nano Banana 3]]に",
+    "body": "Googleドライブやスライドからも使える画像作り・編集ツール「Google Pics」が新しい画像AIに。写真の中の物を[[layer|レイヤー]]として切り離して動かしたり、背景をワンクリックで消したりできます（有料プラン向け・新機能はまず英語のみ）。",
+    "url": "http://workspaceupdates.googleblog.com/2026/12/google-pics-upgrades-to-nano-banana-3-with-layer-editing-one-click-image-tools-and-visual-inspiration.html"
+   },
+   {
+    "title": "Google Meetの自動メモが25言語に",
+    "body": "オンライン会議の内容をGeminiがメモにまとめる機能と[[transcript|文字起こし]]が、8言語から25言語に増えました。日本語はもともと対応済みです。",
+    "url": "http://workspaceupdates.googleblog.com/2026/12/take-notes-for-me-and-meeting-transcripts-in-Google-Meet-expand-to-25-languages.html"
+   }
+  ], "none": ""},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（12/7のスライドランキング1位の発表が最新）"}
+ },
+ "glossary": [
+  {"group": "🏪 バイト先のグループLINEでたとえると（Claude Tag）", "keys": ["slack", "ga", "plugin"]},
+  {"group": "🔐 家のカギでたとえると（暗号のルール）", "keys": ["crypt", "policy", "safeguard"]},
+  {"group": "🎨 切り絵・コラージュでたとえると（Gemini）", "keys": ["nanobanana", "layer", "transcript"]}
+ ],
+ "terms": {
+  "slack": {
+   "name": "Slack（スラック）",
+   "mean": "会社やチームで使われる、仕事用のチャットアプリ。",
+   "analogy": "バイト先のスタッフ用グループLINEの「仕事版」です。話題ごとに部屋（チャンネル）が分かれていて、シフトの話・発注の話などを整理してやりとりできます。",
+   "context": "そのグループの中にClaudeが「スタッフの一人」として入っていて、「@Claude これまとめといて」と呼ぶと、やることリストを見せながら作業して、結果を同じ会話に返してくれます。"
+  },
+  "ga": {
+   "name": "正式版（一般提供・GA）",
+   "mean": "試しに使ってもらう期間（ベータ版）が終わり、正式なサービスとして提供されること。",
+   "analogy": "さっきのバイト先でいうと、「研修中」の名札が外れて正式スタッフになった状態です。研修中は「まだ慣れていません」という扱いでしたが、これからは一人前として仕事を任せられます。",
+   "context": "Claude Tagはこれまで「お試し版」でしたが、今回から正式なサービスになりました。会社として安心して使いやすくなります。"
+  },
+  "plugin": {
+   "name": "プラグイン",
+   "mean": "あとから足して、アプリにできることを増やす追加パーツ。",
+   "analogy": "さっきのバイト先でいうと、新しく「レジ担当の研修」を受けて、レジも打てるようになるイメージです。もとのスタッフ（Claude）はそのままで、できる仕事が一つ増えます。",
+   "context": "QuickBooksという会計ソフトのプラグインを足すと、Claudeがお金の出入りの仕分けや帳簿合わせを手伝えるようになります。今は米国のみです。"
+  },
+  "crypt": {
+   "name": "暗号",
+   "mean": "大事な情報を、決まった相手以外には読めないように変換する仕組み。",
+   "analogy": "家のカギです。ネットで買い物をするときのカード番号や、LINEのメッセージは、このカギで守られています。カギがあるから、他人が勝手に中をのぞけません。",
+   "context": "広く使われている「カギ」を破る新しい方法が見つかると、世界中の通信が危なくなります。そこでAnthropicは、カギを破る方法づくりにClaudeを使わせないことにしました。"
+  },
+  "policy": {
+   "name": "利用ルール（利用ポリシー）",
+   "mean": "サービスを使うときに「これはしてはいけません」と決めた約束ごと。",
+   "analogy": "さっきの家のカギでいうと、マンションの管理規約に「合カギを勝手に作る方法を研究してはいけない」と書き足したようなものです。住人（使う人）みんなが守る決まりになります。",
+   "context": "今回、Claudeの利用ルールに「広く使われている暗号を破る新しい方法を作ってはいけない」が加わりました。12月8日から有効です。"
+  },
+  "safeguard": {
+   "name": "セーフガード（安全装置）",
+   "mean": "危ない使い方を自動で見つけて止める仕組み。",
+   "analogy": "さっきのマンションでいうと、規約（ルール）を書くだけでなく、入口に「怪しい道具を持ち込もうとしたら止める警備員」を置くことです。ルールを実際に守らせる役目です。",
+   "context": "最新のClaudeに、暗号破りにつながる頼みごとを止める仕組みが追加されました。アプリに暗号を組み込む・バグを直すなどの普通の作業は止めない設計で、止まる会話はごくわずかと見込まれています。"
+  },
+  "nanobanana": {
+   "name": "Nano Banana 3（ナノバナナ3）",
+   "mean": "Googleが作った、言葉で頼むと画像を作ったり直したりしてくれるAIの最新版。",
+   "analogy": "腕のいい「切り絵・コラージュ職人」です。「この写真の背景を海にして」と頼むと、きれいに切って貼り直してくれます。新しい版（3）は、切り口がよりきれいで、文字もうまく書けるようになりました。",
+   "context": "画像ツール「Google Pics」の中身の職人が、この新しい版に入れ替わりました。そのおかげで、下の「レイヤー」のような細かい編集ができるようになっています。"
+  },
+  "layer": {
+   "name": "レイヤー",
+   "mean": "画像を何枚もの透明なシートに分けて重ねたもの。シートごとに動かしたり消したりできる。",
+   "analogy": "さっきの切り絵でいうと、写真に写った人や物を「切り抜いて別の紙」にすることです。1枚の写真のままだと動かせませんが、切り抜いておけば、場所をずらしたり、大きくしたり、また貼り戻したりできます。",
+   "context": "Google Picsで、写真の中の物を切り離して動かし、また自然になじませて戻せるようになりました。背景だけをワンクリックで消すこともできます。"
+  },
+  "transcript": {
+   "name": "文字起こし",
+   "mean": "話した言葉を、そのまま文字にして記録すること。",
+   "analogy": "さっきのコラージュ職人とは別の仕事で、授業をスマホで録音して、あとから一言ずつノートに書き写すイメージです。それをAIが会議中に自動でやってくれます。",
+   "context": "Google Meetの会議で、文字起こしとAIのメモ取りが使える言葉が8言語から25言語に増えました。日本語は前から使えるので、海外の人との会議で便利になる変化です。"
+  }
+ },
+ "sources": [
+  "https://claude.com/changelog",
+  "https://claude.com/changelog/claude-tag-in-slack-is-generally-available",
+  "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+  "https://claude.com/changelog/intuit-quickbooks-in-claude",
+  "https://www.anthropic.com/news",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/news/",
+  "https://openai.com/index/millennium-expands-openai-access/",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://blog.google/rss/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://gemini.google/release-notes/",
+  "https://ai.google.dev/gemini-api/docs/changelog",
+  "https://deepmind.google/blog/",
+  "https://manus.im/blog"
+ ]
+}

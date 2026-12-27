@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-06",
+ "period": "12/5朝〜12/6朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "other", "text": "AnthropicとOpenAIが共同声明。開発中のAIをテストする中で、ネットで使われている暗号の一部に弱点を見つけ、米国政府に報告したと発表しました。"},
+  {"svc": "gpt", "text": "ChatGPT Proで、次に送るメッセージをAIが提案してくれる「予測」機能が正式版に（まずCodexアプリから）。"}
+ ],
+ "services": {
+  "claude": {"head": "", "items": [], "none": "新しい公式発表なし（暗号についてのOpenAIとの共同声明は「その他」に掲載）"},
+  "gpt": {"head": "次のメッセージをAIが提案", "items": [
+   {
+    "title": "[[pred|Composer predictions]]が正式版に（12/4付）",
+    "body": "ChatGPTの[[pro|Pro]]プランで、返事のあとに「次はこう聞いたら？」という文をAIが提案し、Tabキー（スマホはスペース）で入力欄に入れられるように。まず[[codex|Codex]]のデスクトップアプリから使え、提案を出すだけなら使用回数にも数えられません。",
+    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+   }
+  ], "none": ""},
+  "gem": {"head": "", "items": [], "none": "新しい公式発表なし（12/3のMedGemma 2・Gemini APIの新機能などが最新）"},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（11/20のゲーム作りガイド記事が最新）"},
+  "other": {"head": "", "items": [
+   {
+    "title": "AnthropicとOpenAIが[[crypto|暗号]]について共同声明",
+    "body": "両社の研究者が、まだ公開していないAIをテストする中で、ネットの[[crypto|暗号]]の一部に数学的な[[vuln|弱点]]を別々に見つけ、米国政府に報告しました。[[pqc|耐量子暗号]]の[[nist|NIST]]標準には影響せず、いますぐの危険はないとのこと。両社は自社システムの耐量子暗号への切り替えを2027年前半までに急ぎ、AIが暗号破りに悪用されないよう守りも強めます。",
+    "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+   }
+  ], "none": ""}
+ },
+ "glossary": [
+  {"group": "🔐 家の鍵でたとえると（暗号の共同声明）", "keys": ["crypto", "vuln", "pqc", "nist"]},
+  {"group": "📱 スマホの予測変換でたとえると（ChatGPT）", "keys": ["pred", "pro", "codex"]}
+ ],
+ "terms": {
+  "crypto": {
+   "name": "暗号（インターネットの暗号）",
+   "mean": "ネットでやりとりする情報を、関係ない人には読めないように「ぐちゃぐちゃに変換」して守る技術。",
+   "analogy": "家の「鍵」のようなものです。ネットショッピングでカード番号を送るときやLINEでメッセージを送るとき、データは鍵のかかった箱に入って運ばれています。合鍵（正しい鍵）を持っている相手だけが箱を開けて中身を読めます。",
+   "context": "今回は、この鍵の一部に「思ったより開けやすいかもしれない」弱点がある、とAIのテスト中に分かった、という話です。鍵の仕組み（数学）そのものに昔からあった弱点だそうです。"
+  },
+  "vuln": {
+   "name": "弱点（脆弱性）",
+   "mean": "本来は守られているはずのものが、破られてしまうかもしれない「穴」や「すき」。",
+   "analogy": "さっきの家の鍵でいうと、「この型の鍵は、特殊なやり方をすると合鍵なしでも開いてしまうかも」と分かったようなものです。泥棒に知られる前に見つけられれば、鍵を付け替える時間が稼げます。",
+   "context": "両社は、悪い人に悪用されないよう見つけ方や詳しい時期は公開せず、まず米国政府に知らせました。「早く見つかったおかげで守る側が準備できる」という考え方です。"
+  },
+  "pqc": {
+   "name": "耐量子暗号（ポスト量子暗号）",
+   "mean": "将来とても強力なコンピューター（量子コンピューター）が登場しても破られにくいように作られた、新しいタイプの暗号。",
+   "analogy": "さっきの家の鍵でいうと、「未来のすごい工具でもこじ開けられない、新型の鍵」です。古い型の鍵に弱点が見つかったので、「新型の鍵への付け替えを早めよう」となっているわけです。",
+   "context": "今回見つかった弱点は、この新型の鍵には影響しないとのこと。両社は自分たちのシステムを2027年前半までに新型の鍵へ切り替えると発表しました。"
+  },
+  "nist": {
+   "name": "NIST（米国国立標準技術研究所）",
+   "mean": "アメリカ政府の機関で、長さや重さ、そして暗号などの「みんなが使う正式な基準」を決めているところ。",
+   "analogy": "さっきの家の鍵でいうと、「この型の鍵なら安心です」とお墨付きを出す、鍵の品質検査のえらい団体です。多くの会社や国がその基準に合わせて鍵を作ります。",
+   "context": "NISTが決めた新型の鍵（耐量子暗号）の基準は今回の弱点の影響を受けないので、「その基準に早く切り替えよう」というのが声明の結論です。"
+  },
+  "pred": {
+   "name": "Composer predictions（入力の予測）",
+   "mean": "ChatGPTが返事をしたあと、あなたが次に送りそうなメッセージをAIが先回りして提案してくれる機能。",
+   "analogy": "スマホの予測変換の「文まるごと版」です。「あした」と打つと「明日の予定」が候補に出るように、ChatGPTの返事を読んだあとに「じゃあ具体例を見せて」のような次の一言が薄く出てきて、キー1つで入力欄に入れられます。",
+   "context": "これまでお試し（ベータ）でしたが正式版になりました。提案を出すこと自体はタダで、使用回数のカウントにも入りません。もちろん気に入らなければ自分で書き換えられます。"
+  },
+  "pro": {
+   "name": "ChatGPT Pro",
+   "mean": "ChatGPTのいちばん上の個人向け有料プラン。新しい機能が早めに使えることが多い。",
+   "analogy": "さっきの予測変換でいうと、スマホの新しい予測変換機能を「最上位プランの人から先に配る」ようなものです。まずはそこで試して、問題がなければ広げていく流れです。",
+   "context": "予測機能は、まず18歳以上のProプラン個人ユーザー向けに提供されています。"
+  },
+  "codex": {
+   "name": "Codex（コーデックス）",
+   "mean": "OpenAIの、プログラム（コード）を書いたり直したりするのを手伝うAIのツール。",
+   "analogy": "さっきの予測変換でいうと、「まずはプログラミング用のキーボードアプリから新機能を入れてみた」という感じです。プログラムを書く人は次々に指示を出すので、次の一言の提案が特に役立ちます。",
+   "context": "予測機能はまずCodexのデスクトップアプリで使え、これからChatGPT Work（仕事向けChatGPT）のパソコン・Web・スマホにも順番に広がる予定です。"
+  }
+ },
+ "sources": [
+  "https://www.anthropic.com/news/joint-statement-cryptography",
+  "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+  "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "https://claude.com/changelog",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://www.anthropic.com/news",
+  "https://openai.com/news/",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://blog.google/rss/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://gemini.google/release-notes/",
+  "https://deepmind.google/blog/",
+  "https://manus.im/blog"
+ ]
+}

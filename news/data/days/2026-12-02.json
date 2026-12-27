@@ -1,0 +1,119 @@
+{
+ "date": "2026-12-02",
+ "period": "12/1朝〜12/2朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {"svc": "claude", "text": "Apple WatchからClaudeと声で会話できるように。無料プランを含むすべてのプランで使えます。"},
+  {"svc": "gpt", "text": "OpenAIがAmazon（AWS）との協力を拡大。会社のシステムの弱点探しに強いAIを、AWS経由で使えるように。"}
+ ],
+ "services": {
+  "claude": {"head": "Apple WatchからClaudeと声で話せるように", "items": [
+   {
+    "title": "Claude for Apple Watch が登場",
+    "body": "Apple WatchでClaudeと[[voice|音声会話]]ができるように。Free〜Enterpriseまで全プランが対象で、スマホを出さずに手首から質問できます。",
+    "url": "https://support.claude.com/en/articles/12138966-release-notes"
+   },
+   {
+    "title": "月ごとの[[reflect|振り返り]]に「Claudeと過ごした時間」",
+    "body": "設定の「Reflect」ページの月のまとめに、Claudeを使った時間の目安が出るように（11月22日以降の分）。",
+    "url": "https://support.claude.com/en/articles/12138966-release-notes"
+   },
+   {
+    "title": "[[managed|Claude Managed Agents]]がAmazonの[[bedrock|Bedrock]]でも[[beta|ベータ版]]に",
+    "body": "Claudeに長い作業を任せる[[agent|エージェント]]の仕組みが、Amazonのクラウド経由でも使えるように。AWSを使っている会社は、いつもの契約・管理のまま導入できます。",
+    "url": "https://platform.claude.com/docs/en/release-notes/overview"
+   }
+  ], "none": ""},
+  "gpt": {"head": "AWSと協力拡大、弱点探しのAIをAWSで", "items": [
+   {
+    "title": "OpenAIとAWSが協力を拡大（re:Invent）",
+    "body": "システムの[[vuln|脆弱性]]探しや[[redteam|攻撃役のテスト]]に強いAI（GPT-6 Cyberなど）を、対象の会社がAWS経由で使えるように。対象業種の会社には1社5万ドル分の[[credit|クレジット]]も配り、OpenAIのエージェントをAWSで動かす仕組みも[[preview|プレビュー版]]で公開しました。",
+    "url": "https://openai.com/index/openai-aws-reinvent-2026/"
+   }
+  ], "none": ""},
+  "gem": {"head": "", "items": [], "none": "新しい公式発表なし（11/30の検索履歴の設定は前日に掲載済み）"},
+  "manus": {"head": "", "items": [], "none": "新しい公式発表なし（11/20のゲーム作りガイド記事が最新）"}
+ },
+ "glossary": [
+  {"group": "⌚ 腕時計の通話でたとえると（Claude for Apple Watch）", "keys": ["voice"]},
+  {"group": "📔 部活の練習日誌でたとえると（Claudeの振り返り）", "keys": ["reflect"]},
+  {"group": "🏪 フランチャイズのお店でたとえると（Claude Managed Agents）", "keys": ["agent", "managed", "bedrock", "beta"]},
+  {"group": "🏠 家の防犯チェックでたとえると（ChatGPT×AWS）", "keys": ["vuln", "redteam", "credit", "preview"]}
+ ],
+ "terms": {
+  "voice": {
+   "name": "音声会話",
+   "mean": "文字を打つかわりに、声で話しかけて、声で返事をもらう使い方。",
+   "analogy": "LINEでメッセージを打つかわりに、電話でしゃべるようなものです。手がふさがっているときや、歩きながらでも話しかけるだけで済みます。今回はそれが腕時計でできるので、スマホをカバンから出さなくても、手首に向かって「今日のバイトの持ち物なんだっけ？」と聞けるイメージです。",
+   "context": "Apple WatchからClaudeに声で質問して、声で答えてもらえるようになりました。無料プランでも使えます。"
+  },
+  "reflect": {
+   "name": "Reflect（振り返り）ページ",
+   "mean": "Claudeの設定の中にある、自分の使い方を月ごとにまとめて見られるページ。",
+   "analogy": "部活の練習日誌の「今月のまとめ」ページのようなものです。今月どんな練習をしたかに加えて、今回から「今月は合計これくらいの時間練習した」という目安も書き込まれるようになった、という感じです。",
+   "context": "月のまとめに「Claudeと過ごした時間の目安」が表示されるようになりました。集計は11月22日以降の分からです。使いすぎていないか、どれくらい頼っているかを知る手がかりになります。"
+  },
+  "agent": {
+   "name": "エージェント",
+   "mean": "質問に答えるだけでなく、目的に向けていくつもの作業を自分で順番に進めてくれるAI。",
+   "analogy": "フランチャイズのお店でたとえると、「店長に任せられるベテランのバイトさん」です。「明日の開店準備しておいて」と頼むだけで、発注・品出し・掃除を自分で段取りして進めてくれます。ふつうのAIが「聞かれたことに答える店員」なら、エージェントは「仕事を丸ごと任せられる店員」です。",
+   "context": "Claudeに長い作業を任せるこの仕組みを、Amazonのクラウドの上でも動かせるようになりました。"
+  },
+  "managed": {
+   "name": "Claude Managed Agents",
+   "mean": "さっきのエージェントを動かすための設備や管理を、まとめて用意してくれる開発者向けのサービス。",
+   "analogy": "さっきのお店でいうと、「本部が店舗・レジ・制服・マニュアルを全部そろえてくれるフランチャイズの仕組み」です。会社は自分で一から店を建てなくても、ベテランバイトさん（エージェント）にすぐ働いてもらえます。",
+   "context": "この「本部がそろえてくれる仕組み」が、Anthropicの窓口だけでなくAmazonのクラウドからも申し込めるようになりました。"
+  },
+  "bedrock": {
+   "name": "Amazon Bedrock（ベッドロック）",
+   "mean": "Amazon（AWS）が提供する、いろいろな会社のAIをまとめて使えるクラウドのサービス。",
+   "analogy": "さっきのフランチャイズでいうと、「大きなショッピングモール」です。モールにはいろいろなお店（各社のAI）が入っていて、モールの会員カード（AWSの契約）があれば、支払いも入館証もモールでまとめて済みます。",
+   "context": "Claudeのエージェントの仕組みがこのモールにも出店した形です。料金はAWSが請求し、誰が使えるかもAWSの仕組みで管理できるので、すでにAWSを使っている会社は導入しやすくなります。"
+  },
+  "beta": {
+   "name": "ベータ版",
+   "mean": "ほぼ完成しているけれど、まだ試験中のバージョン。",
+   "analogy": "さっきのモールでいうと、「プレオープン中のお店」です。もう買い物はできるけれど、メニューや営業時間がこれから変わったり、ちょっとした不具合があったりするかもしれません。",
+   "context": "Amazonのクラウドで使えるClaude Managed Agentsは、まだこのプレオープン（ベータ版）の段階です。"
+  },
+  "vuln": {
+   "name": "脆弱性（ぜいじゃくせい）",
+   "mean": "ソフトやシステムにある、悪い人に入りこまれたり悪用されたりするおそれのある弱点。",
+   "analogy": "家の防犯でたとえると、「カギのかかっていない窓」や「壊れかけた裏口」です。住んでいる人は気づかなくても、泥棒はそこから入ってきます。早く見つけてふさぐのが大事です。",
+   "context": "OpenAIの防犯向けAIは、会社のシステムの中から「本当に入られてしまう窓」を見つけ、どれから直すべきか順番をつける手伝いをします。"
+  },
+  "redteam": {
+   "name": "レッドチーム（攻撃役のテスト）",
+   "mean": "わざと攻撃する側の立場になって、システムの守りが本当に効くか試すこと。",
+   "analogy": "さっきの家の防犯でいうと、「プロに泥棒役をやってもらって、本当に家に入れるか試してもらう」ことです。実際に試すと、カギをかけ忘れがちな窓（脆弱性）や、警報が鳴らない場所が分かります。",
+   "context": "AWSを使う一部の会社が、この泥棒役をAI（GPT-6 Cyber）にやってもらえるようになりました。銀行のJPモルガンもこの使い方をしていると紹介されています。"
+  },
+  "credit": {
+   "name": "クレジット（利用クレジット）",
+   "mean": "サービスの料金にあてられる、前払いのポイントのようなもの。",
+   "analogy": "さっきの防犯チェックでいうと、「防犯診断の無料券」です。対象の会社は1社あたり5万ドル（約750万円）分の無料券をもらえて、そのぶんは料金を払わずに防犯向けAIを試せます。",
+   "context": "電気・水道・医療のような生活に欠かせない業種の会社が対象で、OpenAIが費用を出します。2027年3月31日までに使う必要があります。"
+  },
+  "preview": {
+   "name": "プレビュー版",
+   "mean": "正式に始まる前に、先に試せるように公開された版。",
+   "analogy": "さっきの防犯でいうと、「新しい防犯サービスのお試し期間」です。誰でも申し込めるけれど、内容や料金は正式スタートまでに変わるかもしれません。",
+   "context": "OpenAIのエージェントをAWSの上で動かす仕組み（Amazon Bedrock Managed Agents for OpenAI）が、このお試し期間として公開されました。長い作業でも流れを覚えたまま進められるのが特徴です。"
+  }
+ },
+ "sources": [
+  "https://support.claude.com/en/articles/12138966-release-notes",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://www.anthropic.com/news",
+  "https://openai.com/news/",
+  "https://openai.com/index/openai-aws-reinvent-2026/",
+  "https://openai.com/products/release-notes/",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://blog.google/rss/",
+  "https://workspaceupdates.googleblog.com/",
+  "https://gemini.google/release-notes/",
+  "https://aistudio.google.com/docs/changelog",
+  "https://deepmind.google/discover/blog/",
+  "https://manus.im/blog"
+ ]
+}
