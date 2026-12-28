@@ -1,0 +1,103 @@
+{
+ "date": "2026-12-29",
+ "period": "12/28朝〜12/29朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {
+   "svc": "gem",
+   "text": "Googleが、新年の目標を続けるためのAI検索の使い方6つを紹介。運動の計画、節約ごはんの献立、英会話の練習などです。"
+  },
+  {
+   "svc": "gpt",
+   "text": "【未確認】ChatGPTのCodexで、iPhoneアプリをスマホだけで試作できるようになったという情報があります（公式ページは開けず、確認中）。"
+  }
+ ],
+ "services": {
+  "claude": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（更新履歴の最新は12/22）"
+  },
+  "gpt": {
+   "head": "",
+   "items": [],
+   "none": "公式ページで確認できた新しい発表なし（気になる情報は「未確認」へ）"
+  },
+  "gem": {
+   "head": "新年の目標を助けるAI検索の使い方",
+   "items": [
+    {
+     "title": "新年の目標を続ける、Google検索の使い方6つ",
+     "rel": {
+      "level": "part",
+      "text": "アメリカ限定の機能も混ざる。日本で使えるかは公式で確認を"
+     },
+     "body": "[[aimode|AIモード]]の[[canvas|Canvas]]で運動の計画を作る、買い物リストつきの節約献立を頼む、Google翻訳の「練習」で自分のレベルに合った会話練習をする、といった使い方をまとめています。",
+     "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/"
+    }
+   ],
+   "none": ""
+  },
+  "manus": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（ブログの最新は12/8）"
+  }
+ },
+ "glossary": [
+  {
+   "group": "🏃 部活のマネージャーでたとえると（Google）",
+   "keys": [
+    "aimode",
+    "canvas"
+   ]
+  },
+  {
+   "group": "🍳 キッチンでたとえると（ChatGPT・未確認）",
+   "keys": [
+    "codexcloud"
+   ]
+  }
+ ],
+ "terms": {
+  "aimode": {
+   "name": "AIモード（Google検索）",
+   "mean": "検索結果のリンクを並べる代わりに、AIが質問の答えをまとめてくれるGoogle検索の使い方。",
+   "analogy": "ふつうの検索が「参考書の場所を教えてくれる図書館の人」だとすると、AIモードは「参考書を読んで要点をまとめてくれる部活のマネージャー」です。「練習メニューどうしよう」と相談すれば、案を考えて答えてくれます。",
+   "context": "運動や献立、旅行などの計画を、検索しながらそのまま相談できるのがポイントです。"
+  },
+  "canvas": {
+   "name": "Canvas（キャンバス）",
+   "mean": "AIと一緒に、計画表や文書を作って直していける作業スペース。",
+   "analogy": "さっきのマネージャーが使う「ホワイトボード」です。口で答えて終わりではなく、1週間の練習表をボードに書き出してくれて、「水曜は休みにして」と言えばその場で書き直してくれます。",
+   "context": "記事では、ハーフマラソンなどに向けた自分専用のトレーニング予定を作る例が紹介されています。"
+  },
+  "codexcloud": {
+   "name": "Codex Cloud（コーデックス・クラウド）",
+   "mean": "自分のパソコンではなく、OpenAI側のコンピューターでプログラムを作ってもらう使い方。",
+   "analogy": "家にキッチンがなくても、貸しキッチンにいる料理人に「こういうの作って」と頼み、できあがりを見ながら「もう少し甘く」と注文できるようなものです。ただし、お店で売る（iPhoneに入れる）には別の手続きが必要です。",
+   "context": "本当なら、Macを持っていなくても、スマホからiPhoneアプリの見本を作って試せるようになります。"
+  }
+ },
+ "sources": [
+  "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+  "https://claude.com/changelog",
+  "https://www.anthropic.com/news",
+  "https://www.anthropic.com/research",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/news/rss.xml",
+  "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://blog.google/rss/",
+  "https://gemini.google/release-notes/",
+  "https://aistudio.google.com/docs/changelog",
+  "https://workspaceupdates.googleblog.com/",
+  "https://manus.im/blog",
+  "https://deepmind.google/blog/"
+ ],
+ "unconfirmed": [
+  {
+   "text": "OpenAIの開発者向け掲示板に「iPhoneアプリをiPhoneで作って試せる」という告知が出たようです。[[codexcloud|Codex Cloud]]に作りたいアプリを言葉で頼むと、チャットの横で動く見本を見ながら直せるとのこと。対象はPlus・Pro・Businessで、本物のiPhoneに入れるにはMacが必要と報じられています。",
+   "url": "https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446"
+  }
+ ]
+}
