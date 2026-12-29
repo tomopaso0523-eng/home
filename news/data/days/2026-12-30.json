@@ -1,0 +1,152 @@
+{
+ "date": "2026-12-30",
+ "period": "12/29朝〜12/30朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {
+   "svc": "gem",
+   "text": "Googleが不正アクセスを受け、AI「Gemini 4」の2つのモデルのコードの一部がコピーされたと発表。利用者のデータが見られた形跡はないとしています。"
+  },
+  {
+   "svc": "gpt",
+   "text": "OpenAIが、ブラウザで動く3Dゲームに「本物っぽい音」をつける作り方を、頼み方の例つきで公開しました。"
+  },
+  {
+   "svc": "manus",
+   "text": "Manusの検証では、AIが書いた調査レポート469本のうち約4本に1本で、本文に事実の間違いがありました。"
+  }
+ ],
+ "services": {
+  "claude": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（更新履歴の最新は12/22）"
+  },
+  "gpt": {
+   "head": "3Dゲームに立体的な音をつける作り方",
+   "items": [
+    {
+     "title": "3Dの世界に「動くと変わる音」をつけるコツ",
+     "rel": {
+      "level": "part",
+      "text": "音づくりは有料プランだけ。自作ゲームの参考に、読むのは無料"
+     },
+     "body": "[[codex|Codex]]に場面を言葉で伝えると、AIが効果音を作り、自分で聞いて作り直します。近づくと大きく、離れると後ろへ遠ざかる[[spatial|立体音響]]の例として、宇宙ステーションを再現した作品と、実際の頼み方が載っています。",
+     "url": "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better"
+    }
+   ],
+   "none": ""
+  },
+  "gem": {
+   "head": "Gemini 4のコードが不正にコピーされる",
+   "items": [
+    {
+     "title": "Googleに不正アクセス。AIモデルのコードがコピーされる",
+     "rel": {
+      "level": "read",
+      "text": "利用者データへの影響は確認されず。Geminiは普段どおり使える"
+     },
+     "body": "12/24〜25に、社員の[[credential|ログイン情報]]にかかわる弱点を突かれ、[[testenv|テスト環境]]からGemini 4 HydrogenとCarbonのコードがコピーされました。侵入はすでに止め、モデルの改ざんや未公開モデルへの侵入の形跡もなく、捜査機関と協力して調査中です。",
+     "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    },
+    {
+     "title": "Googleの2026年を60の発表でふり返り",
+     "rel": {
+      "level": "read",
+      "text": "1年のAIの流れをざっと知りたいときに"
+     },
+     "body": "Gemini 4やPixel 11など、2026年の主なAI発表60個を月ごとに並べたまとめ記事が出ました。",
+     "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+    }
+   ],
+   "none": ""
+  },
+  "manus": {
+   "head": "AIレポートの約4本に1本に間違い",
+   "items": [
+    {
+     "title": "AIの調査レポート、要約は正しくても本文に間違い",
+     "rel": {
+      "level": "read",
+      "text": "レポートにAIを使うなら、本文の数字も元のページで確認を"
+     },
+     "body": "Manusが、作業ごとに合うAIを選ぶための[[eval|テスト方法]]を公開。469本を調べると117本で本文に事実の間違いがあり、題名や要約、結論の確認では1つも見つかっていませんでした。",
+     "url": "https://manus.im/blog/how-manus-evaluates-models-across-tasks"
+    }
+   ],
+   "none": ""
+  }
+ },
+ "glossary": [
+  {
+   "group": "🏫 学校の先生のカギでたとえると（Google）",
+   "keys": [
+    "credential",
+    "testenv"
+   ]
+  },
+  {
+   "group": "👻 お化け屋敷づくりでたとえると（ChatGPT）",
+   "keys": [
+    "codex",
+    "spatial"
+   ]
+  },
+  {
+   "group": "📝 レポートの採点でたとえると（Manus）",
+   "keys": [
+    "eval"
+   ]
+  }
+ ],
+ "terms": {
+  "credential": {
+   "name": "ログイン情報（認証情報）",
+   "mean": "本人だと証明するための、IDやパスワードなどの情報。",
+   "analogy": "学校でいうと、先生が持っている「準備室のカギ」です。カギそのものや、カギの管理のすきを突かれると、ドアを壊さなくても中に入られてしまいます。",
+   "context": "今回は、Google社員のログイン情報にかかわる弱点が悪用されました。内部の人が手を貸した形跡はないとしています。"
+  },
+  "testenv": {
+   "name": "テスト環境",
+   "mean": "本番のサービスとは切り離して、試すために用意した場所。",
+   "analogy": "さっきの学校でいうと、教室とは別棟の「準備室」です。準備室に入られて教材のコピーは取られましたが、生徒の名簿が置いてある職員室や、ふだんの教室には入られていない、という状況です。",
+   "context": "盗まれたのはこの場所にあったモデルのコードで、利用者のデータや学習データに触れられた形跡はないとしています。"
+  },
+  "codex": {
+   "name": "Codex（コーデックス）",
+   "mean": "プログラムを書いたり直したりしてくれる、OpenAIのAI。",
+   "analogy": "文化祭のお化け屋敷でいうと、通路も仕掛けも作ってくれる「何でも係」です。「暗い廊下で、後ろから足音」と伝えれば、仕掛けも音も用意し、自分で歩いて確かめて作り直してくれます。",
+   "context": "記事では、作った音をAIが自分で聞き、小さすぎたので録り直しを頼む、という流れが紹介されています。"
+  },
+  "spatial": {
+   "name": "立体音響",
+   "mean": "音が鳴っている方向や距離まで感じられるようにする技術。",
+   "analogy": "さっきのお化け屋敷で、右後ろから足音が近づいてきて、左前へ抜けていく感じです。ただ大きな音を流すより、「どこにいるか」が分かるほうがずっとリアルになります。",
+   "context": "ブラウザだけで動く作品でも、ヘッドホンをつけると音の位置が分かるように作れます。自作ゲームの雰囲気づくりに役立ちます。"
+  },
+  "eval": {
+   "name": "評価テスト（エバル）",
+   "mean": "AIの出来ばえを、決まった基準で調べるテスト。",
+   "analogy": "レポートの採点で、「なんとなく80点」とつけるのではなく、「事実は合っているか」「読みやすいか」「参考文献はちゃんとしているか」と項目ごとに見る採点表です。表紙と要約だけ見て丸をつけると、中身の間違いを見逃します。",
+   "context": "Manusは項目を分けて調べたことで、要約が正しくても本文に間違いがあるレポートを見つけられました。"
+  }
+ },
+ "sources": [
+  "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+  "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+  "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+  "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better",
+  "https://manus.im/blog/how-manus-evaluates-models-across-tasks",
+  "https://claude.com/changelog",
+  "https://www.anthropic.com/news",
+  "https://www.anthropic.com/research",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/news/rss.xml",
+  "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://blog.google/rss/",
+  "https://gemini.google/release-notes/",
+  "https://aistudio.google.com/docs/changelog",
+  "https://workspaceupdates.googleblog.com/",
+  "https://manus.im/blog"
+ ]
+}
