@@ -14,3 +14,4 @@ https://minervalab.jp のソースです。
 - [soon soon](https://minervalab.jp/soonsoon/) — ふたりの次の楽しみまでの日数を静かに眺める共有カウントダウン（合言葉付きURLで2人共有・Supabase）
 - [AIニュース](https://minervalab.jp/news/) — Claude・ChatGPT・Gemini・Manusの公式発表を毎朝まとめる日刊ニュース（用語はタップで解説、毎朝7時に自動更新）
 - [アホ毛3mm](https://minervalab.jp/ahoge/) — 寝ている猫のアホ毛のちょうど上を撃ち抜く精密射撃ゲーム。連続チャレンジ・今日の1発・指令モード・極秘任務、猫図鑑6匹、猫の夢をのぞく夢日記18枚、称号20個（記録は端末内）
+- [50秒キッチン](https://minervalab.jp/kitchen50/) — 実際のバーガー厨房の工程（焼く・のせる・包む・ポテト）を再現し、速さとズレ1mmを競う3Dゲーム。大会5戦・今日のオーダー・ラッシュ・挑戦状リンク（記録は端末内）
