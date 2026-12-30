@@ -68,12 +68,12 @@ const W0=15.9;
 
 // ===== 2段用の紙箱 =====
 export class Box{
-  constructor(rec){this.g=new THREE.Group();const face=(tex)=>MS({color:tex?'#fff':'#0f5a50',map:tex||null,roughness:.55,side:THREE.DoubleSide});
+  constructor(rec){this.g=new THREE.Group();const face=(tex)=>MS({color:tex?'#fff':'#0f5a50',map:tex||null,roughness:.55});const inn=MS({color:'#e6d3a6',roughness:.85,side:THREE.BackSide});
     const side=ctex(512,128,(c)=>{c.fillStyle='#0f5a50';c.fillRect(0,0,512,128);c.fillStyle='#ffb92e';for(let i=0;i<9;i++)c.fillRect(i*62+6,0,14,128);c.fillStyle='#0f5a50';c.fillRect(90,24,332,80);c.fillStyle='#fff3d6';c.font=`46px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText(rec.label,256,66,310)});
     const top=ctex(512,512,(c)=>{c.fillStyle='#0f5a50';c.fillRect(0,0,512,512);c.strokeStyle='#ffb92e';c.lineWidth=16;c.strokeRect(28,28,456,456);F.owl(c,256,200,120);c.fillStyle='#ffb92e';c.font=`56px ${FONT}`;c.textAlign='center';c.fillText(rec.label,256,408,420)});
-    const tray=(h,sg,lid)=>{const t=new THREE.Group(),A=5.75,B=6.15;const q=(p,uv,m)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();t.add(mesh(g,m))};
+    const tray=(h,sg,lid)=>{const t=new THREE.Group(),A=5.75,B=6.15;const q=(p,uv,m)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();t.add(mesh(g,m),mesh(g,inn))};
       const uv=lid?[1,1,0,1,0,0,1,0]:[0,0,1,0,1,1,0,1];const sm=face(side);q([-A,0,A,A,0,A,B,h,B,-B,h,B],uv,sm);q([A,0,-A,-A,0,-A,-B,h,-B,B,h,-B],uv,sm);q([-A,0,-A,-A,0,A,-B,h,B,-B,h,-B],uv,sm);q([A,0,A,A,0,-A,B,h,-B,B,h,B],uv,sm);
-      const tm=lid?face(top):face();q([-A,.03,-A,A,.03,-A,A,.03,A,-A,.03,A],lid?[1,0,0,0,0,1,1,1]:[0,0,1,0,1,1,0,1],tm);return t};
+      const tm=lid?face(top):face();q([-A,.03,-A,A,.03,-A,A,.03,A,-A,.03,A],lid?[1,1,0,1,0,0,1,0]:[0,0,1,0,1,1,0,1],tm);return t};
     this.base=tray(2.3,1,false);this.base.position.x=6.3;this.lid=new THREE.Group();const l=tray(2.3,-1,true);l.position.x=-6.3;this.lid.add(l);this.l=l;this.g.add(this.base,this.lid);this.close(0)}
   close(t){this.lid.position.y=2.3*ss(0,1,t);this.lid.rotation.z=-Math.PI*t;this.l.scale.y=lerp(1,3.2,ss(.1,.8,t));this.l.position.y=lerp(0,-2.3*3.2,ss(.1,.9,t))*1}
 }
