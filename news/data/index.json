@@ -1,6 +1,11 @@
 {
  "days": [
   {
+   "date": "2027-01-02",
+   "highlight": "Anthropicが、Claudeのチャットの「題名」などを、不正防止の会社にまちがって送っていたと発表。会話の全文は送っていないとしています。",
+   "total": 1
+  },
+  {
    "date": "2027-01-01",
    "highlight": "あけましておめでとうございます。大みそかは、Claude・ChatGPT・Gemini・Manusとも新しい公式発表はありませんでした。",
    "total": 0

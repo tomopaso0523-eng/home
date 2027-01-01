@@ -1,0 +1,103 @@
+{
+ "date": "2027-01-02",
+ "period": "1/1朝〜1/2朝（日本時間）・公式発表のみ",
+ "highlights": [
+  {
+   "svc": "claude",
+   "text": "Anthropicが、Claudeのチャットの「題名」などを、不正防止の会社にまちがって送っていたと発表。会話の全文は送っていないとしています。"
+  },
+  {
+   "svc": "gpt",
+   "text": "【未確認】ChatGPTのパソコン版アプリが、設定をオフにしても書きかけのコードを送っていた不具合が報じられています（公式ページは確認できていません）。"
+  }
+ ],
+ "services": {
+  "claude": {
+   "head": "チャットの題名を外部の会社に誤って共有",
+   "items": [
+    {
+     "title": "チャットの題名などを、外部の会社に誤って送っていた",
+     "rel": {
+      "level": "part",
+      "text": "Web版・PC版の利用者が対象。開き直しとアプリの更新を"
+     },
+     "body": "2024年6月〜2026年12月のWeb版とPC版で、チャットやプロジェクトの題名が[[vendor|不正防止の会社]]Siftに送られていました。題名には[[prompt|プロンプト]]の文がそのまま入ることもあり、一部はスマホの位置情報も含みます。今は修正とデータの削除を進めていて、タブの再読み込み、PC版の再起動、スマホアプリの更新をすすめています。",
+     "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+    }
+   ],
+   "none": ""
+  },
+  "gpt": {
+   "head": "",
+   "items": [],
+   "none": "公式ページで確認できた新しい発表なし（気になる情報は「未確認」へ）"
+  },
+  "gem": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（Google公式ブログの最新は12/29）"
+  },
+  "manus": {
+   "head": "",
+   "items": [],
+   "none": "新しい公式発表なし（ブログの最新は12/28）"
+  }
+ },
+ "glossary": [
+  {
+   "group": "🎓 大学の事務室でたとえると（Claude）",
+   "keys": [
+    "vendor",
+    "prompt"
+   ]
+  },
+  {
+   "group": "📄 レポートの下書きでたとえると（ChatGPT・未確認）",
+   "keys": [
+    "diff"
+   ]
+  }
+ ],
+ "terms": {
+  "vendor": {
+   "name": "不正防止の会社（外部の委託先）",
+   "mean": "にせアカウントや不正な利用を見つけるために、サービスの会社が手伝いを頼んでいる別の会社。",
+   "analogy": "大学の事務室が、なりすまし防止のために頼んでいる「警備会社」です。本来は学生証の番号だけ渡せば足りるのに、相談票の「件名」まで一緒に渡してしまっていた、という状況です。相談の中身そのものは渡していません。",
+   "context": "Anthropicは「Siftにこのデータすべては必要なく、送るべきではなかった」とし、ほかの会社に渡しているデータも点検しています。"
+  },
+  "prompt": {
+   "name": "プロンプト",
+   "mean": "AIに入力する質問やお願いの文章。",
+   "analogy": "さっきの事務室でいうと、相談票に書く「相談内容」です。件名はふつう短い要約ですが、書いた文がそのまま件名になることもあり、そのときは内容の一部が見えてしまいます。",
+   "context": "題名の多くはClaudeが自動でつけた短い要約ですが、プロンプトの言葉がそのまま使われることもあると説明されています。"
+  },
+  "diff": {
+   "name": "差分（ディフ）",
+   "mean": "前の版から、どこをどう変えたかだけを抜き出したもの。",
+   "analogy": "レポートの下書きを直したときの「赤ペンの部分だけ」を集めた紙のようなものです。全文ではなくても、まだ誰にも見せていない書きかけの文が含まれます。",
+   "context": "報告が正しければ、公開前の自作アプリのコードの一部が送られていた可能性があります。パスワードやAPIキーをコードに直接書かないことが、こういうときの備えになります。"
+  }
+ },
+ "sources": [
+  "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+  "https://claude.com/changelog",
+  "https://www.anthropic.com/news",
+  "https://www.anthropic.com/research",
+  "https://platform.claude.com/docs/en/release-notes/overview",
+  "https://openai.com/news/rss.xml",
+  "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://blog.google/rss/",
+  "https://gemini.google/release-notes/",
+  "https://aistudio.google.com/docs/changelog",
+  "https://workspaceupdates.googleblog.com/",
+  "https://manus.im/blog",
+  "https://deepmind.google/blog/"
+ ],
+ "unconfirmed": [
+  {
+   "text": "ChatGPTのパソコン版アプリ（Codex）が、利用状況の送信をオフにしていても、書きかけのコードの[[diff|差分]]をOpenAIに送っていたと、利用者が報告しています。OpenAIの担当者がXで「6月からの不具合で、修正してデータも消した」と認めたと報じられていますが、公式ページでは確認できていません。",
+   "url": "https://github.com/openai/codex/issues/71902"
+  }
+ ]
+}
