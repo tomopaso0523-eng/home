@@ -48,6 +48,32 @@ button{font:inherit;color:inherit}
 .brand span:last-child{font-size:var(--text-foot);font-weight:400;font-variant-numeric:tabular-nums}
 h1{margin:2px 0 var(--s16);padding:0 var(--s4);font-size:var(--text-large);font-weight:700;line-height:1.2;letter-spacing:-.02em;font-feature-settings:"palt"}
 
+/* Notification bell */
+.titlebar{display:flex;align-items:center;justify-content:space-between;gap:var(--s12);margin:2px 0 var(--s16)}
+.titlebar h1{margin:0}
+.bell{all:unset;position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--color-pure-white);box-shadow:var(--shadow-card);color:var(--color-obsidian);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .35s var(--spring)}
+.bell:active{transform:scale(.9);transition-duration:.1s}
+.bell svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bell.on svg .body{fill:currentColor}
+.ask{display:flex;align-items:center;gap:var(--s12);margin-top:var(--s16);padding:var(--s16) var(--s16) var(--s16) var(--s20)}
+.ask[hidden]{display:none}
+.ask p{flex:1;margin:0;font-size:var(--text-sub);line-height:1.5}
+.ask p b{display:block;font-size:var(--text-body);font-weight:600}
+.btn{all:unset;flex:none;box-sizing:border-box;padding:9px 18px;border-radius:var(--r-pill);background:var(--color-obsidian);color:var(--color-fog-white);font-size:var(--text-sub);font-weight:600;line-height:1.4;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .35s var(--spring)}
+.btn:active{transform:scale(.96);transition-duration:.1s}
+.later{all:unset;flex:none;padding:9px 4px;font-size:var(--text-sub);color:var(--color-pewter);cursor:pointer}
+.setrow{display:flex;align-items:center;gap:var(--s16);padding:var(--s16) var(--s20)}
+.setrow p{flex:1;margin:0;font-weight:600;line-height:1.5}
+.setrow p small{display:block;font-size:var(--text-sub);font-weight:400;color:var(--color-pewter)}
+.switch{all:unset;position:relative;flex:none;width:52px;height:32px;border-radius:var(--r-pill);background:var(--fill-press);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s}
+.switch::after{content:"";position:absolute;left:2px;top:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .35s var(--spring)}
+.switch[aria-checked="true"]{background:#34c759}
+.switch[aria-checked="true"]::after{transform:translateX(20px)}
+.switch[disabled]{opacity:.5;cursor:default}
+.note{margin:var(--s12) var(--s20) 0;font-size:var(--text-sub);line-height:1.65;color:var(--color-pewter)}
+.steps{margin:0;padding:var(--s16) var(--s20) var(--s16) 42px;line-height:1.7}
+.steps li+li{margin-top:var(--s8)}
+
 /* Floating glass day bar; content scrolls beneath it */
 .bar-wrap{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--s8));z-index:10;border-radius:var(--r-pill);overflow:hidden;
   background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);
@@ -186,6 +212,7 @@ details[open]>summary .chev{transform:rotate(135deg)}
 .blk p{margin:0;line-height:1.75}
 .blk.mean p{font-size:19px;font-weight:600;line-height:1.55}
 
+.ask{flex-wrap:wrap}.ask p{flex-basis:100%}.ask .later{margin-left:auto;padding-right:var(--s12)}
 @media (max-width:350px){:root{--text-large:30px}.legend li{padding:10px 8px}.mk{padding:2px 7px}.rel{flex-wrap:wrap}}
 @media (min-width:600px){:root{--text-large:44px;--text-section:32px}.matrix{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-transparency:reduce){.bar-wrap{background:var(--color-pure-white);-webkit-backdrop-filter:none;backdrop-filter:none}}
@@ -196,8 +223,10 @@ details[open]>summary .chev{transform:rotate(135deg)}
 <body>
 <div class="wrap">
   <div class="brand"><span id="date">&nbsp;</span><span id="sub">&nbsp;</span></div>
-  <h1 id="h1">AIニュース</h1>
+  <div class="titlebar"><h1 id="h1">AIニュース</h1>
+    <button class="bell" id="bell" aria-label="通知の設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M6 9.5a6 6 0 0 1 12 0c0 5 2 6.5 2 7.5H4c0-1 2-2.5 2-7.5Z"/><path d="M10 20.2a2.2 2.2 0 0 0 4 0"/></svg></button></div>
   <div class="bar-wrap" id="barwrap"><nav class="days" id="days" aria-label="日付をえらぶ"></nav></div><div class="edge"></div>
+  <div class="card ask" id="ask" hidden><p><b>更新を通知で受け取る</b>毎朝のニュースが出たらお知らせします</p><button class="later" id="askno">あとで</button><button class="btn" id="askyes">オンにする</button></div>
   <div id="view"><div class="card state"><div class="skel"></div><div class="skel" style="width:50%"></div></div></div>
   <div class="pager" id="pager" hidden>
     <button id="prev">前の日</button>
@@ -401,11 +430,13 @@ details[open]>summary .chev{transform:rotate(135deg)}
     var d=terms[k]; if(!d) return;
     if(opener) opener.setAttribute('aria-expanded','false');
     opener=btn; btn.setAttribute('aria-expanded','true');
-    tEl.textContent=d.name;
-    cEl.innerHTML='<div class="card blk mean"><span class="label">💡 意味</span><p>'+esc(d.mean)+'</p></div>'+
+    present(d.name,'<div class="card blk mean"><span class="label">💡 意味</span><p>'+esc(d.mean)+'</p></div>'+
       '<div class="card blk"><span class="label">🗒 たとえるなら</span><p>'+esc(d.analogy)+'</p></div>'+
-      '<div class="card blk"><span class="label">📰 このニュースでは</span><p>'+esc(d.context)+'</p></div>';
-    cEl.scrollTop=0;
+      '<div class="card blk"><span class="label">📰 このニュースでは</span><p>'+esc(d.context)+'</p></div>');
+  }
+  function present(title,html){
+    setOpen=false;
+    tEl.textContent=title; cEl.innerHTML=html; cEl.scrollTop=0;
     var wasOpen=isOpen;
     sheet.classList.add('on'); scrim.classList.add('on'); sheet.setAttribute('aria-hidden','false');
     H=height();
@@ -458,8 +489,94 @@ details[open]>summary .chev{transform:rotate(135deg)}
   sheet.addEventListener('pointerup',endDrag);
   sheet.addEventListener('pointercancel',endDrag);
 
+  /* ---- 更新したら読み直す（開きっぱなし・通知が届いたとき） ---- */
+  function takeIndex(j){index=(j.days||[]).slice().sort(function(a,b){return a.date<b.date?1:-1;});}
+  var lastCheck=Date.now();
+  function refresh(openDate){
+    lastCheck=Date.now();
+    return load('data/index.json').then(function(j){
+      var old=index[0]&&index[0].date, atNewest=cur===old; takeIndex(j); if(!index.length)return;
+      var now=index[0].date;
+      if(openDate||now!==old){renderStrip(); if(openDate)delete cache[openDate];
+        var go=openDate&&index.some(function(e){return e.date===openDate;})?openDate:(openDate||atNewest?now:cur);
+        if(go!==cur)pick(go); else show(cur);}
+    }).catch(function(){});
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-lastCheck>60000)refresh();});
+
+  /* ---- 通知（Web Push）。送る側は supabase/news_push.sql ---- */
+  var SB='https://rbmeapmglmjnypfgrrij.supabase.co/rest/v1/rpc/', SBKEY='sb_publishable_7mCo7VvdkvGYO62n2jLykw_O9qpiuPy';
+  var VAPID='BJ6JQ_8yVWE2XedSQwCudk3_mKqlUtfY781hLvH9qbFoZUigs4hsG9-RYpx4dxIf2Uzykv8gLKbRQUNVEgsZsY8';
+  var canPush='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+  var isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var isApp=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  var push={on:false,busy:false,msg:''}, setOpen=false;
+  function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function put(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function rpc(fn,body){
+    return fetch(SB+fn,{method:'POST',headers:{apikey:SBKEY,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
+      if(!r.ok)throw new Error(r.status===404?'setup':'server'); return r.json();});
+  }
+  function bytes(b){var s=atob((b+'==='.slice((b.length+3)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,function(c){return c.charCodeAt(0);});}
+  function ready(){return Promise.race([navigator.serviceWorker.ready,new Promise(function(_,no){setTimeout(function(){no(new Error('sw'));},8000);})]);}
+  function saveSub(sub){var j=sub.toJSON();return rpc('news_push_save',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});}
+  function paintPush(){
+    $('bell').classList.toggle('on',push.on);
+    $('bell').setAttribute('aria-label','通知の設定（'+(push.on?'オン':'オフ')+'）');
+    $('ask').hidden=!(canPush&&isApp&&!push.on&&!push.busy&&Notification.permission==='default'&&!get('news.pushAsk'));
+    if(setOpen&&isOpen)cEl.innerHTML=pushHtml();
+  }
+  function pushHtml(){
+    if(!canPush){
+      if(isIOS&&!isApp)return '<div class="card"><ol class="steps"><li>Safariの<b>共有ボタン</b>（四角から矢印が出ているマーク）を押す</li><li><b>「ホーム画面に追加」</b>を選ぶ</li><li>ホーム画面にできた<b>AIニュース</b>から開いて、もう一度このベルを押す</li></ol></div><p class="note">iPhoneでは、ホーム画面に追加したアプリだけが通知を受け取れます。</p>';
+      return '<p class="note">'+(isIOS?'通知を使うには、iPhoneをiOS 16.4以降に更新してください。':'このブラウザでは通知を使えません。')+'</p>';
+    }
+    if(Notification.permission==='denied')return '<p class="note">通知が「許可しない」になっています。スマホの<b>設定 → 通知 → AIニュース</b>で許可してから、もう一度開いてください。</p>';
+    return '<div class="card setrow"><p>更新を通知で受け取る<small>毎朝のニュースが出たとき</small></p><button class="switch" id="pushsw" role="switch" aria-checked="'+push.on+'" aria-label="更新を通知で受け取る"'+(push.busy?' disabled':'')+'></button></div><p class="note" role="status">'+
+      esc(push.msg||(push.on?'アプリを閉じていても届きます。':'オンにすると、確認の通知が1回届きます。'))+'</p>';
+  }
+  function pushOn(){
+    if(push.busy)return; push.busy=true; push.msg='準備しています…';
+    var asked=Notification.requestPermission(); // タップした直後に呼ぶ（iPhoneの決まり）
+    paintPush();
+    asked.then(function(p){
+      if(p!=='granted')throw new Error(p);
+      return ready().then(function(reg){return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(VAPID)});});}).then(saveSub);
+    }).then(function(){push.on=true;push.msg='オンにしました。確認の通知がまもなく届きます。';put('news.push','on');})
+    .catch(function(e){push.on=false;push.msg=e.message==='default'||e.message==='denied'?'通知が許可されませんでした。':e.message==='setup'?'通知を送る側の準備がまだ終わっていません。':'うまくいきませんでした。電波の良い所でもう一度ためしてください。';
+      if(!(setOpen&&isOpen)&&e.message!=='default')openPush();})
+    .then(function(){push.busy=false;paintPush();});
+  }
+  function pushOff(){
+    if(push.busy)return; push.busy=true; put('news.push','off'); paintPush();
+    ready().then(function(reg){return reg.pushManager.getSubscription();}).then(function(s){
+      if(!s)return; return rpc('news_push_delete',{p_endpoint:s.endpoint}).catch(function(){}).then(function(){return s.unsubscribe();});
+    }).catch(function(){}).then(function(){push.on=false;push.busy=false;push.msg='オフにしました。';paintPush();});
+  }
+  function openPush(){
+    if(opener)opener.setAttribute('aria-expanded','false');
+    opener=$('bell'); setOpen=true; if(!push.busy&&!push.on&&push.msg==='オフにしました。')push.msg='';
+    present('通知',pushHtml()); setOpen=true;
+  }
+  $('bell').onclick=openPush;
+  $('askyes').onclick=function(){put('news.pushAsk','1');pushOn();};
+  $('askno').onclick=function(){put('news.pushAsk','1');paintPush();};
+  cEl.addEventListener('click',function(e){if(e.target.closest('#pushsw')){if(push.on)pushOff();else pushOn();}});
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});
+    navigator.serviceWorker.addEventListener('message',function(e){
+      var d=e.data||{}; if(d.type==='news-refresh')refresh(); else if(d.type==='news-open')refresh(d.date||(index[0]&&index[0].date));
+    });
+  }
+  paintPush();
+  // 前にオンにした端末は、開くたびに登録を確かめ直す（期限切れ対策）
+  if(canPush&&Notification.permission==='granted'&&get('news.push')==='on'){
+    ready().then(function(reg){return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes(VAPID)});});})
+      .then(function(s){push.on=true;paintPush();return saveSub(s);}).catch(function(){});
+  }
+
   load('data/index.json').then(function(j){
-    index=(j.days||[]).slice().sort(function(a,b){return a.date<b.date?1:-1;});
+    takeIndex(j);
     if(!index.length){$('view').innerHTML='<div class="card state">まだニュースがありません。</div>';return;}
     renderStrip(); route(false);
   }).catch(function(){
