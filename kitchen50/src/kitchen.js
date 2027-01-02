@@ -1,7 +1,7 @@
 // 厨房のセット（作業台・ビン・トースター・ソースガン・包み紙・箱）
 import {THREE,M,MS,MP,mesh,rbox,ctex,rnd,clamp,lerp,ss,scene,keep,map} from './gfx.js';
 import * as F from './food.js';
-import {ING} from './data.js';
+import {ING,nm} from './data.js';
 export const FONT='"Dela Gothic One","Hiragino Kaku Gothic StdN","Hiragino Sans",sans-serif';
 
 const tileT=ctex(256,256,(g,w)=>{g.fillStyle='#0a3c37';g.fillRect(0,0,w,w);for(let y=0;y<4;y++)for(let x=-1;x<3;x++){const v=Math.random()*14-7;g.fillStyle=`rgb(${22+v},${104+v},${94+v})`;g.fillRect(x*128+(y%2)*64+3,y*64+3,122,58);g.fillStyle='rgba(255,255,255,.07)';g.fillRect(x*128+(y%2)*64+3,y*64+3,122,6)}},{rep:[7,4]});
@@ -27,11 +27,11 @@ export function gun(k){// ソースガン
   const tr=mesh(rbox(.5,2.4,.7,.2),MS({color:'#e5432d',roughness:.4}));tr.position.set(2.1,4.3,0);g.add(body,band,cap,head,grip,br,tr);for(const[x,z]of[[0,0],[1.3,0],[-1.3,0],[0,1.3],[0,-1.3]]){const n=mesh(new THREE.CylinderGeometry(.34,.24,.8,12),M.black);n.position.set(x,.35,z);g.add(n)}g.userData.tr=tr;return g}
 
 const BW=5.5,BD=6.7;
-export function bin(k,rec){// 食材ビン。中身は本物のモデルを縮めて入れる
+export function bin(k,rec,easy){// 食材ビン。中身は本物のモデルを縮めて入れる
   const g=new THREE.Group(),kind=ING[k].k,fr=M.steel;const H=1.5;
   const add=(w,h,d,x,y,z,m=fr)=>{const b=mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);g.add(b)};
   add(BW,H,.28,0,H/2,-BD/2);add(BW,H,.28,0,H/2,BD/2-1.25);add(.28,H,BD-1.2,-BW/2+.14,H/2,-.6);add(.28,H,BD-1.2,BW/2-.14,H/2,-.6);add(BW-.4,.1,BD-1.4,0,.06,-.6,kind==='sauce'?M.rubber:M.steelDark);
-  const pl=mesh(new THREE.PlaneGeometry(BW-.15,1.75),new THREE.MeshBasicMaterial({map:label(ING[k].n,'#fff3d6','#1b2b29',256,82)}),false,false);pl.rotation.x=-.95;pl.position.set(0,.85,BD/2-.42);g.add(pl);g.userData.plate=pl;
+  const pl=mesh(new THREE.PlaneGeometry(BW-.15,1.75),new THREE.MeshBasicMaterial({map:label(nm(k,easy),'#fff3d6','#1b2b29',256,82)}),false,false);pl.rotation.x=-.95;pl.position.set(0,.85,BD/2-.42);g.add(pl);g.userData.plate=pl;
   const c=new THREE.Group();c.position.set(0,.2,-.6);g.add(c);g.userData.c=c;
   const put=(o,x,y,z,s,ry=0)=>{const w=new THREE.Group();w.add(o);w.position.set(x,y,z);w.scale.setScalar(s);w.rotation.y=ry;c.add(w)};
   if(kind==='sauce')put(gun(k),-.35,.1,-.3,.86);
@@ -40,7 +40,7 @@ export function bin(k,rec){// 食材ビン。中身は本物のモデルを縮�
   else if(kind==='pan'){const m=mesh(new THREE.CylinderGeometry(2.45,2.45,.2,40),F.sauceM.teri);m.position.y=.75;m.scale.z=1.02;c.add(m)}
   else{const n={cheese:7,halfcheese:7,patty:3,pork:3,fish:2,leaf:3,heel:2,crown:1}[k]||2;const st={cheese:.25,halfcheese:.25,patty:.8,pork:.92,fish:1.4,leaf:.42,heel:1.4,crown:3.3}[k];for(let i=0;i<n;i++){const o=F.make(k,rec);if(o.userData.drape)o.userData.drape(0);put(o,rnd(-.12,.12),i*st*.49,rnd(-.12,.12),.49,k==='cheese'?rnd(-.1,.1):k==='leaf'?rnd(6):0)}}
   const hit=new THREE.Mesh(new THREE.BoxGeometry(BW+.2,4.5,BD+.3),new THREE.MeshBasicMaterial({visible:false}));hit.position.y=1.6;hit.userData.bin=k;g.add(hit);g.userData.hit=hit;
-  const ring=mesh(new THREE.PlaneGeometry(BW+1.1,BD+1.1),new THREE.MeshBasicMaterial({color:'#ffb92e',transparent:true,opacity:0,depthWrite:false}),false,false);ring.rotation.x=-Math.PI/2;ring.position.y=.03;g.add(ring);g.userData.ring=ring;return g}
+  const ring=mesh(new THREE.PlaneGeometry(BW+1.1,BD+1.1),new THREE.MeshBasicMaterial({color:'#ff9500',toneMapped:false,transparent:true,opacity:0,depthWrite:false}),false,false);ring.rotation.x=-Math.PI/2;ring.position.y=.03;g.add(ring);g.userData.ring=ring;return g}
 export const BIN={w:BW,d:BD,pos:i=>[(i%4-1.5)*(i<4?5.95:5.62),0,i<4?13.2:20.6]};
 
 // ===== 包み紙：頂点を折り目に沿って動かす =====

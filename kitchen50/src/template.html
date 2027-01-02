@@ -58,6 +58,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #count{position:fixed;inset:0;display:none;place-items:center;z-index:8;pointer-events:none;font-family:var(--disp)}#count.on{display:grid}#count b{font-weight:400;font-size:min(46vw,210px);color:#fff;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;animation:cn .5s}#count b.go{font-size:min(17vw,90px);color:var(--amber)}
 @keyframes cn{0%{transform:scale(1.9);opacity:0}40%{transform:scale(1);opacity:1}}
 
+/* 指の見本と、案内ありの大きな1行 */
+#hand{position:fixed;left:-22px;top:-4px;z-index:7;pointer-events:none;opacity:0;transform-origin:22px 4px;filter:drop-shadow(0 5px 5px rgba(0,0,0,.45))}#hand.on{opacity:1}
+#trail{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}#trail polyline{fill:none;stroke:#fff;stroke-width:5;stroke-dasharray:1 14;stroke-linecap:round;opacity:.9}#trail circle{fill:none;stroke:#fff;stroke-width:5}
+.easy #knext{display:none}.easy #tip{top:calc(84px + var(--t))!important;font-size:clamp(20px,5.9vw,28px);font-weight:900;padding:9px 16px;border-radius:8px;width:calc(100vw - 20px);max-width:520px;border-bottom:5px solid var(--amber)}
+.easy #race{top:calc(150px + var(--t))}.easy #q{top:calc(150px + var(--t))}.notime #clock,.notime #race{display:none}.easy .pop b{font-size:38px}.easy .pop.p b{font-size:50px}.easy .flash{font-size:clamp(26px,7.4vw,40px)}
 /* 層ごとの検品ラベル */
 .lb{position:absolute;display:flex;flex-direction:column;align-items:flex-start;transform:translateY(-50%);font-weight:800;white-space:nowrap;animation:lb .3s;border-left:3px solid var(--cream);padding-left:6px;line-height:1.05}.lb b{font:400 19px/1 var(--disp);color:var(--amber);text-shadow:0 2px 5px #04211d}.lb b.lo{color:#ff8d74}.lb i{font-style:normal;font-size:12px;text-shadow:0 1px 4px #04211d;margin-bottom:2px}
 .lb.l{align-items:flex-end;transform:translate(-100%,-50%);border-left:0;border-right:3px solid var(--cream);padding:0 6px 0 0}@keyframes lb{from{opacity:0;margin-left:16px}}
@@ -68,6 +73,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .board{pointer-events:auto;width:100%;max-width:460px;background:#071d1b;border:5px solid #b9c2c3;border-bottom-width:9px;border-radius:7px;box-shadow:0 14px 30px rgba(0,0,0,.5);padding:3px 13px 4px}
 .item{display:flex;align-items:center;width:100%;min-height:54px;gap:9px;border-bottom:1px solid #1f3d39}.item:last-of-type{border:0}
 .item .n{font:400 20px var(--disp);color:var(--cream);white-space:nowrap}.item .d{flex:1;height:0;border-bottom:3px dotted #3c5f59;transform:translateY(5px)}.item .v{font-weight:800;font-size:13.5px;color:var(--amber);white-space:nowrap}.item:active{background:#0d2f2b}.item.sel .n{color:var(--amber)}
+.go{pointer-events:auto;display:block;width:100%;max-width:460px;background:var(--tomato);color:#fff;border-radius:14px;box-shadow:0 8px 0 #a32715,0 16px 26px rgba(0,0,0,.4);padding:15px 18px 16px;text-align:center}.go b{display:block;font:400 clamp(36px,11vw,50px)/1.05 var(--disp)}.go span{font-weight:800;font-size:16px}.go:active{transform:translateY(6px);box-shadow:0 2px 0 #a32715}
+.two{pointer-events:auto;display:flex;gap:10px;max-width:460px;margin-top:20px}.two button{flex:1;min-height:56px;background:var(--cream);color:var(--ink);border-radius:10px;font-weight:900;font-size:16px;text-align:center;box-shadow:0 5px 0 #c9b98d}.two button:active{transform:translateY(4px);box-shadow:0 1px 0 #c9b98d}.two .s{flex:0 0 84px}
+.stars{display:flex;justify-content:center;gap:6px;margin:2px 0 4px}.stars svg{width:72px;height:72px}.stars svg path{fill:#dccb9f}.stars svg.on path{fill:var(--amber);stroke:#b9770a;stroke-width:3}.stars svg.on{animation:star .4s cubic-bezier(.3,1.7,.5,1) backwards}.stars svg:nth-child(2){margin-top:-10px;width:86px;height:86px}@keyframes star{from{transform:scale(0) rotate(-60deg)}}
+.pts{text-align:center;font:400 46px/1 var(--disp)}.pts small{font-size:20px;margin-left:3px}.cm{text-align:center;font-weight:800;font-size:16px!important;margin-top:8px}.c{text-align:center}
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.lv button{background:#fff;border-radius:10px;padding:8px 10px 10px;border-bottom:5px solid var(--teal);position:relative}.lv button.now{border-color:var(--tomato);box-shadow:0 0 0 3px var(--tomato)}.lv button[disabled]{opacity:.45;border-color:#b7ab87}.lv img{width:100%;aspect-ratio:1.45;object-fit:cover;border-radius:5px;display:block;margin-bottom:6px}.lv b{display:block;font:400 15px/1.3 var(--disp)}.lv small{font-weight:800;font-size:12.5px;color:#5d5a48}.lv i{font-style:normal;font-size:19px;letter-spacing:2px;color:#d2c194}.lv i u{text-decoration:none;color:#e09a00}
+details{margin-top:14px;border-top:1px solid #dccb9f}summary{min-height:48px;display:flex;align-items:center;font-weight:800;font-size:15px;cursor:pointer;color:var(--teal)}summary::after{content:"＋";margin-left:auto;font-size:20px}details[open] summary::after{content:"−"}summary::-webkit-details-marker{display:none}
 .foot{display:flex;border-top:3px solid #b9c2c3;margin:0 -13px -4px}.foot button{flex:1;min-height:46px;text-align:center;font-weight:800;font-size:13.5px;border-right:1px solid #1f3d39}.foot button:last-child{border:0}
 
 /* 紙のシート */
@@ -93,7 +104,7 @@ input{font:800 17px var(--body);padding:10px 12px;border:2px solid var(--ink);bo
 .toast{position:fixed;z-index:30;left:50%;top:calc(16px + var(--t));transform:translateX(-50%);background:var(--teal);color:var(--cream);border:3px solid var(--amber);padding:9px 18px;border-radius:6px;font-weight:800;text-align:center;font-size:14.5px;max-width:92vw;width:max-content;animation:lb .25s;transition:opacity .4s}.toast.off{opacity:0}
 #skip{position:fixed;z-index:9;left:0;right:0;bottom:calc(26px + var(--b));text-align:center;font-weight:800;font-size:14px;display:none;text-shadow:0 1px 5px #000}#skip.on{display:block}
 #q{position:absolute;left:10px;right:10px;top:calc(107px + var(--t));display:flex;gap:5px}#q:not(:empty)~#tip{top:calc(142px + var(--t))}#q div{white-space:nowrap;overflow:hidden;font-family:var(--kvs);background:#08110f;border:1px solid #31423f;padding:3px 8px;font-size:13px;color:#cfe9e0}#q em{font-style:normal;color:#ff9a80;margin-left:5px}
-@media (min-aspect-ratio:11/10){#menu{width:min(46vw,520px);padding-left:max(28px,var(--b))}#sheet.res{left:auto;right:0;top:0;max-height:none;border-radius:0;width:min(420px,46vw);margin:0}#tip,#race:not([hidden])~#tip{top:calc(14px + var(--t))}#arrow{top:38%}#race{top:calc(128px + var(--t))}.item{min-height:clamp(40px,8.4vh,54px)}#menu h1{font-size:min(8.4vw,15vh)}}
+@media (min-aspect-ratio:11/10){#menu{width:min(46vw,520px);padding-left:max(28px,var(--b))}#sheet.res{left:auto;right:0;top:0;max-height:none;border-radius:0;width:min(420px,46vw);margin:0}#tip,#race:not([hidden])~#tip{top:calc(14px + var(--t))}.easy #tip{top:calc(14px + var(--t))!important;width:auto;min-width:380px}.easy #race,.easy #q{top:calc(92px + var(--t))}#arrow{top:38%}#race{top:calc(128px + var(--t))}.item{min-height:clamp(40px,8.4vh,54px)}#menu h1{font-size:min(8.4vw,15vh)}}
 @media (max-height:700px) and (max-aspect-ratio:11/10){.item{min-height:46px}.x{}}
 @media (prefers-reduced-motion:reduce){#kbar i.n{animation:none}.stamp.on,.lb{animation:none}}
 </style>
@@ -105,7 +116,7 @@ input{font:800 17px var(--body);padding:10px 12px;border:2px solid var(--ink);bo
   <div id="clock"><b>0.0</b><div id="cbar"><i></i></div></div><div id="q"></div><div id="race" hidden></div>
   <div id="tip"></div><div id="arrow"></div><div id="gauge"></div><button id="quit" aria-label="やめる">×</button>
 </div>
-<div id="fx"></div><div id="meter" style="position:fixed;z-index:6;pointer-events:none"></div><div id="count"></div><div id="skip">タップで結果へ</div>
+<div id="fx"></div><div id="meter" style="position:fixed;z-index:6;pointer-events:none"></div><svg id="trail" aria-hidden="true"></svg><div id="hand" aria-hidden="true"><svg viewBox="0 0 64 76" width="64" height="76"><path d="M22 4c4 0 7 3 7 7v19l3-1c4-1 7 1 8 4 4-2 8 0 9 4 5-1 9 2 9 7v12c0 11-7 18-18 18h-5c-6 0-10-2-14-7L5 49c-3-4-2-8 1-10s7-1 9 2V11c0-4 3-7 7-7z" fill="#fff" stroke="#17211f" stroke-width="4" stroke-linejoin="round"/></svg></div><div id="count"></div><div id="skip">タップで結果へ</div>
 <div id="menu"></div><div id="sheet"></div>
 <script type="module">/*__JS__*/</script>
 </body>

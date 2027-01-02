@@ -79,7 +79,7 @@ export function cheese(half){const w=8.7,d=half?4.5:8.7,g=new THREE.BoxGeometry(
 const pkT=ctex(256,256,(g,w)=>{g.fillStyle='#8f9a34';g.fillRect(0,0,w,w);const c=w/2;const a=g.createRadialGradient(c,c,10,c,c,c);a.addColorStop(0,'#c3c069');a.addColorStop(.62,'#a7ac49');a.addColorStop(.86,'#7c8a2b');a.addColorStop(1,'#4d6119');g.fillStyle=a;g.fillRect(0,0,w,w);
   for(let i=0;i<3;i++){g.save();g.translate(c,c);g.rotate(i*2.094+.3);g.fillStyle='rgba(214,208,130,.55)';g.beginPath();g.ellipse(46,0,36,26,0,0,7);g.fill();for(let k=0;k<9;k++){const q=k/9*6.28;g.fillStyle='#e9dca0';g.strokeStyle='rgba(90,90,20,.6)';g.lineWidth=1.5;g.beginPath();g.ellipse(46+Math.cos(q)*25,Math.sin(q)*17,7,3.4,q,0,7);g.fill();g.stroke()}g.restore()}
   for(let i=0;i<900;i++){g.fillStyle=`rgba(255,255,200,${Math.random()*.08})`;g.fillRect(rnd(w),rnd(w),2,2)}});
-const pkTop=MP({map:pkT,roughness:.25,clearcoat:.9,clearcoatRoughness:.15,emissive:'#3a4208',emissiveIntensity:.3}),pkSide=MP({color:'#5d7420',roughness:.3,clearcoat:.8});
+const pkTop=MP({map:pkT,roughness:.45,clearcoat:.35,clearcoatRoughness:.4,emissive:'#3a4208',emissiveIntensity:.3}),pkSide=MP({color:'#5d7420',roughness:.3,clearcoat:.8});
 const pkS=(()=>{const g=new THREE.CylinderGeometry(1.72,1.72,.32,96,1,true),p=g.attributes.position;for(let i=0;i<p.count;i++){const a=Math.atan2(p.getZ(i),p.getX(i)),k=1+Math.cos(a*20)*.03;p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k)}g.computeVertexNormals();g.translate(0,.16,0);return keep(g)})(),pkD=keep(new THREE.CircleGeometry(1.7,48).rotateX(-Math.PI/2));
 export function pickle(){const t=mesh(pkD,pkTop,false);t.position.y=.32;const b=mesh(pkD,pkTop,false);b.rotation.x=Math.PI;return wrapG(.18,mesh(pkS,pkSide),t,b)}
 export const PR=1.7;

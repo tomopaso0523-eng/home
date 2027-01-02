@@ -20,6 +20,10 @@ export const ING = {
   bun:{n:'バンズ',k:'toast',c:'#b9702a'},
 };
 
+// 案内ありのときの、やさしい呼び名
+const EASY={patty:'お肉',pork:'お肉',heel:'下のパン',crown:'上のパン',leaf:'レタス',teri:'タレ',special:'ソース',mayo:'マヨネーズ',halfcheese:'チーズ',fish:'お魚'};
+export const nm=(k,easy)=>easy&&EASY[k]||ING[k].n;
+
 const S=(ing,...on)=>({ing,on});
 // base: 作業台に最初に並ぶバンズ。inv=逆さに組む（上バンズに具をのせて最後に返す）
 export const RECIPES = {
@@ -57,6 +61,21 @@ const has=(r,i)=>r.steps.some(s=>s.ing===i);
 const drop=(r,i)=>({...r,steps:r.steps.filter(s=>s.ing!==i)});
 export function recipeWith(id,mods=[]){let r={id,...RECIPES[id]};for(const m of mods)if(MODS[m]&&MODS[m].ok(r))r=MODS[m].f(r);return r}
 
+// 1つずつ覚えるレベル。最後まで作れば必ずクリア（★1〜3）
+export const LEVELS=[
+  {k:'asm',id:'hamburger',d:'光った具を、パンまで運んで離すだけ。時間は気にしなくて大丈夫。',free:true},
+  {k:'asm',id:'cheese',d:'チーズがひとつ増えるだけ。50秒以内にできるかな？'},
+  {k:'fry',d:'揚げて、塩をふって、箱につめる。合図が出たらタップ。'},
+  {k:'grill',n:4,d:'お肉を4枚ならべて、いっぺんに焼く。'},
+  {k:'asm',id:'fish',d:'のせるのは4つだけ。はやく、きれいに。'},
+  {k:'asm',id:'teriyaki',d:'お肉はタレにつけてからのせる。'},
+  {k:'asm',id:'dcheese',d:'お肉もチーズも2枚。高く積もう。'},
+  {k:'asm',id:'deck',d:'左右2つを同時に作って、最後に重ねる。'},
+  {k:'grill',n:6,d:'今度は6枚。手ぎわよく。'},
+  {k:'asm',id:'cheese',d:'卒業試験。案内なしで、チーズバーガーを思い出して作る。',exam:true},
+];
+export const pt=s=>Math.round(s/10);// 内部は1000点、画面には100点満点で出す
+export const starOf=s=>pt(s)>=92?3:pt(s)>=75?2:1;
 export const STAGES = [
   {n:'店舗予選',sub:'まずは自分の店で一番になる',tasks:[['asm','cheese']],lv:725,need:3,guide:true},
   {n:'店舗代表決定戦',sub:'焼きから包みまでひとりで',tasks:[['grill',4],['asm','cheese']],lv:790,need:3,guide:true},
@@ -75,21 +94,21 @@ export const ACH={
   t30:['30秒の手','30秒以内に包み終える'],
   t20:['残像','20秒以内に包み終える'],
   clean:['ノースピル','こぼしゼロで1品つくる'],
-  onion:['3.0g','オニオンをぴったり3.0gで止める'],
+  onion:['3.0g','案内なしで、オニオンを3.0gで止める'],
   pickle:['ピクルス職人','ピクルスのズレ1mm以内'],
   g135:['135g','ポテトをちょうど135g詰める'],
   msalt:['M字の達人','塩のM字で95点以上'],
-  grill:['グリルマスター','グリルで950点以上'],
-  s950:['チャンピオン級','1品で950点以上'],
-  s990:['ほぼ機械','1品で985点以上'],
-  noguide:['手が覚えた','ガイドなしで890点以上'],
+  grill:['グリルマスター','グリルで95点以上'],
+  s950:['チャンピオン級','1品で95点以上'],
+  s990:['ほぼ機械','1品で98点以上'],
+  noguide:['手が覚えた','案内なしで89点以上'],
   rush5:['ランチの主力','ラッシュで5個出す'],
   rush8:['ひとり厨房','ラッシュで8個出す'],
   daily3:['3日連続出勤','今日のオーダーを3日続ける'],
   rep:['店の代表','店舗代表決定戦を突破'],
   champ:['日本一のクルー','全国大会で優勝'],
   duel:['挑戦状に勝つ','届いた挑戦状のスコアを超える'],
-  all:['全メニュー制覇','6品すべてで810点以上'],
+  all:['全メニュー制覇','6品すべてで81点以上'],
 };
 
 export const FACTS=[
